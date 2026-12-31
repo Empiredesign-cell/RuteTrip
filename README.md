@@ -14,9 +14,16 @@ DAMRI bandara, angkot, ojol, shuttle, mobil, dan jalan kaki.
   tombol lokasi GPS, dan contoh cepat (Galuh Mas → Monas, dll.).
 - Daftar rute gaya aplikasi peta: tab Terbaik/Mobil/Motor/Transit/Jalan kaki,
   jam berangkat–tiba, urutan moda, ongkos, skor rekomendasi.
-- Klik **Detail** untuk timeline vertikal langkah demi langkah (jam tiap titik,
-  garis titik-titik untuk jalan kaki, chip layanan + arah, info tiket/operator),
-  tombol **Tambahkan ke Kalender** (.ics), bagikan, dan salin itinerary.
+- Tiap kartu rute menampilkan rantai stasiun/titiknya (cth. Karawang → Cikarang
+  → Manggarai → Jakarta Kota → Kota Tua) plus titik transitnya, jadi kelihatan
+  dari stasiun mana ke stasiun mana naik apa.
+- Klik **Detail** untuk timeline vertikal langkah demi langkah ala Google Maps:
+  instruksi eksplisit "naik KRL Lin Cikarang arah Kampung Bandan dari Stasiun
+  Cikarang, turun di Stasiun Manggarai", banner transit saat ganti lin/layanan
+  (pindah peron mengikuti papan petunjuk), jam naik & turun tiap leg, daftar
+  stasiun yang dilewati, jalan kaki terakhir kalau tujuan dekat stasiun,
+  info tiket/operator, tombol **Tambahkan ke Kalender** (.ics), bagikan, dan
+  salin itinerary (isinya sama lengkapnya).
 - Salin itinerary dengan fallback berlapis supaya jalan di webview Telegram:
   cara salin lama → Clipboard API → panel salin manual/bagikan/unduh .txt.
 - Prioritas tercepat/termurah/santai/minim transit, penumpang, budget,

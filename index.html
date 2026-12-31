@@ -158,6 +158,10 @@ footer b{color:#fff}
 .tl-leg p{margin:7px 0 0;color:var(--muted);font-size:13.5px}
 .tl-leg .meta{font-size:13px;font-weight:700;color:var(--teal);margin-top:6px}
 .tl-leg .warn{color:#a52d2d;font-size:13.5px;margin-top:6px}
+.station-chain{color:var(--navy2);font-size:13.5px;font-weight:700;margin:6px 0 0;line-height:1.55}
+.transit-note{background:#fff7e0;border:1.5px dashed #e0a800;color:#6b5200;border-radius:13px;padding:11px 14px;margin:0 0 16px 78px;font-size:13.5px;line-height:1.55}
+@media(max-width:560px){.transit-note{margin-left:0}}
+.tl-instruct{font-weight:800;color:var(--navy2);font-size:14.5px;margin-top:8px;line-height:1.5}
 .ticket-box{background:#eaf4fb;border:1px solid #bcd9ee;border-radius:13px;padding:14px 16px;font-size:14px;color:#14486b;margin-top:8px}
 .sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .copy-panel{display:none;margin-top:14px}
@@ -202,12 +206,13 @@ footer b{color:#fff}
           <div class="suggest" id="fromSug"></div></div>
         <button type="button" class="swap" id="swapBtn" title="Tukar asal–tujuan" aria-label="Tukar asal dan tujuan">⇄</button>
         <div class="place-box"><label class="f" for="toInp">Mau ke mana?</label>
-          <input type="text" id="toInp" placeholder="cth. Monas, Jakarta" value="Jakarta Kota">
+          <input type="text" id="toInp" placeholder="cth. Monas, Jakarta" value="Kota Tua">
           <div class="suggest" id="toSug"></div></div>
         <div class="time-f"><label class="f" for="timeInp">Jam berangkat</label><input type="time" id="timeInp" value="07:00"></div>
       </div>
       <div class="quick">
         <button type="button" data-ex="galuh-mas|monas">Galuh Mas → Monas</button>
+        <button type="button" data-ex="karawang|kota-tua">Karawang → Kota Tua</button>
         <button type="button" data-ex="karawang|jakarta-kota">Karawang → Jakarta Kota</button>
         <button type="button" data-ex="grand-indonesia|kota-tua">Grand Indonesia → Kota Tua</button>
         <button type="button" id="gpsBtn">📍 Pakai lokasi saya</button>
@@ -451,7 +456,7 @@ const E=[
 ["kampung-bandan","jakarta-kota","krl","KRL Lin Tanjung Priok",5,8,3000,3000,"Kampung Bandan → Jakarta Kota, satu petak. Sambungan resmi ke Kota Tua.","Frekuensi Lin Priok lebih jarang (±30 menit).","Rendah",3.4],
 ["manggarai","juanda","krl","KRL Lin Bogor",14,18,3000,3000,"Manggarai → Cikini → Gondangdia → Juanda.","","Rendah",3.4],
 ["juanda","jakarta-kota","krl","KRL Lin Bogor",10,14,3000,3000,"Juanda → Sawah Besar → Mangga Besar → Jayakarta → Jakarta Kota.","","Rendah",3.4],
-["pasar-senen","kampung-bandan","krl","KRL Lin Cikarang via Pasar Senen",12,18,3000,3000,"Pasar Senen → Kemayoran → Rajawali → Kampung Bandan.","Pastikan papan tujuan Kampung Bandan via Pasar Senen.","Rendah",3.4],
+["pasar-senen","kampung-bandan","krl","KRL Lin Cikarang via Pasar Senen",12,18,3000,3000,"Pasar Senen → Kemayoran → Rajawali → Kampung Bandan.","Pastikan keretanya yang via Pasar Senen (papan tujuan Kampung Bandan/Cikarang via Pasar Senen) — yang via Manggarai beda jalur, transitnya di Manggarai ke Lin Bogor.","Rendah",3.4],
 ["pasar-senen","jatinegara","krl","KRL Lin Cikarang via Pasar Senen",14,20,3000,3000,"Pasar Senen → Gang Sentiong → Kramat → Pondok Jati → Jatinegara.","","Rendah",3.4],
 ["tanjung-priok","ancol","krl","KRL Lin Tanjung Priok",8,12,3000,3000,"Tanjung Priok → Ancol.","±30 menit sekali, cek papan jadwal.","Rendah",3.4],
 ["ancol","kampung-bandan","krl","KRL Lin Tanjung Priok",6,9,3000,3000,"Ancol → Kampung Bandan.","±30 menit sekali.","Rendah",3.4],
@@ -603,24 +608,82 @@ function dijkstra(from,to,weight,ban){
   while(cur!==from){const p=prev[cur];if(!p)return null;legs.unshift({from:p.from,to:cur,e:p.e,rev:p.rev});cur=p.from;}
   return legs;
 }
+
+/* Arah terminus tiap lin: [kata kunci label, urutan titik, ujung A, ujung B] */
+const LINE_SEQ=[
+["via Pasar Senen",["cikarang","bekasi","jatinegara","pasar-senen","kampung-bandan"],"Cikarang","Kampung Bandan"],
+["Lin Cikarang",["cikarang","bekasi","jatinegara","manggarai","sudirman","tanah-abang","duri","kampung-bandan"],"Cikarang","Kampung Bandan"],
+["Lin Bogor",["bogor","depok","pasar-minggu","cawang","manggarai","juanda","jakarta-kota"],"Bogor","Jakarta Kota"],
+["Lin Tanjung Priok",["jakarta-kota","kampung-bandan","ancol","tanjung-priok"],"Jakarta Kota","Tanjung Priok"],
+["Lin Tangerang",["tangerang","kalideres","duri"],"Tangerang","Duri"],
+["Lin Rangkasbitung",["rangkasbitung","serpong","jurang-mangu","pondok-ranji","tanah-abang"],"Rangkasbitung","Tanah Abang"],
+["KA Lokal",["cikarang","karawang","cikampek","purwakarta"],"Cikarang","Purwakarta"],
+["MRT Jakarta",["lebak-bulus","fatmawati","blok-m","bundaran-hi"],"Lebak Bulus","Bundaran HI"],
+["Lin Bekasi",["jatimulya","halim","cawang","kuningan","sudirman"],"Jatimulya","Dukuh Atas"],
+["Lin Cibubur",["harjamukti","cawang","kuningan","sudirman"],"Harjamukti","Dukuh Atas"],
+["LRT Jabodebek",["halim","cawang","kuningan","sudirman"],"Bekasi/Cibubur","Dukuh Atas"],
+["KA Bandara",["sudirman","duri","batu-ceper","bandara-soetta"],"BNI City","Bandara Soetta"],
+["Whoosh",["halim","whoosh-karawang","padalarang","tegalluar"],"Halim","Tegalluar"],
+["Feeder",["padalarang","bandung"],"Padalarang","Bandung"]];
+function directionForLeg(l){
+  for(const [key,seq,endA,endB] of LINE_SEQ){
+    if(!l.label.includes(key))continue;
+    const i=seq.indexOf(l.from),j=seq.indexOf(l.to);
+    if(i<0||j<0||i===j)continue;
+    return j>i?endB:endA;
+  }
+  return l.toLabel;
+}
+function placeName(id,label){
+  const p=id&&P[id];
+  if(p&&/^(Stasiun|Terminal)/.test(p.kind))return p.kind;
+  return label;
+}
+function instructionForLeg(l){
+  const from=placeName(l.from,l.fromLabel),to=placeName(l.to,l.toLabel);
+  if(l.mode==="jalan")return `Jalan kaki dari ${l.fromLabel} ke ${l.toLabel} — ini akses terdekatnya, nggak perlu naik kendaraan lagi.`;
+  if(l.mode==="ojol"||l.mode==="angkot")return `Naik ${l.label.toLowerCase()} dari ${l.fromLabel}, turun di ${to}.`;
+  if(l.mode==="mobil"||l.mode==="shuttle")return `Berangkat naik ${l.label} dari ${l.fromLabel} menuju ${l.toLabel}.`;
+  return `Naik ${l.label} arah ${l.direction} dari ${from}, turun di ${to}.`;
+}
+/* Detail stasiun per stasiun; kalau leg ditempuh arah balik, rangkaiannya dibalik */
+function detailForEdge(e,rev){
+  const d=e[8];
+  if(!rev||!d.includes("→"))return d;
+  const cut=d.indexOf(". ");
+  const head=cut<0?d.replace(/\.$/,""):d.slice(0,cut);
+  const rest=cut<0?"":d.slice(cut+2);
+  if(!head.includes("→"))return d;
+  const parts=head.split("→").map(x=>x.trim().split(" lewat ")[0].split(" (")[0].split(",")[0].trim());
+  if(parts.some(x=>!x||x.length>40))return d;
+  return parts.reverse().join(" → ")+"."+(rest?" "+rest:"");
+}
 function mergeLegs(raw){
   const out=[];
   for(const l of raw){
     const e=l.e,last=out[out.length-1];
-    if(last&&!last.access&&last.mode===e[2]&&["krl","lokal","tj","lrt","mrt","mobil"].includes(e[2])){
+    /* Gabung HANYA kalau moda + layanan/lin sama. Ganti lin (mis. Lin Cikarang
+       -> Lin Bogor di Manggarai) harus jadi leg baru supaya transitnya tampil. */
+    const sameService=last&&(last.label===e[3]||(last.mode==="krl"&&e[2]==="krl"&&last.label.startsWith("KRL Lin Cikarang")&&e[3].startsWith("KRL Lin Cikarang")));
+    if(last&&!last.access&&last.mode===e[2]&&sameService&&["krl","lokal","tj","lrt","mrt","mobil"].includes(e[2])){
       last.to=l.to;last.toLabel=P[l.to].label;last.toAddr=P[l.to].kind;
       last.durMin+=e[4];last.durMax+=e[5];
       if(e[2]==="krl"||e[2]==="mrt"){last.fareMin+=1000;last.fareMax+=1000;}
       else if(e[2]==="mobil"){last.fareMin+=e[6];last.fareMax+=e[7];}
       else{last.fareMin=Math.max(last.fareMin,e[6]);last.fareMax=Math.max(last.fareMax,e[7]);}
-      last.detail+=" Lalu "+e[8].charAt(0).toLowerCase()+e[8].slice(1);
+      last.detail+=" Lalu "+detailForEdge(e,l.rev);
       if(e[9]&&!last.warn.includes(e[9]))last.warn=(last.warn?last.warn+" ":"")+e[9];
       last.stops.push(l.to);
     }else{
+      /* Transit dalam moda yang sama (KRL/MRT/TJ) tarifnya terintegrasi:
+         leg sambungan cukup tambahan jarak, bukan tarif awal lagi. */
+      let fareMin=e[6],fareMax=e[7];
+      if(last&&last.mode===e[2]&&["krl","mrt"].includes(e[2])){fareMin=1000;fareMax=1000;}
+      else if(last&&last.mode===e[2]&&e[2]==="tj"){fareMin=0;fareMax=0;}
       out.push({from:l.from,to:l.to,fromLabel:P[l.from].label,toLabel:P[l.to].label,
         fromAddr:P[l.from].kind,toAddr:P[l.to].kind,
-        mode:e[2],label:e[3],durMin:e[4],durMax:e[5],fareMin:e[6],fareMax:e[7],
-        detail:e[8],warn:e[9],macet:e[10],comfort:e[11],stops:[l.from,l.to]});
+        mode:e[2],label:e[3],durMin:e[4],durMax:e[5],fareMin,fareMax,
+        detail:detailForEdge(e,l.rev),warn:e[9],macet:e[10],comfort:e[11],stops:[l.from,l.to]});
     }
   }
   return out;
@@ -637,13 +700,22 @@ function buildRoute(rawLegs){
       last.stops.push(...l.stops.slice(1));
     }else legs.push({...l,stops:[...l.stops]});
   }
-  const wait=legs.reduce((s,l)=>s+(WAIT[l.mode]||5),0);
+  legs.forEach(l=>{l.direction=directionForLeg(l);l.instruction=instructionForLeg(l);
+    /* Lin Tanjung Priok ±30 mnt sekali, tunggu transitnya lebih lama dari KRL biasa */
+    l.waitMin=l.label.includes("Lin Tanjung Priok")?15:(WAIT[l.mode]||5);});
+  const vehicleLegs=legs.filter(l=>l.mode!=="jalan");
+  const transferStations=[];
+  vehicleLegs.forEach((l,i)=>{if(i>0&&!transferStations.includes(l.fromLabel))transferStations.push(l.fromLabel);});
+  const stationChain=[];
+  legs.forEach(l=>{if(stationChain[stationChain.length-1]!==l.fromLabel)stationChain.push(l.fromLabel);
+    if(stationChain[stationChain.length-1]!==l.toLabel)stationChain.push(l.toLabel);});
+  const wait=legs.reduce((s,l)=>s+(l.waitMin??WAIT[l.mode]??5),0);
   const r={legs,wait,
     durMin:legs.reduce((s,l)=>s+l.durMin,0)+wait,
     durMax:legs.reduce((s,l)=>s+l.durMax,0)+wait,
     fareMin:legs.reduce((s,l)=>s+l.fareMin,0),
     fareMax:legs.reduce((s,l)=>s+l.fareMax,0),
-    transits:Math.max(0,legs.length-1),
+    transits:Math.max(0,vehicleLegs.length-1),stationChain,transferStations,
     comfort:legs.reduce((s,l)=>s+l.comfort,0)/legs.length,
     macet:legs.some(l=>l.macet==="Tinggi")?"Tinggi":legs.some(l=>l.macet==="Sedang")?"Sedang":"Rendah",
     title:[...new Set(legs.map(l=>MODE[l.mode].name.split(" (")[0]))].join(" + ")};
@@ -693,6 +765,7 @@ function planRoutes(originSel,destSel,opts){
     e=>ban(e)||e[2]==="mobil",
     e=>ban(e)||!TRANSIT_MODES.includes(e[2]),
     e=>ban(e)||e[2]==="whoosh",
+    e=>ban(e)||e[0]==="pasar-senen"||e[1]==="pasar-senen",
     e=>ban(e)||e[2]==="tj"||e[2]==="transjabodetabek",
     e=>ban(e)||e[2]==="kajj"||e[2]==="lokal",
     e=>ban(e)||e[2]==="mobil"||e[2]==="kajj"||e[2]==="lokal",
@@ -765,7 +838,7 @@ function routeTimes(r,departHHMM){
   let cursor=h*60+m;
   const start=cursor;
   const legs=r.legs.map(l=>{
-    const wait=WAIT[l.mode]||5;
+    const wait=l.waitMin??WAIT[l.mode]??5;
     const board=cursor+wait;
     const arrive=board+(l.durMin+l.durMax)/2;
     const out={leg:l,wait,board,arrive};
@@ -783,8 +856,10 @@ function itineraryText(r,originLabel,destLabel,departHHMM){
   let s=`RuteTrip: ${originLabel} → ${destLabel}\n`;
   s+=`Berangkat ${fmtClock(t.start)} WIB · tiba ±${fmtClock(t.end)} WIB · ${durTxt(r.durMin,r.durMax)} · ${rp(r.fareMin)}–${rp(r.fareMax)} · ${r.transits}x transit\n\n`;
   t.legs.forEach((x,i)=>{
-    const l=x.leg;
-    s+=`${i+1}. ${fmtClock(x.board)} ${l.label}: ${l.fromLabel} → ${l.toLabel} (tiba ±${fmtClock(x.arrive)}, ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)})\n   ${l.detail}\n`;
+    const l=x.leg,prev=i>0?t.legs[i-1].leg:null;
+    if(prev&&prev.mode!=="jalan"&&l.mode!=="jalan")
+      s+=`   🔀 Transit di ${l.fromLabel}: turun dari ${prev.label}, pindah mengikuti papan petunjuk ke ${l.label} arah ${l.direction}.\n`;
+    s+=`${i+1}. ${fmtClock(x.board)} ${l.label}: ${l.fromLabel} → ${l.toLabel} (turun ±${fmtClock(x.arrive)}, ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)})\n   ${l.instruction}\n   ${l.detail}\n`;
     if(l.warn)s+=`   ⚠️ ${l.warn}\n`;
   });
   s+=`\nEstimasi snapshot Des 2026 — cek jadwal & tarif ke operator sebelum berangkat.`;
@@ -799,7 +874,7 @@ function itineraryText(r,originLabel,destLabel,departHHMM){
 const $=id=>document.getElementById(id);
 let priority="seimbang",routes=[],selected=0,activeTab="terbaik",detailRoute=null;
 let originSel={kind:"hub",id:"karawang",label:"Karawang",sub:"Stasiun Karawang",lat:P.karawang.lat,lng:P.karawang.lng};
-let destSel={kind:"hub",id:"jakarta-kota",label:"Jakarta Kota",sub:"Stasiun Jakarta Kota",lat:P["jakarta-kota"].lat,lng:P["jakarta-kota"].lng};
+let destSel={kind:"place",id:"kota-tua",label:"Kota Tua",sub:"Kawasan Kota Tua, Jakarta Barat",lat:-6.135,lng:106.813};
 
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
 
@@ -949,7 +1024,7 @@ function renderList(depart){
     if(r===fastest&&routes.length>1)badges.push(["⚡ Tercepat",""]);
     if(r.transits===0)badges.push(["🎯 Tanpa transit",""]);
     if(r.overBudget)badges.push(["⚠️ Di atas budget","warn"]);
-    const chain=r.legs.map(l=>`<span class="mode-chip ${l.mode==="jalan"?"walk":""}">${MODE[l.mode].icon} ${esc(l.label.split(" (")[0])}</span>`)
+    const chain=r.legs.map(l=>`<span class="mode-chip ${l.mode==="jalan"?"walk":""}">${MODE[l.mode].icon} ${esc(l.label.split(" (")[0])}${["krl","lokal","mrt","lrt","kabandara","whoosh","feeder"].includes(l.mode)?" arah "+esc(l.direction):""}</span>`)
       .join('<span class="chain-arrow">›</span>');
     const firstBoard=t.legs[0];
     const div=document.createElement("article");
@@ -958,6 +1033,7 @@ function renderList(depart){
       <div class="route-times"><span class="clock">${fmtClock(t.start)} — ${fmtClock(t.end)}</span>
       <span class="dur">${durTxt(r.durMin,r.durMax)}</span></div>
       <div class="mode-chain">${chain}</div>
+      <p class="station-chain">📍 ${r.stationChain.map(esc).join(" → ")}${r.transferStations.length?` · 🔀 transit di ${r.transferStations.map(esc).join(", ")}`:" · tanpa transit"}</p>
       <p class="route-sub">Berangkat ${fmtClock(t.start)} dari ${esc(originSel.label)} · naik pertama ${fmtClock(firstBoard.board)} (${esc(r.legs[0].label)}) · ${r.transits}x transit · macet ${r.macet.toLowerCase()}</p>
       <div class="badges">${badges.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join("")}</div>
       <div class="route-foot">
@@ -1016,16 +1092,20 @@ function openDetail(r){
   $("detailSub").textContent=`${fmtClock(t.start)} — ${fmtClock(t.end)} WIB · ${durTxt(r.durMin,r.durMax)} · ${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)} · ${r.transits}x transit · skor ${r.score}`;
   let html="";
   t.legs.forEach((x,i)=>{
-    const l=x.leg,walk=l.mode==="jalan";
+    const l=x.leg,walk=l.mode==="jalan",prev=i>0?t.legs[i-1].leg:null;
+    if(prev&&prev.mode!=="jalan"&&!walk){
+      html+=`<div class="transit-note">🔀 <b>Transit di ${esc(placeName(l.from,l.fromLabel))}</b> — turun dari ${esc(prev.label)}, ikuti papan petunjuk ke <b>${esc(l.label)} arah ${esc(l.direction)}</b>, lalu naik lagi dari peron/halte ${esc(l.label)}. ${prev.mode==="krl"&&l.mode==="krl"?"Masih di dalam stasiun yang sama, nggak perlu tap keluar.":"Siapkan tiket/kartu untuk layanan berikutnya."} Waktu transit ±${x.wait} mnt sudah dihitung.</div>`;
+    }
     html+=`<div class="tl-row ${walk?"walk":""} ${i===0?"start":""}">
       <div class="tl-time">${fmtClock(i===0?t.start:x.board-x.wait)}</div>
       <div class="tl-rail"><div class="tl-dot"></div></div>
       <div class="tl-body"><b>${esc(l.fromLabel)}</b>${l.fromAddr?`<div class="addr">${esc(l.fromAddr)}</div>`:""}
         <div class="tl-leg">
           <span class="svc">${MODE[l.mode].icon} ${esc(l.label)}</span>
-          <span style="font-weight:700;color:var(--navy2)"> arah ${esc(l.toLabel)}</span>
+          <span style="font-weight:700;color:var(--navy2)"> arah ${esc(l.direction)}</span>
+          <div class="tl-instruct">${esc(l.instruction)}</div>
           <p>${esc(l.detail)}</p>
-          <div class="meta">${walk?"Berjalan":"Naik"} ${fmtClock(x.board)} · ±${Math.round((l.durMin+l.durMax)/2)} mnt${l.stops.length>2?` (${l.stops.length-2} pemberhentian tengah)`:""} · ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)}</div>
+          <div class="meta">${walk?"Berjalan":"Naik"} ${fmtClock(x.board)} · turun ±${fmtClock(x.arrive)} di ${esc(l.toLabel)} · ±${Math.round((l.durMin+l.durMax)/2)} mnt${l.stops.length>2?` (${l.stops.length-2} pemberhentian tengah)`:""} · ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)}</div>
           ${l.warn?`<div class="warn">⚠️ ${esc(l.warn)}</div>`:""}
         </div>
       </div></div>`;
