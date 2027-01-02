@@ -41,14 +41,25 @@ DAMRI bandara, angkot, ojol, shuttle, mobil, dan jalan kaki.
   publik, jadi status resmi tetap cek ke operator.
 - **Rincian tarif** per leg di Detail: total per orang, total grup sesuai
   jumlah penumpang, dan kelompok cara bayar (tap kartu / reservasi / tunai).
-- **Rute favorit** tersimpan di browser, **pengingat berangkat**, dan
-  **mode perjalanan** dengan notifikasi sebelum transit/turun (GPS bila
-  diizinkan, cadangan jam itinerary; halaman harus tetap terbuka).
+- **Rute favorit** tersimpan di browser dan **pengingat berangkat**.
 - **PWA/offline**: bisa dipasang ke layar utama (`manifest.webmanifest` +
   `sw.js`); halaman utama tersimpan untuk dibuka tanpa internet.
 - Katalog "Semua transportasi umum": 21 moda dengan estimasi tarif, jam
   layanan, cara bayar, dan cakupan, bisa dicari & difilter.
-- Peta skema rute interaktif (klik pin) + tautan arah OpenStreetMap/Google Maps.
+- **Peta arahan seperti Google Maps**: peta jalan asli OpenStreetMap yang bisa
+  digeser/zoom, garis rute berwarna per moda (leg jalan kaki/kendaraan jalanan
+  mengikuti jalan raya via OSRM, leg kereta antar-stasiun), pin bernomor
+  awal/transit/tujuan, dan daftar **petunjuk arah langkah demi langkah**
+  (belok-per-belok untuk jalan kaki/mobil/ojol, naik–turun–transit untuk
+  kereta/bus). Ketuk langkah untuk melompat ke titiknya di peta.
+- **Navigasi realtime GPS**: tombol "Mulai navigasi realtime" menampilkan
+  banner arahan berikutnya, jarak + arah kompas ke titik berikutnya, posisi
+  kamu bergerak di peta (mode ikuti), progres rute, estimasi jam tiba,
+  peringatan 800/300/100 m sebelum transit/turun (notifikasi + getar +
+  suara opsional Bahasa Indonesia), deteksi melenceng dari garis rute, dan
+  layar dijaga tetap menyala (wake lock) selama navigasi. Halaman harus
+  tetap terbuka dan izin lokasi diizinkan; ini bukan pelacakan kendaraan
+  live — posisi yang bergerak adalah posisi HP kamu.
 
 ## Cara jalan lokal
 
