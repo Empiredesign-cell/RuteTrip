@@ -26,8 +26,19 @@ Jalanan, total 21 moda dengan tarif & jam layanan perkiraan).
 
 ## Data
 
-- 45 stasiun/terminal/titik naik + tempat populer + pencarian alamat
+- 62 stasiun/terminal/pool shuttle + tempat populer + pencarian alamat
   online OpenStreetMap/Nominatim.
+- Shuttle pool-to-pool dengan titik asli operator (snapshot 2 Jan 2027
+  dari Traveloka/redBus/situs operator): Selamat Trans (KCP Galuh Mas,
+  Melati, Klari, Grand Taruma ↔ Pasteur, Suci; Rp86–94rb), Lintas Shuttle
+  (Festive Walk, Ciplaz ↔ Buah Batu, Simpang Dago; Rp85–95rb), Bhinneka
+  (TechnoMart, Villaggio, Klari ↔ Buah Batu, Dipatiukur, Pasteur;
+  Rp77,5–110rb), WB Trans (Ruko Broadway Galuh Mas, Lippo Cikarang ↔
+  Dago, Pasteur; Rp80–95rb), Cititrans (Grand Outlet ↔ Pasteur), plus
+  shuttle Jakarta–Bandung (Sudirman/Blok M ↔ Pasteur/Dipatiukur/
+  Cihampelas). Jadwal keberangkatan per operator dihitung termasuk
+  buffer check-in 15 menit; detail rute menampilkan alamat pool,
+  jadwal, harga, dan tautan sumber/pemesanan.
 - Mesin rute membandingkan KRL, KA lokal, KA jarak jauh, Whoosh, MRT,
   LRT Jabodebek & Jakarta, KA Bandara, Transjakarta (BRT, Mikrotrans,
   Royaltrans, Transjabodetabek), bus AKAP, bus kota penyangga, DAMRI

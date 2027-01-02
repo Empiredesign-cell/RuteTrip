@@ -214,7 +214,7 @@ details.more p{font-size:13px;color:var(--mut);line-height:1.6;margin-top:6px}
 <script>
 "use strict";
 
-/* ===== Data titik naik (45) ===== */
+/* ===== Data titik naik (stasiun, terminal & pool shuttle) ===== */
 const PLACES=[
 ["karawang","Karawang","Stasiun Karawang",-6.305,107.287],["terminal-klari","Terminal Klari","Terminal Tipe A Klari",-6.353,107.342],
 ["whoosh-karawang","Stasiun Whoosh Karawang","KCIC Karawang",-6.360,107.230],["cikampek","Cikampek","Stasiun Cikampek",-6.407,107.460],
@@ -238,7 +238,26 @@ const PLACES=[
 ["pasar-minggu","Pasar Minggu","Stasiun Pasar Minggu",-6.284,106.844],["kalideres","Kalideres","Stasiun + Terminal Kalideres",-6.156,106.708],
 ["batu-ceper","Batu Ceper","Stasiun Batu Ceper (KA Bandara)",-6.171,106.660],["ancol","Ancol","Stasiun Ancol + halte TJ",-6.128,106.845],
 ["fatmawati","Fatmawati","MRT Fatmawati Indomaret",-6.292,106.797],["jurang-mangu","Jurang Mangu (Bintaro)","Stasiun Jurang Mangu",-6.288,106.727],
-["pondok-ranji","Pondok Ranji","Stasiun Pondok Ranji",-6.276,106.743],["kuningan","Kuningan / Rasuna Said","Stasiun LRT Kuningan",-6.227,106.831]];
+["pondok-ranji","Pondok Ranji","Stasiun Pondok Ranji",-6.276,106.743],["kuningan","Kuningan / Rasuna Said","Stasiun LRT Kuningan",-6.227,106.831],
+/* Pool shuttle Karawang (titik naik/turun asli operator) */
+["kcp-galuh-mas","KCP Galuh Mas","Pool shuttle di Karawang Central Plaza, Jl. Arteri Galuh Mas, Telukjambe Timur",-6.3278,107.2924],
+["festive-walk","Festive Walk Galuh Mas","Pool Lintas Shuttle, Mall Festive Walk Jl. Galuh Mas Raya GF-A19, Telukjambe Timur",-6.3273,107.2916],
+["technomart-galuh-mas","TechnoMart Galuh Mas","Pool Bhinneka Shuttle, Lobi Utama Galuh Mas, Jl. Arteri Galuh Mas, Telukjambe Timur",-6.3265,107.2935],
+["broadway-galuh-mas","Ruko Broadway Galuh Mas","Pool WB Trans, Ruko Broadway Galuh Mas, Telukjambe Timur",-6.3290,107.2960],
+["pool-melati","Pool Melati Karawang","Pool Selamat Trans, Jl. Melati No.18 Guro II, Karawang Barat",-6.3120,107.3010],
+["pool-klari","Pool Klari","Pool Selamat Trans/Bhinneka, Jl. Raya Klari No.383, Gintungkerta, Klari",-6.3500,107.3400],
+["ciplaz-karawang","Ciplaz Karawang (Ramayana)","Titik Lintas Shuttle, Ciplaz Jl. Tuparev, Karawang Wetan",-6.3110,107.3060],
+["grand-taruma","Grand Taruma Karawang","Titik shuttle Grand Taruma, Karawang Barat",-6.3180,107.2620],
+["villaggio-outlets","Villaggio Outlets Karawang","Titik Bhinneka/Cititrans, The Grand Outlet Karawang",-6.3550,107.2550],
+["lippo-cikarang","Lippo Cikarang","Pool shuttle Lippo Cikarang (WB Trans/Selamat Trans)",-6.3350,107.1700],
+/* Pool shuttle Bandung */
+["pasteur-pool","Pasteur Bandung (pool shuttle)","Pool shuttle kawasan Pasteur, Jl. Dr. Djunjunan/Sukawarna No.1, Cicendo",-6.8925,107.5822],
+["suci-pool","Suci Bandung (pool shuttle)","Pool Selamat Trans Suci, Jl. PH.H. Mustofa No.68, Cikutra",-6.8996,107.6410],
+["buah-batu-pool","Buah Batu Bandung (pool shuttle)","Pool shuttle Jl. Terusan Buah Batu, Bandung Kidul",-6.9520,107.6380],
+["simpang-dago-pool","Simpang Dago Bandung (pool shuttle)","Pool shuttle Jl. Ir. H. Juanda, Dago, Coblong",-6.8850,107.6130],
+["dipatiukur-pool","Dipatiukur Bandung (pool shuttle)","Pool shuttle Jl. Dipatiukur, Lebakgede, Coblong",-6.8900,107.6170],
+["cihampelas-pool","Cihampelas Bandung (pool shuttle)","Pool shuttle Jl. Cihampelas, Coblong",-6.8930,107.6040],
+["soetta-mekarwangi-pool","Soekarno-Hatta Mekarwangi (pool shuttle)","Pool Bhinneka, Jl. Soekarno-Hatta No.385, Karasak, Astanaanyar",-6.9450,107.6020]];
 const P={};PLACES.forEach(p=>P[p[0]]={id:p[0],label:p[1],kind:p[2],lat:p[3],lng:p[4]});
 
 /* ===== Tempat populer (ketik bebas, door-to-door) ===== */
@@ -274,7 +293,7 @@ const MODES=[
 {id:"ojol",icon:"🛵",name:"Ojol (ojek online)",group:"Jalanan",fare:"±Rp8rb + Rp2,5rb/km",hours:"24 jam (tergantung driver)",pay:"Tunai / e-wallet di aplikasi",cover:"Door-to-door jarak pendek–menengah",source:"Estimasi tarif aplikasi, cek saat pesan"},
 {id:"angkot",icon:"🚐",name:"Angkot",group:"Jalanan",fare:"Rp5rb–Rp10rb",hours:"±05.00–21.00",pay:"Tunai ke sopir",cover:"Trayek dalam kota & penyangga",source:"Estimasi tarif trayek setempat"},
 {id:"mobil",icon:"🚗",name:"Mobil / taksi online / travel",group:"Jalanan",fare:"Tol + bensin / tarif aplikasi",hours:"24 jam",pay:"Tunai / e-wallet / kartu",cover:"Door-to-door, paling fleksibel, kena macet",source:"Estimasi tol Gol I + BBM"},
-{id:"shuttle",icon:"🚙",name:"Shuttle / travel antar kota",group:"Jalanan",fare:"Rp60rb–Rp200rb",hours:"Jadwal keberangkatan tetap",pay:"Reservasi online / loket",cover:"Karawang–Jakarta–Bandung & bandara",source:"Estimasi tarif operator shuttle"},
+{id:"shuttle",icon:"🚙",name:"Shuttle / travel antar kota (pool-to-pool)",group:"Jalanan",fare:"Karawang–Bandung Rp77,5rb–Rp110rb",hours:"±04.00–22.30, jadwal tetap per operator",pay:"Reservasi online / loket pool, check-in 15–30 mnt sebelum berangkat",cover:"Pool asli: KCP/Festive Walk/TechnoMart/Broadway Galuh Mas, Klari, Melati ↔ Pasteur, Suci, Buah Batu, Dago, Dipatiukur; Jakarta–Bandung; Bekasi–Bandung",source:"Snapshot 2 Jan 2027: Traveloka, redBus, situs operator — harga/jadwal bisa berubah, cek saat pesan"},
 {id:"krl",icon:"🚆",name:"KRL Commuter Line",group:"Kereta",fare:"Rp3rb–Rp13rb (jarak)",hours:"±04.00–24.00",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bogor, Cikarang, Rangkasbitung, Tangerang, Tanjung Priok",source:"KAI Commuter, tarif per jarak"},
 {id:"lokal",icon:"🚞",name:"KA Lokal (Walahar/Jatiluhur)",group:"Kereta",fare:"Rp3rb–Rp4rb",hours:"±7x sehari, jadwal tetap",pay:"Access by KAI (reservasi H-7)",cover:"Karawang–Cikarang–Cikampek–Purwakarta",source:"KAI, cek jadwal di Access by KAI"},
 {id:"kajj",icon:"🚄",name:"KA Jarak Jauh",group:"Kereta",fare:"Rp45rb–Rp350rb",hours:"Jadwal tetap per kereta",pay:"Access by KAI (reservasi)",cover:"Karawang–Jakarta–Bandung & antar kota Jawa",source:"KAI, tarif dinamis per kelas"},
@@ -312,10 +331,10 @@ buskota:"Bayar sesuai ketentuan kota setempat (kartu / tunai / QRIS).",
 damri:"Beli di loket DAMRI / aplikasi. Datang lebih awal, bus mengikuti jadwal penerbangan.",
 angkot:"Bayar tunai ke sopir, siapkan uang pas. Bilang tujuanmu pas naik.",
 ojol:"Pesan lewat aplikasi ojol, tarif final tampil sebelum pesan.",
-shuttle:"Reservasi kursi dulu (online/loket), datang 15 menit sebelum berangkat.",
+shuttle:"Reservasi kursi dulu (online/loket pool), check-in di pool 15–30 menit sebelum berangkat. Shuttle itu pool-to-pool: naik & turun di titik operator, bukan dijemput di rumah.",
 mobil:"Siapkan e-toll untuk tol. Tarif taksi online tampil di aplikasi sebelum pesan.",
 jalan:"Jalan kaki — pakai trotoar & penyeberangan resmi, hati-hati di persimpangan."};
-const OPERATOR={krl:"KAI Commuter",lokal:"PT KAI",kajj:"PT KAI",whoosh:"KCIC",feeder:"KCIC / KAI",mrt:"MRT Jakarta",lrt:"LRT Jabodebek",lrtjakarta:"LRT Jakarta",kabandara:"KAI Bandara",tj:"Transjakarta",mikrotrans:"Transjakarta / JakLingko",royaltrans:"Transjakarta",transjabodetabek:"Transjakarta",bus:"PO bus (cth. Warga Baru)",buskota:"Pemda setempat",damri:"Perum DAMRI",angkot:"Operator angkot setempat",ojol:"Aplikasi ojol",shuttle:"Operator shuttle/travel",mobil:"Sendiri / taksi online",jalan:"—"};
+const OPERATOR={krl:"KAI Commuter",lokal:"PT KAI",kajj:"PT KAI",whoosh:"KCIC",feeder:"KCIC / KAI",mrt:"MRT Jakarta",lrt:"LRT Jabodebek",lrtjakarta:"LRT Jakarta",kabandara:"KAI Bandara",tj:"Transjakarta",mikrotrans:"Transjakarta / JakLingko",royaltrans:"Transjakarta",transjabodetabek:"Transjakarta",bus:"PO bus (cth. Warga Baru)",buskota:"Pemda setempat",damri:"Perum DAMRI",angkot:"Operator angkot setempat",ojol:"Aplikasi ojol",shuttle:"Selamat Trans / Lintas / Bhinneka / WB Trans / DayTrans / Cititrans (sesuai rute)",mobil:"Sendiri / taksi online",jalan:"—"};
 
 /* ===== Graf rute antar titik naik =====
    [dari, ke, moda, label layanan, durMin, durMax, ongkosMin, ongkosMax, detail, peringatan, macet, nyaman] */
@@ -408,9 +427,50 @@ const E=[
 ["gambir","juanda","jalan","Jalan kaki Gambir ↔ Juanda",10,16,0,0,"±900 m lewat Jl. Medan Merdeka, sambung KRL Lin Bogor di Juanda.","","Rendah",3.0],
 ["gambir","jakarta-kota","tj","Transjakarta Gambir ↔ Jakarta Kota",20,35,5000,5000,"Bus koridor 2 dari sekitar Gambir ke Jakarta Kota.","","Sedang",3.0],
 ["gambir","manggarai","ojol","Ojol Gambir ↔ Manggarai",15,25,20000,40000,"Gambir tidak dilayani KRL, sambung ojol ke Manggarai atau Juanda.","","Sedang",3.0],
-["karawang","blok-m","shuttle","Shuttle/travel Karawang → Blok M",100,170,70000,120000,"Shuttle antar kota Karawang → Jakarta (Blok M), kursi reservasi.","Jadwal keberangkatan tetap, macet tol berpengaruh.","Tinggi",3.6],
-["karawang","bandung","shuttle","Shuttle/travel Karawang → Bandung",130,210,90000,150000,"Shuttle Karawang → Bandung via Tol Cipularang.","Akhir pekan Cipularang padat.","Tinggi",3.6],
-["bekasi","bandara-soetta","shuttle","Shuttle Bekasi → Bandara Soetta",90,150,90000,140000,"Shuttle/travel Bekasi ke Bandara Soetta.","Berangkat jauh lebih awal dari jam penerbangan.","Tinggi",3.6],
+/* --- Shuttle pool-to-pool: operator, titik, harga & jadwal snapshot 2 Jan 2027.
+       Durasi = waktu di kendaraan pool-ke-pool (sumber operator/platform 1,5–3 jam,
+       dipadatkan ke kisaran realistis termasuk berhenti di titik lain). --- */
+["kcp-galuh-mas","pasteur-pool","shuttle","Selamat Trans KCP Galuh Mas ↔ Pasteur",100,155,86000,94000,"Naik di pool Selamat Trans KCP Galuh Mas (Jl. Arteri Galuh Mas), turun Pool Selamat Trans Pasteur (Jl. Sukawarna No.1). Rute: Jl. Galuh Mas Raya → Tol Jakarta–Cikampek → Tol Cipularang → keluar Pasteur. Hiace 9 kursi recliner.","Jadwal ±05.45–18.45. Check-in 15–30 menit sebelum berangkat; akhir pekan Cipularang padat.","Tinggi",3.9],
+["kcp-galuh-mas","suci-pool","shuttle","Selamat Trans KCP Galuh Mas ↔ Suci",110,165,86000,94000,"Naik di KCP Galuh Mas, turun Pool Selamat Trans Suci (Jl. PH.H. Mustofa No.68, Cikutra). Via Tol Cipularang–Purbaleunyi, lanjut jalan kota ke Suci.","Jadwal mengikuti keberangkatan KCP–Pasteur ±05.45–18.45, konfirmasi titik turun Suci saat pesan.","Tinggi",3.9],
+["pool-melati","pasteur-pool","shuttle","Selamat Trans Melati ↔ Pasteur",100,155,86000,94000,"Naik di Pool Selamat Trans Melati (Jl. Melati No.18 Guro II), turun Pool Pasteur (Jl. Sukawarna No.1). Via Tol Jakarta–Cikampek → Cipularang → Pasteur.","Jadwal ±05.15–20.30 tiap ±30–60 menit dari titik-titik Karawang; jam persis per titik cek saat pesan.","Tinggi",3.9],
+["pool-klari","pasteur-pool","shuttle","Selamat Trans Klari ↔ Pasteur",95,150,86000,94000,"Naik di Pool Selamat Trans Klari (Jl. Raya Klari No.383), masuk Tol Karawang Timur → Cipularang → turun Pool Pasteur.","Jadwal ±05.15–20.30; dari Klari lebih cepat masuk tol dibanding Galuh Mas.","Tinggi",3.9],
+["pool-klari","suci-pool","shuttle","Selamat Trans Klari ↔ Suci",105,160,86000,94000,"Naik di Pool Klari, turun Pool Suci (Jl. PH.H. Mustofa No.68). Via Tol Cipularang–Purbaleunyi.","Konfirmasi titik turun Suci saat pesan.","Tinggi",3.9],
+["grand-taruma","pasteur-pool","shuttle","Selamat Trans Grand Taruma ↔ Pasteur",100,155,86000,94000,"Naik di titik Selamat Trans Grand Taruma Karawang Barat, turun Pool Pasteur Bandung.","Titik jemput Grand Taruma mengikuti jadwal rute Karawang–Bandung, konfirmasi saat pesan.","Tinggi",3.9],
+["festive-walk","buah-batu-pool","shuttle","Lintas Shuttle Festive Walk ↔ Buah Batu",100,155,85000,95000,"Naik di Pool Lintas Shuttle Mall Festive Walk (Jl. Galuh Mas Raya GF-A19), turun Lintas Buah Batu (Jl. Terusan Buah Batu). Rute: Jl. Galuh Mas Raya → Jl. Bharata Raya → Jl. International Karawang Barat → Tol Jakarta–Cikampek → Cipularang → keluar Buah Batu. Hiace reclining seat + USB.","Jadwal ±05.15–20.15. Pesan minimal H-1 untuk jam favorit, check-in 15–30 menit sebelum berangkat.","Tinggi",3.9],
+["festive-walk","simpang-dago-pool","shuttle","Lintas Shuttle Festive Walk ↔ Simpang Dago",115,175,85000,95000,"Naik di Festive Walk Galuh Mas, turun Pool Lintas Simpang Dago (Jl. Ir. H. Juanda, Dago) via Gerbang Tol Pasteur.","Jadwal ±05.15–20.15; segmen Pasteur–Dago kena lalu lintas kota Bandung.","Tinggi",3.9],
+["ciplaz-karawang","simpang-dago-pool","shuttle","Lintas Shuttle Ciplaz ↔ Simpang Dago",115,175,85000,95000,"Naik di titik Lintas Shuttle Ciplaz Karawang (Ramayana, Jl. Tuparev), turun Simpang Dago Bandung via Pasteur.","Titik Ciplaz mengikuti jadwal rute Festive Walk–Dago, konfirmasi saat pesan.","Tinggi",3.9],
+["ciplaz-karawang","buah-batu-pool","shuttle","Lintas Shuttle Ciplaz ↔ Buah Batu",105,160,85000,95000,"Naik di Ciplaz Karawang (Jl. Tuparev), turun Lintas Buah Batu (Jl. Terusan Buah Batu) via Tol Cipularang keluar Buah Batu.","Konfirmasi titik naik Ciplaz saat pesan.","Tinggi",3.9],
+["technomart-galuh-mas","buah-batu-pool","shuttle","Bhinneka Shuttle TechnoMart ↔ Buah Batu",105,160,77500,110000,"Naik di Pool Bhinneka TechnoMart Galuh Mas (Lobi Utama), turun Pool Bhinneka Buah Batu (Jl. Terusan Buah Batu). Point-to-point via Tol Jakarta–Cikampek → Cipularang.","Jadwal ±05.00–21.30, banyak pilihan jam; harga tergantung jam/kelas/promo platform.","Tinggi",3.9],
+["technomart-galuh-mas","dipatiukur-pool","shuttle","Bhinneka Shuttle TechnoMart ↔ Dipatiukur",115,175,77500,110000,"Naik di TechnoMart Galuh Mas, turun Pool Bhinneka Dipatiukur Bandung via Pasteur.","Jadwal ±05.00–21.30; konfirmasi titik turun Dipatiukur saat pesan.","Tinggi",3.9],
+["technomart-galuh-mas","pasteur-pool","shuttle","Bhinneka Shuttle TechnoMart ↔ Pasteur",100,155,77500,110000,"Naik di TechnoMart Galuh Mas, turun Pool Bhinneka Pasteur Bandung.","Jadwal ±05.00–21.30.","Tinggi",3.9],
+["villaggio-outlets","buah-batu-pool","shuttle","Bhinneka Shuttle Villaggio Outlets ↔ Buah Batu",100,155,77500,110000,"Naik di titik Bhinneka Villaggio Outlets / The Grand Outlet Karawang, turun Pool Buah Batu Bandung.","Cocok kalau kamu di sekitar tol Karawang Barat; konfirmasi titik naik saat pesan.","Tinggi",3.9],
+["pool-klari","buah-batu-pool","shuttle","Bhinneka Shuttle Klari ↔ Buah Batu",100,155,80000,110000,"Naik di Pool Bhinneka Klari (Jl. Raya Klari), turun Pool Buah Batu Bandung via Tol Cipularang.","Jadwal mengikuti rute Karawang–Bandung ±05.00–21.30.","Tinggi",3.9],
+["broadway-galuh-mas","simpang-dago-pool","shuttle","WB Trans Broadway Galuh Mas ↔ Simpang Dago",105,165,83000,95000,"Naik di Pool WB Trans Ruko Broadway Galuh Mas, turun Pool WB Trans Dago (Jl. Ir. H. Juanda No.168). Rute: Jl. International Karawang Barat → Tol Jakarta–Cikampek → Cipularang → Pasteur → Dago.","Jadwal ±05.30–20.45. Harga resmi WB Trans Bandung–Karawang ±Rp83rb, platform bisa sampai Rp95rb.","Tinggi",3.9],
+["broadway-galuh-mas","pasteur-pool","shuttle","WB Trans Broadway Galuh Mas ↔ Pasteur",100,155,83000,95000,"Naik di Ruko Broadway Galuh Mas, turun Pool WB Trans Pasteur (Jl. Dr. Djunjunan No.53).","Jadwal ±05.30–20.45.","Tinggi",3.9],
+["villaggio-outlets","pasteur-pool","shuttle","Cititrans Grand Outlet Karawang ↔ Pasteur",100,155,85000,95400,"Naik di titik Cititrans The Grand Outlet Karawang, turun Cititrans Pasteur (Jl. Dr. Djunjunan). Executive shuttle, kursi lebih lega.","Jadwal titik ini terbatas (contoh terpantau 08.50 & 16.20) — wajib cek jadwal hari-H saat pesan, jangan datang tanpa reservasi.","Tinggi",4.1],
+["lippo-cikarang","simpang-dago-pool","shuttle","WB Trans Lippo Cikarang ↔ Simpang Dago",110,170,80000,90000,"Naik di titik WB Trans Lippo Cikarang, turun Pool WB Trans Dago Bandung via Tol Cipularang.","Jadwal Bekasi–Bandung ±05.45–20.45.","Tinggi",3.9],
+["lippo-cikarang","pasteur-pool","shuttle","WB Trans Lippo Cikarang ↔ Pasteur",105,165,80000,90000,"Naik di Lippo Cikarang, turun Pool WB Trans Pasteur (Jl. Dr. Djunjunan No.53).","Jadwal ±05.45–20.45.","Tinggi",3.9],
+["jakarta-kota","kcp-galuh-mas","shuttle","Selamat Trans Jakarta (Mangga Dua) ↔ KCP Galuh Mas",90,150,60000,75000,"Shuttle Selamat Trans Jakarta–Karawang: titik Jakarta di kawasan Mangga Dua/Citraland, turun Grand Taruma/KCP Mall/Melati. Harga terpantau Rp60rb.","Jadwal contoh 07.00, 11.30, 13.00, 15.00, 19.00 dari Jakarta; titik naik persisnya konfirmasi saat pesan.","Tinggi",3.8],
+["kcp-galuh-mas","blok-m","shuttle","Shuttle Karawang (Galuh Mas) ↔ Blok M",100,170,70000,120000,"Shuttle/travel Karawang → Jakarta Selatan (Blok M), kursi reservasi, naik di kawasan Galuh Mas.","Jadwal keberangkatan tetap per operator, macet tol berpengaruh.","Tinggi",3.6],
+["sudirman","pasteur-pool","shuttle","DayTrans/Cititrans Jakarta ↔ Pasteur",150,240,95000,160000,"Shuttle Jakarta–Bandung pool-to-pool: titik Jakarta kawasan Sudirman/Thamrin, turun pool Pasteur (Jl. Dr. Djunjunan). Operator: DayTrans, Cititrans, Baraya, Jackal.","Harga naik di akhir pekan/libur; check-in 15–30 menit sebelum berangkat.","Tinggi",3.9],
+["sudirman","dipatiukur-pool","shuttle","DayTrans/Cititrans Jakarta ↔ Dipatiukur",160,250,95000,160000,"Shuttle Jakarta–Bandung turun pool Dipatiukur (DayTrans Jl. Dipatiukur No.107 / Cititrans Dipati Ukur).","Segmen dalam kota Bandung bisa lama saat jam sibuk.","Tinggi",3.9],
+["blok-m","pasteur-pool","shuttle","Cititrans/Baraya Blok M ↔ Pasteur",150,240,110000,160000,"Shuttle Bandung–Jakarta Selatan: Plaza Blok M ↔ pool Pasteur/Cihampelas (Cititrans, Baraya Travel).","Jadwal per operator terbatas di titik ini, cek saat pesan.","Tinggi",3.9],
+["blok-m","cihampelas-pool","shuttle","Cititrans Blok M ↔ Cihampelas",150,240,110000,160000,"Cititrans Plaza Blok M ↔ Ciwalk/Cihampelas Bandung (Jl. Cihampelas), executive shuttle.","Harga contoh platform mulai Rp160rb di jam tertentu; kisaran di sini gabungan promo–reguler.","Tinggi",4.0],
+["bekasi","bandara-soetta","shuttle","Shuttle Bekasi ↔ Bandara Soetta",90,150,90000,140000,"Shuttle/travel Bekasi ke Bandara Soetta.","Berangkat jauh lebih awal dari jam penerbangan.","Tinggi",3.6],
+/* Akses pool shuttle <-> stasiun/kota (ojol & jalan antar-pool sekompleks) */
+["karawang","kcp-galuh-mas","ojol","Ojol Stasiun Karawang → KCP Galuh Mas",12,25,15000,25000,"Stasiun Karawang ke kawasan Galuh Mas (KCP/Festive Walk/TechnoMart/Broadway berdekatan, bisa jalan antar-pool).","Tarif ojol estimasi, cek aplikasi saat pesan.","Sedang",3.0],
+["karawang","pool-melati","ojol","Ojol Stasiun Karawang → Pool Melati",8,18,12000,20000,"Stasiun Karawang ke Pool Selamat Trans Melati (Jl. Melati Guro II).","","Sedang",3.0],
+["karawang","ciplaz-karawang","ojol","Ojol Stasiun Karawang → Ciplaz",6,14,10000,18000,"Stasiun Karawang ke Ciplaz (Ramayana) Jl. Tuparev.","","Sedang",3.0],
+["terminal-klari","pool-klari","jalan","Jalan kaki Terminal Klari → Pool Klari",5,10,0,0,"Pool shuttle Jl. Raya Klari dekat Terminal Tipe A Klari.","Hati-hati menyeberang Jl. Raya Klari.","Sedang",2.9],
+["kcp-galuh-mas","festive-walk","jalan","Jalan kaki KCP ↔ Festive Walk",3,6,0,0,"KCP, Festive Walk, dan TechnoMart satu kompleks Galuh Mas, terhubung skybridge.","Ikuti petunjuk di dalam mal.","Rendah",3.0],
+["festive-walk","technomart-galuh-mas","jalan","Jalan kaki Festive Walk ↔ TechnoMart",3,6,0,0,"Satu kompleks Galuh Mas.","Ikuti petunjuk di dalam mal.","Rendah",3.0],
+["technomart-galuh-mas","broadway-galuh-mas","jalan","Jalan kaki TechnoMart → Ruko Broadway",5,10,0,0,"Dari kompleks mal Galuh Mas ke ruko Broadway tempat pool WB Trans.","Keluar ke Jl. Galuh Mas Raya.","Rendah",2.9],
+["bandung","pasteur-pool","ojol","Ojol Stasiun Bandung → Pool Pasteur",15,30,18000,32000,"Stasiun Bandung ke kawasan pool shuttle Pasteur (Jl. Dr. Djunjunan).","Lalu lintas Pasteur padat saat jam sibuk.","Sedang",3.0],
+["bandung","suci-pool","ojol","Ojol Stasiun Bandung → Pool Suci",18,35,20000,38000,"Stasiun Bandung ke Pool Selamat Trans Suci (Jl. PH.H. Mustofa, Cikutra).","","Sedang",3.0],
+["bandung","buah-batu-pool","ojol","Ojol Stasiun Bandung → Pool Buah Batu",20,40,22000,42000,"Stasiun Bandung ke pool shuttle Jl. Terusan Buah Batu.","","Sedang",3.0],
+["bandung","simpang-dago-pool","ojol","Ojol Stasiun Bandung → Pool Simpang Dago",15,30,18000,35000,"Stasiun Bandung ke pool shuttle Jl. Ir. H. Juanda, Dago.","","Sedang",3.0],
+["bandung","dipatiukur-pool","ojol","Ojol Stasiun Bandung → Pool Dipatiukur",15,30,18000,35000,"Stasiun Bandung ke pool shuttle Jl. Dipatiukur.","","Sedang",3.0],
+["bandung","cihampelas-pool","ojol","Ojol Stasiun Bandung → Pool Cihampelas",12,25,15000,30000,"Stasiun Bandung ke pool shuttle Jl. Cihampelas.","","Sedang",3.0],
 ["karawang","jakarta-kota","mobil","Mobil / travel via Tol Jakarta–Cikampek",90,170,70000,180000,"Karawang Barat/Timur → Tol Layang MBZ → dalam kota → Jakarta Kota. Tarif tol Gol I + bensin.","Jumat sore & jam pulang bisa 3 jam lebih.","Tinggi",4.0],
 ["karawang","bekasi","mobil","Mobil / travel via tol",45,90,50000,120000,"Tol Jakarta–Cikampek ke Bekasi.","Macet di gerbang tol saat jam sibuk.","Tinggi",4.0],
 ["karawang","bandung","mobil","Mobil / travel via Tol Cipularang",120,200,120000,280000,"Karawang → Cikampek → Tol Cipularang → Bandung.","Akhir pekan Cipularang padat.","Tinggi",4.0],
@@ -439,7 +499,7 @@ function nearestHubs(place,n){
 function resolvePlace(sel){
   /* sel: {kind:'hub'|'place'|'gps'|'osm', id?, label, sub?, lat, lng} */
   if(sel.kind==="hub")return{...sel,hubId:sel.id,accessKm:0};
-  const near=nearestHubs(sel,3);
+  const near=nearestHubs(sel,6);
   return{...sel,near};
 }
 function accessLeg(place,hubId,mode,dir){
@@ -476,6 +536,7 @@ function dijkstra(from,to,weight,ban){
       if(ban&&ban(e))continue;
       let w=weight(e);
       if(prev[u]&&prev[u].e[2]==="mobil"&&e[2]==="mobil")w+=90;
+      if(prev[u]&&prev[u].e[2]==="ojol"&&e[2]==="ojol")w+=90;
       if(prev[u]&&prev[u].e[2]!==e[2])w+=6;
       if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]={from:u,e,rev};}
     }
@@ -599,7 +660,7 @@ function buildRoute(rawLegs){
   r.category=legs.every(l=>l.mode==="jalan")?"jalan"
     :legs.some(l=>TRANSIT_MODES.includes(l.mode))?"transit"
     :legs.some(l=>l.mode==="mobil"||l.mode==="shuttle")?"mobil":"motor";
-  r.key=legs.map(l=>(l.from||l.fromLabel)+">"+(l.to||l.toLabel)+":"+l.mode).join("|");
+  r.key=legs.map(l=>(l.from||l.fromLabel)+">"+(l.to||l.toLabel)+":"+l.mode+":"+l.label).join("|");
   return r;
 }
 function scoreRoute(r,opts){
@@ -646,7 +707,9 @@ function planRoutes(originSel,destSel,opts){
     e=>ban(e)||e[2]==="tj"||e[2]==="transjabodetabek",
     e=>ban(e)||e[2]==="kajj"||e[2]==="lokal",
     e=>ban(e)||e[2]==="mobil"||e[2]==="kajj"||e[2]==="lokal",
-    e=>ban(e)||e[2]==="mobil"||e[2]==="whoosh"||e[2]==="kajj"];
+    e=>ban(e)||e[2]==="mobil"||e[2]==="whoosh"||e[2]==="kajj",
+    /* profil khusus shuttle pool-to-pool (+ akses ojol/jalan ke pool) */
+    e=>ban(e)||!["shuttle","ojol","jalan","angkot"].includes(e[2])];
   const seen=new Map();
   const accessModesFor=(place,hubId)=>{
     if(place.hubId)return[null];
@@ -701,8 +764,17 @@ function planRoutes(originSel,destSel,opts){
   let routes=[...seen.values()];
   routes.forEach(r=>{r.score=scoreRoute(r,opts);r.overBudget=!!(opts.budget&&r.fareMin>opts.budget);});
   routes.sort((a,b)=>(a.overBudget-b.overBudget)||b.score-a.score);
+  /* Buang duplikat: kendaraan & layanan sama persis, cuma akses ke titik naiknya
+     yang beda tipis (mis. jalan ke pool Galuh Mas lewat mal sebelah) */
+  const seenSig=new Set();
+  routes=routes.filter(r=>{
+    const sig=r.legs.filter(l=>l.mode!=="jalan").map(l=>l.label).join(">");
+    if(!sig||seenSig.has(sig))return !sig;
+    seenSig.add(sig);return true;});
   /* Jaga keragaman: ambil 8 teratas + pastikan tiap kategori punya wakil terbaiknya */
   const picked=routes.slice(0,8);
+  const bestShuttle=routes.find(r=>r.legs.some(l=>l.mode==="shuttle"));
+  if(bestShuttle&&!picked.includes(bestShuttle))picked.push(bestShuttle);
   for(const cat of["transit","mobil","motor","jalan"]){
     const best=routes.find(r=>r.category===cat);
     if(best&&!picked.includes(best))picked.push(best);
@@ -717,7 +789,7 @@ function routeTimes(r,departHHMM){
   const legs=r.legs.map(l=>{
     let wait=l.waitMin??WAIT[l.mode]??5;
     let board=cursor+wait;
-    const exact=nextLocalDeparture(l,cursor+3);
+    const exact=nextLocalDeparture(l,cursor+3)||nextShuttleDeparture(l,cursor+15);
     if(exact){board=exact.time;wait=Math.max(0,board-cursor);}
     const arrive=board+(l.durMin+l.durMax)/2;
     const out={leg:l,wait,board,arrive,exactTrain:exact?exact.name:null,exactNextDay:exact?exact.nextDay:false};
@@ -740,6 +812,8 @@ function itineraryText(r,originLabel,destLabel,departHHMM){
       s+=`   🔀 Transit di ${l.fromLabel}: turun dari ${prev.label}, pindah mengikuti papan petunjuk ke ${l.label} arah ${l.direction}.\n`;
     s+=`${i+1}. ${fmtClock(x.board)} ${l.label}: ${l.fromLabel} → ${l.toLabel} (turun ±${fmtClock(x.arrive)}, ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)})\n   ${l.instruction}\n   ${l.detail}\n`;
     if(l.warn)s+=`   ⚠️ ${l.warn}\n`;
+    const si=l.mode==="shuttle"?shuttleInfo(l.label):null;
+    if(si)s+=`   🚌 ${si.op}: naik di ${l.fromLabel} (${l.fromAddr||""}), turun di ${l.toLabel} (${l.toAddr||""}). Jadwal ${si.note}. Check-in 15-30 mnt sebelum berangkat. Sumber/pesan: ${si.src}\n`;
   });
   const fb=fareBreakdown(r,1);
   s+=`\nRincian tarif per orang: ${rp(fb.perPersonMin)}–${rp(fb.perPersonMax)} total.\n`;
@@ -797,9 +871,34 @@ function headwayFor(mode,label){
   if(mode==="buskota")return[15,25,300,1260];
   if(mode==="bus")return[30,60,330,840];
   if(mode==="damri")return[30,60,300,1320];
-  if(mode==="shuttle")return[60,120,300,1260];
+  if(mode==="shuttle")return[60,90,300,1260];
   if(mode==="kajj")return[60,180,240,1380];
   return null;
+}
+/* Jadwal shuttle per operator (snapshot 2 Jan 2027, Traveloka/redBus/situs operator).
+   [keberangkatan pertama, terakhir, jarak antar jadwal (mnt), catatan, URL sumber]
+   Ini pola jadwal, bukan live: jam persis per titik & kursi tersisa cek saat pesan. */
+const SHUTTLE_INFO={
+"Selamat Trans":{first:345,last:1125,gap:30,note:"±05.45–18.45 dari KCP (titik Karawang lain ±05.15–20.30), Hiace 9 kursi",src:"https://www.traveloka.com/id-id/explore/destination/pesan-travel-selamat-trans-karawang-central-plaza-galuh-mas-pasteur-gt/1002693"},
+"Lintas Shuttle":{first:315,last:1215,gap:45,note:"±05.15–20.15, Hiace reclining seat",src:"https://www.traveloka.com/id-id/explore/destination/pesan-tiket-travel-lintas-shuttle-mall-festive-walk-karawang-buah-batu-gt/1001667"},
+"Bhinneka Shuttle":{first:300,last:1290,gap:60,note:"±05.00–21.30, point-to-point",src:"https://www.redbus.id/bus-online/bis-po-bhinneka-shuttle-karawang-ke-bandung"},
+"WB Trans":{first:330,last:1245,gap:60,note:"±05.30–20.45 (Bekasi–Bandung ±05.45–20.45)",src:"https://www.traveloka.com/id-id/explore/destination/pesan-travel-wbtrans-dago-ruko-broadway-karawang-gt/1001313"},
+"Cititrans":{first:530,last:980,gap:450,note:"Jadwal titik Grand Outlet terbatas, contoh 08.50 & 16.20 — wajib reservasi",src:"https://www.redbus.id/tiket-bus/karawang-ke-bandung"},
+"DayTrans":{first:240,last:1350,gap:60,note:"Jakarta–Bandung ±04.00–22.30 tergantung titik",src:"https://daytrans.co.id/blog/tarif-travel-jakarta-bandung-daytrans"},
+"Shuttle":{first:360,last:1200,gap:120,note:"Jadwal tetap per operator, cek saat pesan",src:"https://www.redbus.id/tiket-bus/karawang-ke-bandung"}};
+function shuttleInfo(label){
+  for(const k of Object.keys(SHUTTLE_INFO))if(label&&label.startsWith(k))return{op:k,...SHUTTLE_INFO[k]};
+  return null;
+}
+function nextShuttleDeparture(leg,readyMin){
+  if(!leg||leg.mode!=="shuttle")return null;
+  const info=shuttleInfo(leg.label);if(!info)return null;
+  let t;
+  if(readyMin<=info.first)t=info.first;
+  else if(readyMin>info.last)t=info.first+1440;
+  else t=info.first+Math.ceil((readyMin-info.first)/info.gap)*info.gap;
+  if(t>info.last&&t<1440)t=info.first+1440;
+  return{time:t,name:info.op,nextDay:t>=1440};
 }
 function nextDepartures(mode,label,fromId,toId,readyMin,count){
   count=count||3;
@@ -856,6 +955,9 @@ const STATION_GUIDE={
 "harjamukti":"Stasiun akhir LRT Lin Cibubur. Keluar ke area parkir/ojol di Jl. Transyogi untuk lanjut ke Cibubur dan sekitarnya.",
 "jatimulya":"Stasiun akhir LRT Lin Bekasi. Lanjut ojol/angkot dari depan stasiun ke Bekasi Timur dan sekitarnya.",
 "bandara-soetta":"Dari stasiun KA Bandara lanjut kereta layang (skytrain) gratis antar terminal — ikuti petunjuk ke terminal penerbanganmu dan perhitungkan waktu ekstra.",
+"kcp-galuh-mas":"Pool shuttle kawasan Galuh Mas: Selamat Trans naik di KCP, Lintas di Festive Walk, Bhinneka di TechnoMart, WB Trans di Ruko Broadway — semuanya berdekatan satu kompleks. Datang 15–30 menit sebelum jadwal, check-in di loket/counter operator sesuai e-ticket.",
+"festive-walk":"Pool Lintas Shuttle di Mall Festive Walk (GF-A19). KCP & TechnoMart di kompleks yang sama kalau kamu salah titik.",
+"pasteur-pool":"Kawasan pool shuttle Pasteur di Jl. Dr. Djunjunan: tiap operator punya pool sendiri (Selamat Trans di Jl. Sukawarna No.1, WB Trans No.53, DayTrans No.55B) — cek alamat persis di e-ticket sebelum turun/naik.",
 "terminal-klari":"Loket bus di dalam Terminal Tipe A Klari; tanya jam keberangkatan terakhir ke loket (bus ke Jakarta terakhir sore). Ojol/angkot di luar gerbang terminal."};
 function stationGuide(id){
   return STATION_GUIDE[id]||"Ikuti papan petunjuk arah tujuan di peron/halte dan dengarkan pengumuman — nomor peron bisa berubah sewaktu-waktu.";
@@ -929,7 +1031,8 @@ const POPULAR_ROUTES=[
   ["Karawang","Bandung","karawang","bandung"],
   ["Bekasi","Blok M","bekasi","blok-m"],
   ["Bogor","Jakarta Kota","bogor","jakarta-kota"],
-  ["Karawang","Bandara Soetta","karawang","bandara-soetta"]];
+  ["Karawang","Bandara Soetta","karawang","bandara-soetta"],
+  ["KCP Galuh Mas","Pasteur Bandung (shuttle)","kcp-galuh-mas","pasteur-pool"]];
 const CATEGORIES=[
   ["🚆","Kereta","KRL, KA lokal, MRT, LRT, Whoosh","Kereta"],
   ["🚌","Bus","Transjakarta, Mikrotrans, bus antarkota","Bus"],
@@ -944,7 +1047,7 @@ function showHome(){
   const pops=POPULAR_ROUTES.map(r=>`<button class="row" data-route="${r[2]}|${r[3]}"><span class="ic">🧭</span><span><b>${r[0]} → ${r[1]}</b><small>Lihat pilihan rutenya</small></span><span class="chev">›</span></button>`).join("");
   $("panelBody").innerHTML=`
     <button class="bigAction" id="goPlan"><span class="ic">🧭</span><span><b>Rencanakan perjalanan</b><small>Naik apa, transit di mana, ongkos berapa</small></span><span class="chev">›</span></button>
-    <button class="bigAction" id="goNear"><span class="ic">📍</span><span><b>Stasiun &amp; terminal terdekat</b><small>Titik naik paling dekat dari kamu</small></span><span class="chev">›</span></button>
+    <button class="bigAction" id="goNear"><span class="ic">📍</span><span><b>Stasiun, terminal &amp; pool shuttle terdekat</b><small>Titik naik paling dekat dari kamu</small></span><span class="chev">›</span></button>
     <div class="secTitle">Rute populer</div>
     <div class="listCard">${pops}</div>
     <div class="secTitle">Semua transportasi</div>
@@ -997,7 +1100,7 @@ function showNearby(){
   navigator.geolocation.getCurrentPosition(pos=>{
     const me={lat:pos.coords.latitude,lng:pos.coords.longitude};
     const near=nearestHubs(me,8);
-    setHead("Terdekat dari kamu.",near.length+" titik naik terdekat, urut dari yang paling dekat.","Beranda");
+    setHead("Terdekat dari kamu.",near.length+" titik naik terdekat (stasiun, terminal, pool shuttle), urut dari yang paling dekat.","Beranda");
     $("panelBody").innerHTML=`<div class="listCard">${near.map(n=>{
       const p=P[n.id];
       return `<div class="row"><span class="ic">🚉</span><span><b>${esc(p.label)}</b><small>${esc(p.kind)}</small></span>
@@ -1035,6 +1138,7 @@ function showPlanner(focusFrom){
       <button class="quick" id="gpsQuick">◎ Lokasi saya</button>
       <button class="quick" data-ex="karawang|jakarta-kota">Karawang → Jakarta Kota</button>
       <button class="quick" data-ex="galuh-mas|monas">Galuh Mas → Monas</button>
+      <button class="quick" data-ex="kcp-galuh-mas|pasteur-pool">🚌 KCP → Pasteur (shuttle)</button>
     </div>
     <div class="optRow"><span class="lbl">Utamakan</span>
       ${[["seimbang","Terbaik"],["termurah","Termurah"],["tercepat","Tercepat"],["minim-transit","Minim transit"]].map(p=>`<button class="chip ${priority===p[0]?"on":""}" data-prio="${p[0]}">${p[1]}</button>`).join("")}
@@ -1083,8 +1187,8 @@ function setExample(f,t,stay){
 function localSuggestions(q){
   q=q.trim().toLowerCase();
   const norm=s=>s.toLowerCase();
-  const hubs=PLACES.filter(p=>!q||norm(p[1]).includes(q)||norm(p[2]).includes(q)).slice(0,6)
-    .map(p=>({kind:"hub",id:p[0],label:p[1],sub:p[2],lat:p[3],lng:p[4],icon:"🚉",grp:"Stasiun & terminal"}));
+  const hubs=PLACES.filter(p=>!q||norm(p[1]).includes(q)||norm(p[2]).includes(q)).slice(0,8)
+    .map(p=>({kind:"hub",id:p[0],label:p[1],sub:p[2],lat:p[3],lng:p[4],icon:/pool shuttle|Pool|Titik.*shuttle|Titik Bhinneka/.test(p[2])?"🚌":"🚉",grp:"Stasiun, terminal & pool shuttle"}));
   const pops=POPULAR.filter(p=>!q||norm(p[1]).includes(q)||norm(p[2]).includes(q)).slice(0,6)
     .map(p=>({kind:"place",id:p[0],label:p[1],sub:p[2],lat:p[3],lng:p[4],icon:"📍",grp:"Tempat populer"}));
   return[...pops,...hubs];
@@ -1214,13 +1318,15 @@ function openDetail(r,keepPanel){
     if(prev&&prev.mode!=="jalan"&&l.mode!=="jalan")
       tl+=`<div class="transitBox">🔀 Transit di ${esc(l.fromLabel)} — turun dari ${esc(prev.label)}, pindah mengikuti papan petunjuk.</div>`;
     if(x.wait>=3&&l.mode!=="jalan")
-      tl+=`<div class="waitBox">Tunggu sekitar <b>${Math.round(x.wait)} mnt</b> ${x.exactTrain?"· naik <b>"+esc(x.exactTrain)+"</b> (jadwal pasti)":"· perkiraan dari frekuensi layanan"}</div>`;
+      tl+=`<div class="waitBox">Tunggu sekitar <b>${Math.round(x.wait)} mnt</b> ${x.exactTrain?(l.mode==="shuttle"?"· berangkat <b>"+esc(x.exactTrain)+"</b> ±"+fmtClock(x.board)+" (pola jadwal operator, termasuk check-in 15 mnt)":"· naik <b>"+esc(x.exactTrain)+"</b> (jadwal pasti)"):"· perkiraan dari frekuensi layanan"}</div>`;
     const guide=l.from&&STATION_GUIDE[l.from]?`<details class="more"><summary>Panduan di ${esc(l.fromLabel)}</summary><p>${esc(STATION_GUIDE[l.from])}</p></details>`:"";
+    const si=l.mode==="shuttle"?shuttleInfo(l.label):null;
+    const shuttleBox=si?`<details class="more" open><summary>🚌 Info shuttle ${esc(si.op)} — titik, jadwal & harga</summary><p><b>Naik:</b> ${esc(l.fromLabel)} — ${esc(l.fromAddr||"")}<br><b>Turun:</b> ${esc(l.toLabel)} — ${esc(l.toAddr||"")}<br><b>Jadwal:</b> ${esc(si.note)}<br><b>Harga:</b> ${rp(l.fareMin)}–${rp(l.fareMax)} per kursi (snapshot 2 Jan 2027, bisa berubah saat akhir pekan/libur/promo)<br><b>Check-in:</b> di pool 15–30 menit sebelum berangkat, tunjukkan e-ticket/kode booking.<br><a href="${si.src}" target="_blank" rel="noopener">Cek jadwal & pesan di sumbernya ↗</a></p></details>`:"";
     const stops=l.stops&&l.stops.length>2?`<details class="more"><summary>Lewat ${l.stops.length-2} titik antara</summary><p>${l.stops.map(s=>esc(P[s]?P[s].label:s)).join(" → ")}</p></details>`:"";
     tl+=`<div class="tlStep"><span class="tlTime">${fmtClock(x.board)}</span><span class="tlDot ${i===0?"":"mid"}" style="border-color:${modeColor(l.mode)}"></span>
       <b><span class="badge" style="background:${modeColor(l.mode)}">${modeIcon(l.mode)} ${esc(l.label)}</span></b>
       <p>${esc(l.instruction)}</p><p>${esc(l.detail)}</p>
-      ${l.warn?`<p>⚠️ ${esc(l.warn)}</p>`:""}${stops}${guide}</div>`;
+      ${l.warn?`<p>⚠️ ${esc(l.warn)}</p>`:""}${shuttleBox}${stops}${guide}</div>`;
   });
   tl+=`<div class="tlStep"><span class="tlTime">${fmtClock(t.end)}</span><span class="tlDot end"></span>
     <b>${esc(destSel.label)}</b><p>Sampai. Turun di sini ya.</p></div>`;
