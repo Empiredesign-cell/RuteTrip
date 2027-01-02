@@ -88,3 +88,41 @@ Dari panel detail rute ada tombol **Navigasi 3D real-time** dan
   KRL/MRT/LRT/Transjakarta, ojol. Checkout & pembayaran tetap di
   layanan resmi itu (kursi/e-ticket mereka yang pegang); RuteTrip
   mengarahkan 1 ketuk ke yang paling pas.
+
+## Upgrade Pro (2 Jan 2027 malam)
+
+- **Suara manusiawi**: pemandu memilih suara Bahasa Indonesia paling
+  natural di perangkat (neural/Microsoft Natural/Google, menghindari
+  suara robot eSpeak/compact), kalimat dibacakan per kalimat dengan
+  jeda alami, kecepatan bisa diatur, dan suara bisa dipilih manual +
+  dites di **Pengaturan**. Kualitas akhir tergantung suara yang
+  terpasang di HP pengguna (tidak ada TTS cloud berbayar).
+- **Tombol back di semua layar**: landing ↔ beranda ↔ perencana ↔
+  daftar rute ↔ detail ↔ navigasi/AR ↔ pengaturan, termasuk tombol
+  kembali HP/browser (popstate). Mode tes navigasi bisa keluar kapan
+  aja lewat ‹ Kembali.
+- **Kamera AR & 3D profesional**: cincin kaca penunjuk arah ala
+  Google Maps AR, chevron lantai beranimasi, label arah
+  (lurus/belok/putar balik) + sisa jarak, peta mini, dan
+  **peringatan arah salah** (menghadap berlawanan >125° atau
+  melenceng >110 m dari garis rute) dengan banner, suara, dan getar.
+- **Dari posisi sekarang ke titik naik dulu**: membuka navigasi
+  mengambil GPS; kalau pengguna belum di titik naik pertama
+  (mis. di rumah, rute KCP → Bandung), leg akses jalan kaki/ojol
+  menuju KCP disisipkan sebagai langkah pertama lengkap dengan
+  geometri jalan OSRM dan panah AR.
+- **Objek kendaraan 3D**: kereta, bus, shuttle, angkot, motor,
+  mobil, dan pejalan kaki tampil sebagai objek SVG isometrik
+  beranimasi di posisi pengguna pada peta 3D, berganti mengikuti
+  moda langkah aktif. **Mode tes jalan** menggerakkan posisi contoh
+  menyusuri rute untuk mencoba AR/3D tanpa benar-benar berangkat.
+- **Download aplikasi**: PWA bisa dipasang (manifest + ikon PNG
+  192/512 + service worker); tombol Download di landing, beranda,
+  dan Pengaturan memicu prompt instal atau petunjuk per platform.
+- **Traktir kopi**: kartu "Suka dengan app ini? Traktir kopi yuk!!"
+  menuju https://saweria.co/empiredesign04 di landing, beranda, dan
+  Pengaturan.
+- **Pengaturan** (tersimpan di perangkat): suara on/off + pilih
+  suara + kecepatan + tes, mode 3D/2D, gedung 3D, objek kendaraan
+  3D, peringatan arah salah, getar, layar tetap menyala, download,
+  traktir kopi, reset.

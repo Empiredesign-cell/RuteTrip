@@ -342,6 +342,80 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
 .navPin span{transform:rotate(45deg);color:#fff;font-weight:850;font-size:12px}
 #navFallback{position:absolute;inset:0;display:none;place-items:center;color:#fff;text-align:center;padding:28px;font-size:15px;line-height:1.6;z-index:3}
 
+/* ===== Upgrade Pro: back, AR profesional, kendaraan 3D, pengaturan, kopi ===== */
+#detailBack{display:inline-block;color:var(--blue);font-size:14px;font-weight:800;background:#e8efff;padding:8px 14px 8px 10px;border-radius:99px;margin-bottom:10px;min-height:38px}
+#navBack{flex:none;width:44px;height:58px;border-radius:16px;background:var(--bg);font-size:22px;font-weight:800;color:var(--ink)}
+.landActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.landAct{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:#fff;
+  border-radius:99px;padding:11px 17px;font-size:14px;font-weight:750;min-height:46px;text-decoration:none}
+.landAct:active{background:rgba(255,255,255,.3)}
+.coffeeCard{display:flex;gap:13px;align-items:center;width:100%;text-align:left;text-decoration:none;color:var(--ink);
+  background:linear-gradient(140deg,#fff7e8,#ffeeda);border:1.5px solid #f3d9ae;border-radius:18px;padding:16px;margin-top:11px;
+  box-shadow:0 3px 14px rgba(15,30,60,.08)}
+.coffeeCard .ic{font-size:30px;flex:none}
+.coffeeCard b{font-size:15.5px;display:block}
+.coffeeCard small{color:#7a5a21;font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.coffeeCard .chev{margin-left:auto;font-size:20px;color:#b07d1e;font-weight:800}
+/* AR: cincin kaca + chevron lantai + banner arah salah */
+#arRing{width:172px;height:172px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle,rgba(23,70,200,.28),rgba(10,18,36,.42) 68%,rgba(10,18,36,.15));
+  border:2px solid rgba(255,255,255,.75);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 10px rgba(255,255,255,.08);
+  backdrop-filter:blur(3px)}
+#arArrow{font-size:104px}
+#arDir{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(352px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:99px;padding:9px 18px;font-weight:850;font-size:16px;
+  box-shadow:0 10px 28px rgba(5,15,40,.35);white-space:nowrap}
+#arChevrons{position:absolute;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+#arChevrons i{font-style:normal;font-size:44px;line-height:.62;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.6);
+  animation:chevPulse 1.2s ease-in-out infinite}
+#arChevrons i:nth-child(2){animation-delay:.18s;opacity:.75}
+#arChevrons i:nth-child(3){animation-delay:.36s;opacity:.5}
+@keyframes chevPulse{0%,100%{transform:translateY(4px) scale(.94)}50%{transform:translateY(-4px) scale(1.05)}}
+#arWrong{position:absolute;left:12px;right:12px;top:calc(118px + env(safe-area-inset-top));z-index:7;display:none;
+  background:linear-gradient(140deg,#d92d20,#b42318);color:#fff;border-radius:18px;padding:14px 16px;
+  font-weight:800;font-size:15.5px;line-height:1.45;box-shadow:0 16px 40px rgba(120,10,0,.45);text-align:center}
+#arWrong.show{display:block}
+#arWrong small{display:block;font-weight:650;opacity:.92;font-size:13.5px;margin-top:2px}
+#simChip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;
+  display:none;background:#14181f;color:#fff;border-radius:99px;padding:8px 16px;font-weight:750;font-size:13px;white-space:nowrap}
+#simChip.show{display:block}
+@media (max-height:640px){#arDir{bottom:auto;top:236px}#arRing{width:132px;height:132px}#arArrow{font-size:80px}}
+/* Objek kendaraan 3D di peta navigasi */
+.veh3d{width:64px;height:64px;position:relative;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(5,15,40,.45))}
+.veh3d .bob{animation:vehBob 1.6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes vehBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03)}}
+.veh3d .shadow{position:absolute;left:12%;right:12%;bottom:2px;height:12px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(5,15,40,.5),transparent 70%)}
+.veh3d svg{width:100%;height:100%;display:block}
+/* Modal Pengaturan */
+#setModal{position:fixed;inset:0;z-index:120;background:rgba(8,14,28,.55);display:none;place-items:end center;backdrop-filter:blur(3px)}
+#setModal.open{display:grid}
+#setSheet{background:var(--bg);width:min(560px,100vw);max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px rgba(5,15,40,.4)}
+@media (min-width:761px){#setModal{place-items:center}#setSheet{border-radius:26px}}
+#setHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#setBack{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:20px;font-weight:800;flex:none;box-shadow:0 2px 10px rgba(15,30,60,.1)}
+#setHead h2{font-size:20px}
+#setHead p{color:var(--mut);font-size:13px;margin-top:1px}
+.setSec{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 4px 9px}
+.setCard{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(15,30,60,.06)}
+.setRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-bottom:1px solid var(--line);min-height:58px}
+.setRow:last-child{border-bottom:0}
+.setRow .ic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:20px;flex:none}
+.setRow b{font-size:15px;display:block}
+.setRow small{color:var(--mut);font-size:12.5px;line-height:1.45;display:block;margin-top:1px}
+.setRow .ctl{margin-left:auto;flex:none}
+.tgl{width:54px;height:32px;border-radius:99px;background:#cfd7e3;position:relative;transition:background .2s;flex:none}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);transition:left .2s}
+.tgl.on{background:var(--blue)}
+.tgl.on::after{left:25px}
+.setRow select{max-width:190px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13.5px;font-weight:650;background:#fff;color:var(--ink)}
+.setRow input[type=range]{width:130px;accent-color:var(--blue)}
+.setBtn{background:var(--blue);color:#fff;border-radius:99px;padding:11px 18px;font-weight:800;font-size:14px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.setBtn.alt{background:#fff;color:var(--blue);border:1.5px solid #c9d7fb}
+
 </style>
 </head>
 <body>
@@ -364,6 +438,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
           <button class="landChip" type="button" data-land-route="karawang|bandung">Karawang → Bandung</button>
         </div>
         <p class="landNote">Harga &amp; jam di sini perkiraan snapshot 2 Januari 2027, bukan posisi kendaraan live. Cek jadwal pasti ke operator sebelum berangkat.</p>
+        <div class="landActions">
+          <button class="landAct" id="landDownload" type="button">⬇ Download aplikasi</button>
+          <button class="landAct" id="landSettings" type="button">⚙️ Pengaturan</button>
+          <a class="landAct" href="https://saweria.co/empiredesign04" target="_blank" rel="noopener">☕ Traktir kopi yuk!!</a>
+        </div>
       </div>
       <div class="landScene" id="landScene" aria-hidden="true">
         <div class="landCard" id="landCard">
@@ -416,6 +495,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
 <aside id="detail" aria-label="Detail perjalanan">
   <div id="detailHead">
     <div class="grabHandle" aria-hidden="true"></div>
+    <button id="detailBack">‹ Daftar rute</button>
     <button id="detailClose" aria-label="Tutup detail">✕</button>
     <div id="detailTitle">—</div>
     <div id="detailSub">—</div>
@@ -428,13 +508,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
   <video id="navCam" playsinline muted autoplay></video>
   <div id="navMap"></div>
   <div id="navFallback"><div>🧭<br><b>Peta 3D belum bisa dimuat</b><br>Cek koneksi internet ya. Petunjuk arah, suara, dan mode kamera tetap bisa dipakai.</div></div>
-  <div id="arHud"><div id="arArrow">⬆</div><div id="arInfo">Menuju tujuan…</div></div>
+  <div id="arWrong" role="alert">⚠️ Sepertinya arahmu salah<small>Putar badan mengikuti panah biru ya, jangan lanjut ke arah ini.</small></div>
+  <div id="arHud"><div id="arRing"><div id="arArrow">⬆</div></div><div id="arDir">Lurus</div>
+    <div id="arChevrons" aria-hidden="true"><i>⌃</i><i>⌃</i><i>⌃</i></div>
+    <div id="arInfo">Menuju tujuan…</div></div>
+  <div id="simChip">▶ Mode tes — posisi contoh bergerak di rute</div>
   <div id="navTop">
+    <button id="navBack" aria-label="Kembali ke detail rute">‹</button>
     <div id="navArrowBig">🧭</div>
     <div><div id="navInstr">Menyiapkan navigasi…</div><div id="navSub">Mengambil posisi GPS kamu…</div></div>
     <button id="navClose" aria-label="Tutup navigasi">✕</button>
   </div>
   <div id="navBar">
+    <button id="nvBack">‹ Kembali</button>
     <button id="nvFollow" class="on">◎ Ikuti saya</button>
     <button id="nv3d" class="on">🏙️ 3D</button>
     <button id="nvCam">📷 Kamera AR</button>
@@ -442,9 +528,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
     <button id="nvPrev">‹ Langkah</button>
     <button id="nvNext">Langkah ›</button>
     <button id="nvFit">⛶ Semua rute</button>
+    <button id="nvSim">▶ Tes jalan</button>
+    <button id="nvSettings">⚙️ Pengaturan</button>
   </div>
 </section>
 
+<div id="setModal" role="dialog" aria-modal="true" aria-label="Pengaturan RuteTrip">
+  <div id="setSheet">
+    <div id="setHead">
+      <button id="setBack" aria-label="Kembali">‹</button>
+      <div><h2>Pengaturan</h2><p>Atur navigasi, suara pemandu, dan aplikasi. Tersimpan otomatis di HP ini.</p></div>
+    </div>
+    <div id="setBody"></div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1250,6 +1347,29 @@ const modeName=m=>(MODES.find(x=>x.id===m)||{}).name||m;
 let view="home", originSel=null, destSel=null, priority="seimbang";
 let routes=[], selectedRoute=null, departTime="";
 let toastTimer=null;
+/* Pengaturan pengguna (tersimpan di perangkat) */
+const SET_KEY="rutetrip-settings-v1";
+const SET_DEFAULT={voice:true,voiceName:"",voiceRate:0.95,vibrate:true,is3d:true,buildings:true,
+  vehicle3d:true,wrongWay:true,keepAwake:true,announce:true};
+let SET={...SET_DEFAULT};
+try{const raw=localStorage.getItem(SET_KEY);if(raw)SET={...SET_DEFAULT,...JSON.parse(raw)};}catch(e){}
+function saveSettings(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+async function downloadApp(){
+  if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
+    toast("RuteTrip sudah terpasang sebagai aplikasi ✓");return;}
+  if(deferredInstall){
+    deferredInstall.prompt();
+    try{const r=await deferredInstall.userChoice;
+      toast(r&&r.outcome==="accepted"?"Siap, RuteTrip lagi dipasang ✓":"Pemasangan dibatalkan — bisa coba lagi kapan aja");}
+    catch(e){}
+    deferredInstall=null;return;
+  }
+  const ua=navigator.userAgent||"";
+  if(/iphone|ipad|ipod/i.test(ua))toast("Di iPhone: ketuk tombol Bagikan (kotak panah ke atas) → Tambahkan ke Layar Utama");
+  else toast("Di Chrome: ketuk menu ⋮ → Instal aplikasi / Tambahkan ke layar Utama");
+}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
 function nowWIB(){const d=new Date(Date.now()+7*3600*1000);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");}
 departTime=nowWIB();
@@ -1269,7 +1389,15 @@ function swipeDownToClose(el,fn){
 swipeDownToClose($("panelHead"),()=>{$("panel").classList.add("hide");$("openChip").classList.add("show");});
 swipeDownToClose($("detailHead"),()=>closeDetail());
 $("openChip").addEventListener("click",()=>{$("panel").classList.remove("hide");$("openChip").classList.remove("show");});
-$("backBtn").addEventListener("click",()=>{if(view==="planner"||view==="nearby"||view==="category")showHome();else showHome();});
+function goBack(){
+  if($("setModal").classList.contains("open")){closeSettings();return;}
+  if($("nav3d").classList.contains("open")){closeNav3d();return;}
+  if($("detail").classList.contains("show")){closeDetail();return;}
+  if(view!=="home"){showHome();return;}
+  if(window.__showLanding)window.__showLanding();
+}
+$("backBtn").addEventListener("click",goBack);
+window.addEventListener("popstate",()=>{goBack();});
 
 /* ================= Beranda ================= */
 const POPULAR_ROUTES=[
@@ -1286,7 +1414,8 @@ const CATEGORIES=[
   ["🛵","Jalanan","Ojol, angkot, mobil, shuttle","Jalanan"]];
 function showHome(){
   view="home";closeDetail();
-  setHead("RuteTrip. Mau ke mana?","Ketik dari mana ke mana. Rutenya biar kami yang mikirin.","");
+  setHead("RuteTrip. Mau ke mana?","Ketik dari mana ke mana. Rutenya biar kami yang mikirin.","Awal");
+  $("backBtn").onclick=()=>{if(window.__showLanding)window.__showLanding();};
   const cats=CATEGORIES.map(c=>{
     const n=MODES.filter(m=>m.group===c[3]).length;
     return `<button class="row" data-cat="${c[3]}"><span class="ic">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span><span class="right"><b>${n} moda</b></span><span class="chev">›</span></button>`;
@@ -1299,8 +1428,18 @@ function showHome(){
     <div class="listCard">${pops}</div>
     <div class="secTitle">Semua transportasi</div>
     <div class="listCard">${cats}</div>
+    <div class="secTitle">Aplikasi</div>
+    <div class="listCard">
+      <button class="row" id="goSettings"><span class="ic">⚙️</span><span><b>Pengaturan</b><small>Suara pemandu, 3D/2D, getar, peringatan arah salah</small></span><span class="chev">›</span></button>
+      <button class="row" id="goDownload"><span class="ic">⬇</span><span><b>Download aplikasi</b><small>Pasang RuteTrip di layar utama HP, bisa dibuka offline</small></span><span class="chev">›</span></button>
+    </div>
+    <a class="coffeeCard" href="https://saweria.co/empiredesign04" target="_blank" rel="noopener">
+      <span class="ic">☕</span><span><b>Suka dengan app ini? Traktir kopi yuk!!</b>
+      <small>Dukunganmu bikin RuteTrip terus dikembangkan. Ketuk untuk ke Saweria.</small></span><span class="chev">›</span></a>
     <p class="note"><b>Jujur soal data:</b> waktu &amp; ongkos di sini <b>perkiraan</b> (snapshot 2 Januari 2027), bukan posisi kendaraan live. Cek jadwal pasti ke operator sebelum berangkat, apalagi kereta yang pakai reservasi.</p>`;
   $("goPlan").addEventListener("click",()=>showPlanner(true));
+  $("goSettings").addEventListener("click",openSettings);
+  $("goDownload").addEventListener("click",downloadApp);
   $("goNear").addEventListener("click",showNearby);
   document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>showCategory(b.dataset.cat)));
   document.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>{
@@ -1550,6 +1689,7 @@ function renderResults(){
 /* ================= Detail ================= */
 function closeDetail(){$("detail").classList.remove("show");selectedRoute=null;drawRoute();}
 $("detailClose").addEventListener("click",closeDetail);
+$("detailBack").addEventListener("click",closeDetail);
 function openDetail(r,keepPanel){
   selectedRoute=r;
   document.querySelectorAll(".routeCard").forEach((c,i)=>c.classList.toggle("sel",routes[i]===r));
@@ -1803,9 +1943,11 @@ function ticketHtml(r){
 }
 
 /* ================= Navigasi 3D real-time + kamera AR + suara ================= */
-const NV={map:null,markers:[],userMarker:null,watchId:null,stream:null,follow:true,voice:true,is3d:true,
+const NV={map:null,markers:[],userMarker:null,vehMarker:null,watchId:null,stream:null,follow:true,
+  voice:SET.voice,is3d:SET.is3d,
   step:0,route:null,pts:[],geo:[],user:null,heading:null,announced:{},dashTimer:null,wakeLock:null,
-  libPromise:null,stepIdx:{},lastPos:null,orientOn:false};
+  libPromise:null,stepIdx:{},lastPos:null,orientOn:false,
+  sim:false,simTimer:null,simDist:0,lastWrongSpeak:0,accessPrepended:false};
 const ROAD_MODES=["jalan","ojol","angkot","mobil","shuttle","bus","buskota","damri","tj","mikrotrans","royaltrans","transjabodetabek"];
 function bearingDeg(a,b){
   const y=Math.sin((b.lng-a.lng)*Math.PI/180)*Math.cos(b.lat*Math.PI/180);
@@ -1813,26 +1955,45 @@ function bearingDeg(a,b){
   return (Math.atan2(y,x)*180/Math.PI+360)%360;
 }
 function distTxt(m){return m>=1000?(m/1000).toFixed(1).replace(".",",")+" km":Math.round(m/10)*10+" m";}
-function pickVoice(){
-  if(!("speechSynthesis" in window))return null;
-  const vs=speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang));
-  if(!vs.length)return null;
-  const score=v=>{const n=v.name.toLowerCase();let s=0;
-    if(n.includes("google"))s+=5; if(n.includes("microsoft"))s+=4;
-    if(/natural|neural|online/.test(n))s+=6;
-    if(/damayanti|gadis|female|perempuan/.test(n))s+=3;
-    if(v.localService===false)s+=2; return s;};
-  return vs.sort((a,b)=>score(b)-score(a))[0];
+function voiceScore(v){
+  const n=(v.name||"").toLowerCase();let sc=0;
+  if(/natural|neural/.test(n))sc+=40;            /* suara neural = paling manusiawi */
+  if(n.includes("google"))sc+=30;                /* Google Bahasa Indonesia */
+  if(n.includes("microsoft"))sc+=26;             /* Microsoft Damayanti/Gadis/Ardi */
+  if(/damayanti|gadis|ardi|female|perempuan/.test(n))sc+=12;
+  if(/online/.test(n))sc+=10;
+  if(v.localService===false)sc+=8;               /* suara cloud biasanya lebih halus */
+  if(/espeak|festival|compact|robot|synth/.test(n))sc-=60; /* hindari yang kayak robot */
+  return sc;
 }
-if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>pickVoice();
-function speak(text){
-  if(!NV.voice||!("speechSynthesis" in window))return;
+function idVoices(){
+  if(!("speechSynthesis" in window))return[];
+  return speechSynthesis.getVoices().filter(v=>/^id/i.test(v.lang))
+    .sort((a,b)=>voiceScore(b)-voiceScore(a));
+}
+function pickVoice(){
+  const vs=idVoices();if(!vs.length)return null;
+  if(SET.voiceName){const chosen=vs.find(v=>v.name===SET.voiceName);if(chosen)return chosen;}
+  return vs[0];
+}
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{
+  pickVoice();
+  if($("setModal")&&$("setModal").classList.contains("open"))renderSettings();
+};
+function speak(text,force){
+  if((!NV.voice&&!force)||!("speechSynthesis" in window)||!text)return;
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang="id-ID";u.rate=0.97;u.pitch=1.03;
-    const v=pickVoice();if(v)u.voice=v;
-    speechSynthesis.speak(u);
+    /* Pecah per kalimat: jeda alami antar kalimat bikin suara jauh lebih manusiawi */
+    const parts=String(text).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+    const v=pickVoice();
+    parts.forEach(part=>{
+      const t=part.trim();if(!t)return;
+      const u=new SpeechSynthesisUtterance(t);
+      u.lang="id-ID";u.rate=SET.voiceRate||0.95;u.pitch=1.0;u.volume=1;
+      if(v)u.voice=v;
+      speechSynthesis.speak(u);
+    });
   }catch(e){}
 }
 function maneuverTxt(st,leg){
@@ -1913,7 +2074,8 @@ async function initNavMap(){
         NV.map.addLayer({id:"nav-3d-buildings",type:"fill-extrusion",source:"openmaptiles","source-layer":"building",minzoom:14,
           filter:["!=",["get","hide_3d"],true],
           paint:{"fill-extrusion-color":"#cfd8e6","fill-extrusion-height":["coalesce",["get","render_height"],8],
-            "fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0.85}},
+            "fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0.85},
+          layout:{visibility:SET.buildings?"visible":"none"}},
           label?label.id:undefined);
       }
     }catch(e){}
@@ -1958,6 +2120,108 @@ function updateUserMarker(){
   NV.userMarker.setLngLat([NV.user.lng,NV.user.lat]);
   if(NV.heading!=null)NV.userMarker.setRotation(NV.heading);
 }
+/* Objek 3D per kendaraan (SVG isometrik, tanpa library) */
+function vehicleKind(mode){
+  if(mode==="jalan")return"jalan";
+  if(["krl","lokal","kajj","mrt","lrt","lrtjakarta","whoosh","feeder","kabandara"].includes(mode))return"kereta";
+  if(mode==="shuttle")return"shuttle";
+  if(["bus","tj","mikrotrans","royaltrans","transjabodetabek","buskota","damri"].includes(mode))return"bus";
+  if(mode==="angkot")return"angkot";
+  if(mode==="ojol")return"motor";
+  return"mobil";
+}
+function vehicleSvg(mode){
+  const kind=vehicleKind(mode),c=modeColor(mode);
+  const wheel=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#14181f"/><circle cx="${x}" cy="${y}" r="${r*0.45}" fill="#cfd7e3"/>`;
+  const body={
+    kereta:`<rect x="14" y="10" width="36" height="34" rx="9" fill="${c}"/><rect x="19" y="16" width="26" height="13" rx="4" fill="#dff1ff"/>
+      <rect x="19" y="33" width="26" height="5" rx="2.5" fill="#ffffff" opacity=".85"/>${wheel(22,48,5)}${wheel(42,48,5)}
+      <rect x="10" y="52" width="44" height="3" rx="1.5" fill="#68707d"/>`,
+    bus:`<rect x="11" y="12" width="42" height="32" rx="8" fill="${c}"/><rect x="16" y="17" width="32" height="12" rx="3" fill="#dff1ff"/>
+      <rect x="16" y="33" width="32" height="4" rx="2" fill="#ffffff" opacity=".85"/>${wheel(20,47,5.5)}${wheel(44,47,5.5)}`,
+    shuttle:`<path d="M10 42 L14 20 Q15 14 22 14 L40 14 Q48 14 52 24 L54 42 Z" fill="${c}"/>
+      <path d="M17 20 L38 20 Q44 20 47 27 L17 27 Z" fill="#dff1ff"/>${wheel(20,45,5.5)}${wheel(45,45,5.5)}`,
+    angkot:`<path d="M10 42 L13 22 Q14 15 22 15 L39 15 Q47 15 51 25 L54 42 Z" fill="${c}"/>
+      <rect x="17" y="20" width="25" height="9" rx="2" fill="#dff1ff"/><rect x="10" y="34" width="44" height="4" fill="#ffffff" opacity=".8"/>
+      ${wheel(20,45,5.5)}${wheel(45,45,5.5)}`,
+    motor:`<circle cx="20" cy="44" r="8" fill="none" stroke="#14181f" stroke-width="4"/>
+      <circle cx="46" cy="44" r="8" fill="none" stroke="#14181f" stroke-width="4"/>
+      <path d="M20 44 L30 30 L40 30 L46 44 M30 30 L26 22 L36 20" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="34" cy="13" r="6" fill="#f2c49b"/><path d="M28 13 a6 6 0 0 1 12 0 Z" fill="${c}"/>`,
+    mobil:`<path d="M8 42 L12 30 Q13 26 19 25 L24 17 Q26 13 32 13 L40 13 Q46 13 49 20 L55 27 Q57 30 56 42 Z" fill="${c}"/>
+      <path d="M26 24 L30 17 L39 17 L44 24 Z" fill="#dff1ff"/>${wheel(19,44,6)}${wheel(46,44,6)}`,
+    jalan:`<circle cx="32" cy="11" r="6.5" fill="#f2c49b"/><path d="M32 18 L30 32" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M31 23 L22 30 M31 23 L41 28" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 32 L23 46 M30 32 L39 43" stroke="#24304a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="22" cy="48" r="3" fill="#14181f"/><circle cx="40" cy="45" r="3" fill="#14181f"/>`
+  }[kind];
+  return `<svg viewBox="0 0 64 58" aria-hidden="true">${body}</svg>`;
+}
+function updateVehicleMarker(){
+  if(!NV.map||!window.maplibregl||!NV.route)return;
+  const leg=NV.route.legs[NV.step];if(!leg)return;
+  if(!SET.vehicle3d){if(NV.vehMarker){NV.vehMarker.remove();NV.vehMarker=null;}return;}
+  const pos=NV.user||NV.pts[NV.step];if(!pos)return;
+  if(!NV.vehMarker){
+    const el=document.createElement("div");el.className="veh3d";
+    el.innerHTML=`<div class="shadow"></div><div class="bob"></div>`;
+    NV.vehMarker=new maplibregl.Marker({element:el,anchor:"bottom"}).setLngLat([pos.lng,pos.lat]).addTo(NV.map);
+  }
+  const bob=NV.vehMarker.getElement().querySelector(".bob");
+  const kind=vehicleKind(leg.mode);
+  if(bob.dataset.kind!==kind){bob.dataset.kind=kind;bob.innerHTML=vehicleSvg(leg.mode);}
+  NV.vehMarker.setLngLat([pos.lng,pos.lat]);
+}
+/* Leg akses: dari posisi pengguna sekarang ke titik naik pertama
+   (mis. di rumah -> diarahkan ke KCP dulu, baru shuttle ke Bandung) */
+function buildAccessLeg(user,firstPt){
+  if(!user||!firstPt)return null;
+  const km=haversineKm(user,firstPt);
+  if(km<0.15)return null;
+  const mode=km<=1.2?"jalan":"ojol";
+  const durMin=mode==="jalan"?Math.max(3,km*11):km*2.6+5;
+  const durMax=mode==="jalan"?Math.max(5,km*14):km*4+10;
+  return{from:null,to:null,fromLabel:"Posisi saya sekarang",toLabel:firstPt.label,
+    fromAddr:"Posisi GPS kamu",toAddr:"Titik naik pertama",
+    mode,label:mode==="jalan"?"Jalan kaki ke titik naik":"Ojol ke titik naik",
+    durMin,durMax,fareMin:mode==="jalan"?0:Math.round((9000+km*2200)/1000)*1000,
+    fareMax:mode==="jalan"?0:Math.round((13000+km*3000)/1000)*1000,
+    detail:`Dari posisi kamu sekarang ke ${firstPt.label} (±${km.toFixed(1).replace(".",",")} km). Sampai sana, lanjut langkah berikutnya.`,
+    warn:"",macet:"Rendah",comfort:3.0,stops:["Posisi saya sekarang",firstPt.label],access:true,fromGps:true,
+    instruction:`Pertama, menuju ${firstPt.label} dulu ya — ${mode==="jalan"?"jalan kaki":"naik ojol"} dari posisi kamu sekarang. Ikuti panahnya sampai titik naik.`};
+}
+function getPosOnce(timeoutMs){
+  return new Promise(resolve=>{
+    if(!navigator.geolocation)return resolve(null);
+    let done=false;
+    const finish=v=>{if(!done){done=true;resolve(v);}};
+    setTimeout(()=>finish(null),timeoutMs||6000);
+    navigator.geolocation.getCurrentPosition(
+      pos=>finish({lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy}),
+      ()=>finish(null),{enableHighAccuracy:true,maximumAge:10000,timeout:timeoutMs||6000});
+  });
+}
+/* Jarak tegak lurus (meter) dari titik ke garis rute leg aktif */
+function distToPolylineM(pt,coords){
+  if(!pt||!coords||coords.length<2)return Infinity;
+  const kx=111320*Math.cos(pt.lat*Math.PI/180),ky=110540;
+  const px=pt.lng*kx,py=pt.lat*ky;let best=Infinity;
+  for(let i=0;i<coords.length-1;i++){
+    const ax=coords[i].lng*kx,ay=coords[i].lat*ky,bx=coords[i+1].lng*kx,by=coords[i+1].lat*ky;
+    const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy||1;
+    let t=((px-ax)*dx+(py-ay)*dy)/len2;t=Math.max(0,Math.min(1,t));
+    const cx=ax+t*dx,cy=ay+t*dy;
+    best=Math.min(best,Math.hypot(px-cx,py-cy));
+  }
+  return best;
+}
+function relBearingTxt(rel){
+  const a=Math.abs(rel);
+  if(a<=25)return"Lurus terus";
+  if(a<=70)return rel>0?"Agak ke kanan":"Agak ke kiri";
+  if(a<=125)return rel>0?"Belok kanan":"Belok kiri";
+  return"Putar balik";
+}
 function currentInstruction(){
   const leg=NV.route.legs[NV.step];if(!leg)return {text:"Sampai tujuan. Selamat ya!",arrow:"🏁"};
   const g=NV.geo[NV.step];
@@ -1983,22 +2247,43 @@ function updateNavHud(){
     sub+=" · sisa "+distTxt(d)+" ke titik berikutnya";
     if(leg&&leg.mode==="jalan")sub+=" · ±"+Math.max(1,Math.round(d/78))+" mnt jalan";
     sub+=" · GPS ±"+Math.round(NV.user.accuracy||0)+" m";
-    $("arInfo").textContent="⬆ "+distTxt(d)+" lagi · "+(target.label||"tujuan");
-    const rel=((bearingDeg(NV.user,target)-(NV.heading||0))+360)%360;
-    $("arArrow").style.transform="rotate("+rel+"deg)";
+    $("arInfo").textContent=(leg?modeIcon(leg.mode)+" ":"")+distTxt(d)+" lagi · "+(target.label||"tujuan");
+    const relRaw=((bearingDeg(NV.user,target)-(NV.heading||0))+540)%360-180;
+    $("arArrow").style.transform="rotate("+relRaw+"deg)";
     [300,100,30].forEach(th=>{
       const key=NV.step+"-"+th;
       if(d<th&&!NV.announced[key]){NV.announced[key]=1;
         if(th===300)speak("Sebentar lagi, "+distTxt(d)+" lagi sampai "+(target.label||"titik berikutnya")+". Siap-siap ya.");
         if(th===100)speak("Hampir sampai, "+distTxt(d)+" lagi ke "+(target.label||"titik berikutnya")+".");
-        if(navigator.vibrate)navigator.vibrate(th===30?[200,80,200]:120);
+        if(SET.vibrate&&navigator.vibrate)navigator.vibrate(th===30?[200,80,200]:120);
       }
     });
     if(d<45&&NV.step<NV.route.legs.length-1){setNavStep(NV.step+1,true);return;}
     if(d<45&&NV.step===NV.route.legs.length-1&&!NV.announced.arrived){
       NV.announced.arrived=1;speak("Sampai! Kamu sudah di "+(target.label||"tujuan")+". Selamat ya, hati-hati turunnya.");
-      if(navigator.vibrate)navigator.vibrate([250,100,250]);
+      if(SET.vibrate&&navigator.vibrate)navigator.vibrate([250,100,250]);
     }
+    /* Penunjuk AR + peringatan kalau arah salah / melenceng dari rute */
+    const dirEl=$("arDir");if(dirEl)dirEl.textContent=relBearingTxt(relRaw)+" · "+distTxt(d);
+    let wrong="";
+    if(SET.wrongWay&&!NV.sim&&NV.heading!=null&&Math.abs(relRaw)>125&&d>40)
+      wrong="Kamu menghadap berlawanan arah dari tujuan langkah ini.";
+    const g=NV.geo[NV.step];
+    if(SET.wrongWay&&!NV.sim&&g&&g.coords&&(NV.user.accuracy||0)<80){
+      const off=distToPolylineM(NV.user,g.coords);
+      if(off>110)wrong="Kamu melenceng ±"+distTxt(off)+" dari garis rute. Kembali ke garis birunya ya.";
+    }
+    const wrongEl=$("arWrong");
+    if(wrongEl){
+      wrongEl.classList.toggle("show",!!wrong);
+      if(wrong)wrongEl.innerHTML="⚠️ Sepertinya arahmu salah<small>"+esc(wrong)+" Putar badan mengikuti panah biru ya.</small>";
+    }
+    if(wrong&&Date.now()-NV.lastWrongSpeak>20000){
+      NV.lastWrongSpeak=Date.now();
+      speak("Sepertinya arahmu salah. "+wrong+" Ikuti panah biru di layar ya.");
+      if(SET.vibrate&&navigator.vibrate)navigator.vibrate([160,70,160]);
+    }
+    updateVehicleMarker();
   }else{
     sub+=" · menunggu GPS… izinkan lokasi biar posisimu bergerak real-time";
     $("arInfo").textContent=target?("Menuju "+target.label):"Menuju tujuan";
@@ -2007,6 +2292,7 @@ function updateNavHud(){
 }
 function setNavStep(i,auto){
   NV.step=Math.max(0,Math.min(NV.route.legs.length-1,i));
+  NV.simDist=0;
   refreshNavRoute();updateNavHud();
   const leg=NV.route.legs[NV.step];
   if(leg)speak((auto?"Oke, lanjut langkah berikutnya. ":"") + leg.instruction);
@@ -2017,6 +2303,7 @@ function startGps(){
   if(!navigator.geolocation){toast("Browser ini tidak mendukung GPS");return;}
   if(NV.watchId!=null)navigator.geolocation.clearWatch(NV.watchId);
   NV.watchId=navigator.geolocation.watchPosition(pos=>{
+    if(NV.sim)return;
     const c=pos.coords,nu={lat:c.latitude,lng:c.longitude,accuracy:c.accuracy,speed:c.speed};
     if(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)NV.heading=c.heading;
     else if(NV.lastPos&&haversineKm(NV.lastPos,nu)*1000>6)NV.heading=bearingDeg(NV.lastPos,nu);
@@ -2072,25 +2359,44 @@ async function toggleCamera(on){
 }
 async function openNav3d(startCamera){
   if(!selectedRoute||!originSel||!destSel){toast("Pilih rute dulu ya");return;}
-  NV.route=selectedRoute;NV.pts=routePoints(selectedRoute);NV.step=0;NV.geo=[];NV.announced={};NV.stepIdx={};
+  toast("Mengambil posisi kamu… biar diarahkan dari tempatmu sekarang");
+  const me=await getPosOnce(6000);
+  const basePts=routePoints(selectedRoute);
+  const access=me?buildAccessLeg(me,basePts[0]):null;
+  NV.route=access?{...selectedRoute,legs:[access,...selectedRoute.legs]}:selectedRoute;
+  NV.pts=access?[{lat:me.lat,lng:me.lng,label:"Posisi saya sekarang"},...basePts]:basePts;
+  NV.accessPrepended=!!access;
+  NV.step=0;NV.geo=[];NV.announced={};NV.stepIdx={};NV.simDist=0;NV.lastWrongSpeak=0;
+  NV.voice=SET.voice;NV.is3d=SET.is3d;
+  $("nvVoice").classList.toggle("on",NV.voice);
+  $("nvVoice").textContent=NV.voice?"🔊 Suara":"🔇 Suara";
+  $("nv3d").classList.toggle("on",NV.is3d);
+  $("nv3d").textContent=NV.is3d?"🏙️ 3D":"🗺️ 2D";
   NV.follow=true;$("nvFollow").classList.add("on");
   $("nav3d").classList.add("open");
   $("navFallback").style.display="none";
-  updateNavHud();
-  try{if(navigator.wakeLock)NV.wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
+  if(me&&!NV.sim)NV.user=me;
+  updateNavHud();updateVehicleMarker();
+  try{if(SET.keepAwake&&navigator.wakeLock)NV.wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
   startOrientation();startGps();
   const leg0=NV.route.legs[0];
-  speak("Siap, kita mulai ya. "+(leg0?leg0.instruction:"")+" Saya temani sampai tujuan.");
+  speak(access
+    ? "Siap, kita mulai dari posisimu sekarang ya. "+leg0.instruction
+    : me
+      ? "Siap, kamu sudah dekat titik naik. "+(leg0?leg0.instruction:"")+" Saya temani sampai tujuan."
+      : "Siap, kita mulai ya. "+(leg0?leg0.instruction:"")+" Izinkan lokasi biar posisimu bergerak real-time.");
   initNavMap();
   (async()=>{ /* berurutan: server demo OSRM fair-use maks ±1 req/detik */
     for(let i=0;i<NV.route.legs.length;i++){
       NV.geo[i]=await fetchLegGeo(NV.route.legs[i],NV.pts[i],NV.pts[i+1]);
-      refreshNavRoute();if(i===NV.step)updateNavHud();
+      refreshNavRoute();if(i===NV.step){updateNavHud();updateVehicleMarker();}
     }
   })();
   if(startCamera)toggleCamera(true);
 }
 function closeNav3d(){
+  stopSim();
+  const w=$("arWrong");if(w)w.classList.remove("show");
   toggleCamera(false);
   $("nav3d").classList.remove("open");
   if(NV.watchId!=null){navigator.geolocation.clearWatch(NV.watchId);NV.watchId=null;}
@@ -2098,6 +2404,10 @@ function closeNav3d(){
   if(NV.wakeLock){try{NV.wakeLock.release();}catch(e){}NV.wakeLock=null;}
 }
 $("navClose").addEventListener("click",closeNav3d);
+$("navBack").addEventListener("click",closeNav3d);
+$("nvBack").addEventListener("click",closeNav3d);
+$("nvSettings").addEventListener("click",openSettings);
+$("nvSim").addEventListener("click",()=>NV.sim?stopSim():startSim());
 $("nvCam").addEventListener("click",()=>toggleCamera());
 $("nvFollow").addEventListener("click",e=>{
   NV.follow=!NV.follow;e.currentTarget.classList.toggle("on",NV.follow);
@@ -2105,12 +2415,12 @@ $("nvFollow").addEventListener("click",e=>{
   if(NV.follow&&!NV.user)toast("Menunggu GPS… pastikan izin lokasi aktif");
 });
 $("nv3d").addEventListener("click",e=>{
-  NV.is3d=!NV.is3d;e.currentTarget.classList.toggle("on",NV.is3d);
+  NV.is3d=!NV.is3d;SET.is3d=NV.is3d;saveSettings();e.currentTarget.classList.toggle("on",NV.is3d);
   e.currentTarget.textContent=NV.is3d?"🏙️ 3D":"🗺️ 2D";
   if(NV.map)NV.map.easeTo({pitch:NV.is3d?62:0,duration:700});
 });
 $("nvVoice").addEventListener("click",e=>{
-  NV.voice=!NV.voice;e.currentTarget.classList.toggle("on",NV.voice);
+  NV.voice=!NV.voice;SET.voice=NV.voice;saveSettings();e.currentTarget.classList.toggle("on",NV.voice);
   e.currentTarget.textContent=NV.voice?"🔊 Suara":"🔇 Suara";
   if(NV.voice)speak("Suara pemandu aktif. Saya temani sampai tujuan ya.");
   else if("speechSynthesis" in window)speechSynthesis.cancel();
@@ -2119,6 +2429,129 @@ $("nvPrev").addEventListener("click",()=>setNavStep(NV.step-1,false));
 $("nvNext").addEventListener("click",()=>setNavStep(NV.step+1,false));
 $("nvFit").addEventListener("click",()=>{NV.follow=false;$("nvFollow").classList.remove("on");fitNav();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nav3d").classList.contains("open"))closeNav3d();});
+
+/* ================= Mode tes jalan (posisi contoh bergerak di rute) ================= */
+function legCoords(i){
+  const g=NV.geo[i];
+  if(g&&g.coords&&g.coords.length>1)return g.coords;
+  return[NV.pts[i],NV.pts[i+1]].filter(Boolean);
+}
+function pointAlong(coords,distM){
+  let acc=0;
+  for(let i=0;i<coords.length-1;i++){
+    const seg=haversineKm(coords[i],coords[i+1])*1000;
+    if(acc+seg>=distM){
+      const t=seg?(distM-acc)/seg:0;
+      return{lat:coords[i].lat+(coords[i+1].lat-coords[i].lat)*t,
+        lng:coords[i].lng+(coords[i+1].lng-coords[i].lng)*t,
+        heading:bearingDeg(coords[i],coords[i+1]),done:false};
+    }
+    acc+=seg;
+  }
+  const last=coords[coords.length-1];
+  return{lat:last.lat,lng:last.lng,heading:NV.heading||0,done:true,total:acc};
+}
+function startSim(){
+  if(!NV.route)return;
+  NV.sim=true;NV.simDist=0;
+  $("nvSim").classList.add("on");$("nvSim").textContent="⏸ Berhenti tes";
+  $("simChip").classList.add("show");
+  toast("Mode tes: posisi contoh bergerak mengikuti rute. Ketuk ‹ Kembali kapan aja buat keluar.");
+  clearInterval(NV.simTimer);
+  NV.simTimer=setInterval(()=>{
+    if(!NV.sim||!NV.route)return;
+    const coords=legCoords(NV.step);
+    const total=coords.reduce((sum,c,i)=>i?sum+haversineKm(coords[i-1],c)*1000:0,0);
+    const speed=Math.max(9,total/55); /* ±55 detik per langkah biar enak ngetes */
+    NV.simDist+=speed*0.5;
+    const pos=pointAlong(coords,NV.simDist);
+    NV.user={lat:pos.lat,lng:pos.lng,accuracy:8};
+    NV.heading=pos.heading;
+    updateUserMarker();updateVehicleMarker();updateNavHud();
+    if(NV.follow&&NV.map)NV.map.easeTo({center:[pos.lng,pos.lat],bearing:pos.heading,
+      pitch:NV.is3d?62:0,zoom:Math.max(NV.map.getZoom(),16.4),duration:480,
+      padding:{top:170,bottom:90,left:0,right:0}});
+    if(pos.done&&NV.step>=NV.route.legs.length-1){stopSim();toast("Mode tes selesai — sudah sampai tujuan contoh ✓");}
+  },500);
+}
+function stopSim(){
+  if(!NV.sim&&!NV.simTimer)return;
+  NV.sim=false;clearInterval(NV.simTimer);NV.simTimer=null;
+  const b=$("nvSim");if(b){b.classList.remove("on");b.textContent="▶ Tes jalan";}
+  const chip=$("simChip");if(chip)chip.classList.remove("show");
+}
+
+/* ================= Pengaturan ================= */
+function setRow(icon,title,desc,ctl){
+  return `<div class="setRow"><span class="ic">${icon}</span><span><b>${title}</b><small>${desc}</small></span><span class="ctl">${ctl}</span></div>`;
+}
+function tgl(key){return `<button class="tgl ${SET[key]?"on":""}" data-set="${key}" aria-label="Saklar ${key}"></button>`;}
+function renderSettings(){
+  const vs=idVoices();
+  const voiceOpts=vs.length
+    ? vs.map(v=>`<option value="${esc(v.name)}" ${(SET.voiceName?v.name===SET.voiceName:v===vs[0])?"selected":""}>${esc(v.name)}${voiceScore(v)>=30?" ★ manusiawi":""}</option>`).join("")
+    : `<option value="">Suara Bahasa Indonesia belum terdeteksi di perangkat ini</option>`;
+  $("setBody").innerHTML=`
+    <div class="setSec">Suara pemandu</div>
+    <div class="setCard">
+      ${setRow("🔊","Suara pemandu","Petunjuk arah dibacakan seperti pemandu perjalanan.",tgl("voice"))}
+      ${setRow("🎙️","Pilih suara","Pilih yang bertanda ★ manusiawi (Google / Microsoft Natural). Suara bawaan HP yang kasar biasanya yang bikin terdengar kayak robot.",
+        `<select id="setVoiceName">${voiceOpts}</select>`)}
+      ${setRow("🐢","Kecepatan bicara","Geser kiri lebih santai, kanan lebih cepat.",
+        `<input type="range" id="setVoiceRate" min="0.8" max="1.15" step="0.01" value="${SET.voiceRate}">`)}
+      ${setRow("▶️","Tes suara","Dengarkan contohnya sebelum berangkat.",`<button class="setBtn" id="setVoiceTest">Tes suara</button>`)}
+    </div>
+    <div class="setSec">Peta &amp; navigasi</div>
+    <div class="setCard">
+      ${setRow("🏙️","Mode 3D","Peta miring dengan gedung 3D. Matikan untuk peta datar 2D.",tgl("is3d"))}
+      ${setRow("🏢","Gedung 3D","Tampilkan bangunan tiga dimensi saat zoom dekat.",tgl("buildings"))}
+      ${setRow("🚆","Objek kendaraan 3D","Kereta, bus, shuttle, motor, mobil &amp; pejalan kaki tampil sebagai objek 3D di posisi kamu.",tgl("vehicle3d"))}
+      ${setRow("⚠️","Peringatan arah salah","Kasih tahu kalau kamu menghadap berlawanan arah atau melenceng dari garis rute.",tgl("wrongWay"))}
+      ${setRow("📳","Getar","Getar saat hampir sampai titik transit / turun.",tgl("vibrate"))}
+      ${setRow("🔆","Layar tetap menyala","Layar tidak mati selama navigasi berjalan.",tgl("keepAwake"))}
+    </div>
+    <div class="setSec">Aplikasi</div>
+    <div class="setCard">
+      ${setRow("⬇","Download aplikasi","Pasang RuteTrip di layar utama HP, bisa dibuka offline.",`<button class="setBtn" id="setDownload">Download</button>`)}
+      ${setRow("☕","Suka dengan app ini? Traktir kopi yuk!!","Dukunganmu bikin RuteTrip terus dikembangkan.",
+        `<a class="setBtn alt" href="https://saweria.co/empiredesign04" target="_blank" rel="noopener">Traktir kopi</a>`)}
+      ${setRow("↩️","Reset pengaturan","Kembalikan semua pengaturan ke bawaan.",`<button class="setBtn alt" id="setReset">Reset</button>`)}
+    </div>
+    <p class="note">Kamera AR &amp; GPS butuh izin kamera + lokasi di browser. Posisi kamu tetap di HP ini, tidak dikirim ke mana-mana.</p>`;
+  document.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{
+    const key=b.dataset.set;SET[key]=!SET[key];saveSettings();
+    b.classList.toggle("on",SET[key]);applySettings(key);
+  }));
+  const sel=$("setVoiceName");
+  if(sel)sel.addEventListener("change",()=>{SET.voiceName=sel.value;saveSettings();});
+  const rate=$("setVoiceRate");
+  if(rate)rate.addEventListener("input",()=>{SET.voiceRate=parseFloat(rate.value);saveSettings();});
+  $("setVoiceTest").addEventListener("click",()=>{
+    speak("Halo, saya pemandu perjalananmu. Sebentar lagi belok kiri ya, terus lurus sampai stasiun. Santai aja, saya temani sampai tujuan.",true);
+  });
+  $("setDownload").addEventListener("click",downloadApp);
+  $("setReset").addEventListener("click",()=>{
+    SET={...SET_DEFAULT};saveSettings();renderSettings();applySettings("all");
+    toast("Pengaturan dikembalikan ke bawaan ✓");
+  });
+}
+function applySettings(key){
+  NV.voice=SET.voice;NV.is3d=SET.is3d;
+  const vb=$("nvVoice");if(vb){vb.classList.toggle("on",NV.voice);vb.textContent=NV.voice?"🔊 Suara":"🔇 Suara";}
+  const db=$("nv3d");if(db){db.classList.toggle("on",NV.is3d);db.textContent=NV.is3d?"🏙️ 3D":"🗺️ 2D";}
+  if(NV.map){
+    if(key==="is3d"||key==="all")NV.map.easeTo({pitch:NV.is3d?62:0,duration:600});
+    if((key==="buildings"||key==="all")&&NV.map.getLayer("nav-3d-buildings"))
+      NV.map.setLayoutProperty("nav-3d-buildings","visibility",SET.buildings?"visible":"none");
+  }
+  if(key==="vehicle3d"||key==="all")updateVehicleMarker();
+  if(!SET.voice&&"speechSynthesis" in window)speechSynthesis.cancel();
+}
+function openSettings(){renderSettings();$("setModal").classList.add("open");}
+function closeSettings(){$("setModal").classList.remove("open");}
+$("setBack").addEventListener("click",closeSettings);
+$("setModal").addEventListener("click",e=>{if(e.target===$("setModal"))closeSettings();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();});
 
 /* ================= Landing page ================= */
 (function(){
@@ -2133,7 +2566,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nav3d").classLis
     setTimeout(()=>{landing.style.display="none";},reduced?0:380);
     if(action)action();
   }
+  window.__showLanding=function(){
+    entered=false;
+    landing.style.display="";
+    landing.removeAttribute("aria-hidden");
+    requestAnimationFrame(()=>landing.classList.remove("gone"));
+  };
   $("landStart").addEventListener("click",()=>enterApp(()=>showPlanner(true)));
+  $("landDownload").addEventListener("click",downloadApp);
+  $("landSettings").addEventListener("click",openSettings);
   document.querySelectorAll("[data-land-route]").forEach(b=>b.addEventListener("click",()=>{
     const[f,t]=b.dataset.landRoute.split("|");
     enterApp(()=>setExample(f,t));
