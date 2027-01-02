@@ -207,6 +207,68 @@ footer b{color:#fff}
 .fare-box .total td{border-bottom:0;font-weight:800;color:var(--navy2);font-size:15.5px}
 .trip-status{display:none;margin-top:12px;background:#e8f7ef;border:1px solid #b7e3c8;color:#14532d;border-radius:13px;padding:12px 15px;font-size:14px}
 .sheet-actions select{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+
+/* SIMPEL-MOBILE */
+.fold{margin-top:14px}
+.fold>summary{cursor:pointer;font-weight:800;color:var(--navy);background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px 16px;font-size:15px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.disrupt>summary{cursor:pointer;font-weight:800;color:#8c2b2b;font-size:15.5px;list-style:none;padding:2px 0}
+.disrupt>summary::-webkit-details-marker{display:none}
+.disrupt p{margin-top:10px}
+@media(max-width:700px){
+  .wrap{padding:0 14px}
+  .nav{padding:10px 0}
+  .hero-in{padding:26px 0 70px}
+  .hero h1{font-size:29px;margin-bottom:8px}
+  .hero p{font-size:15px}
+  .hero-stats{display:none}
+  .eyebrow{margin-bottom:10px;font-size:12px}
+  .search-card{margin-top:-52px;padding:16px;border-radius:18px}
+  .steps{display:none}
+  .form-grid{gap:9px}
+  input[type=text],input[type=time]{padding:14px;font-size:16px}
+  .swap{width:42px;height:52px}
+  .quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick button{white-space:nowrap;padding:9px 14px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-top:12px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:10px 16px}
+  .form-foot{position:sticky;bottom:10px;background:var(--card);padding:10px 0 2px;z-index:20}
+  .form-foot .btn[type=submit]{flex:1;justify-content:center;padding:15px 10px!important}
+  .form-foot span{display:none}
+  section{padding:30px 0 4px}
+  h2{font-size:23px}
+  .sub{margin-bottom:14px;font-size:14.5px}
+  .verdict{padding:15px 16px}
+  .verdict .ico{font-size:22px}
+  .verdict b{font-size:16px}
+  .verdict p{font-size:14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:16px 0 10px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap}
+  .route{padding:14px 15px;margin-bottom:10px}
+  .route-times .clock{font-size:18px}
+  .route-sub{display:none}
+  .station-chain{font-size:13px}
+  .mode-chip{font-size:12.5px;padding:4px 9px}
+  .detail-link{font-size:16px;padding:10px 6px}
+  .map-card{padding:14px}
+  .map-card p#mapCaption{display:none}
+  .popular{grid-template-columns:1fr 1fr;gap:12px}
+  .pop-card img{height:86px}
+  .pop-card div{padding:11px 12px}
+  .pop-card p{display:none}
+  #cara{display:none}
+  .sched-tools select{min-width:0;flex:1}
+  .sched-card{padding:13px 15px}
+  .sheet{max-height:96vh;padding:18px 16px 24px}
+  .sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sheet-actions .btn,.sheet-actions select{justify-content:center;padding:13px 8px;font-size:14px;width:100%}
+  .tl-row{grid-template-columns:44px 20px 1fr;gap:7px}
+  .transit-note{margin-left:0}
+  footer{margin-top:36px;padding:26px 0 22px}
+}
 </style>
 </head>
 <body>
@@ -220,7 +282,7 @@ footer b{color:#fff}
   <div class="wrap hero-in">
     <span class="eyebrow">Jabodetabek · Karawang · Bandung</span>
     <h1>Mau ke mana?<br>Rutenya biar kami yang mikirin.</h1>
-    <p>Ketik alamat atau tempat apa aja — mal, kampus, perumahan, kawasan industri. RuteTrip menyusun rute door-to-door mulai dari jalan kaki, lalu membandingkan 21 moda transportasi umum dan jalanan.</p>
+    <p>Ketik asal &amp; tujuan, kami carikan rute terbaiknya.</p>
     <div class="hero-stats">
       <div><b>45</b><span>stasiun, terminal &amp; titik naik</span></div>
       <div><b>21 moda</b><span>dalam sekali cari</span></div>
@@ -293,8 +355,8 @@ footer b{color:#fff}
   <h2 id="hasilTitle">Rekomendasi rute</h2>
   <p class="sub" id="hasilSub"></p>
   
-  <div class="disrupt" id="disruptBox">
-    <h3>🚨 Ada gangguan / keterlambatan?</h3>
+  <details class="disrupt" id="disruptBox">
+    <summary>🚨 Ada gangguan / keterlambatan? — ketuk untuk cari alternatif</summary>
     <p>Pilih layanan yang terganggu — RuteTrip langsung menambahkan estimasi delay ke rute yang kena dan menampilkan <b>rute alternatif terbaik yang menghindari layanan itu</b>. Info gangguan resmi tetap cek ke operator (tautan di bawah), karena tidak ada feed live publik yang bisa ditampilkan di sini.</p>
     <div class="row">
       <div><label class="f" for="disruptSvc">Layanan terganggu</label>
@@ -315,7 +377,7 @@ footer b{color:#fff}
     </div>
     <div class="alt" id="disruptAlt"></div>
     <div class="links">Cek info resmi: <a href="https://x.com/CommuterLine" target="_blank" rel="noopener">KAI Commuter di X (@CommuterLine)</a> · <a href="https://www.kai.id" target="_blank" rel="noopener">KAI</a> · <a href="https://transjakarta.co.id" target="_blank" rel="noopener">Transjakarta</a> · <a href="https://jakartamrt.co.id" target="_blank" rel="noopener">MRT Jakarta</a></div>
-  </div>
+  </details>
   <div class="verdict"><div class="ico">🏆</div><div><b id="verdictTitle"></b><p id="verdictText"></p></div></div>
   <div class="tabs" id="modeTabs" role="tablist" aria-label="Filter jenis rute"></div>
   <div class="results-layout">
@@ -328,14 +390,16 @@ footer b{color:#fff}
       <p style="margin-top:8px"><a id="osmLink" href="#" target="_blank" rel="noopener">Buka arah di OpenStreetMap ↗</a> · <a id="gmapsLink" href="#" target="_blank" rel="noopener">Google Maps ↗</a></p>
     </aside>
   </div>
+  <details class="fold"><summary>ℹ️ Catatan jadwal &amp; tarif (ketuk untuk baca)</summary>
   <div class="note">⚠️ Jadwal KA lokal, KA jarak jauh, dan Whoosh tidak sesering KRL — kelewat satu bisa nunggu lama, dan tiketnya perlu reservasi (Access by KAI / aplikasi Whoosh). KRL, MRT, LRT, dan Transjakarta dibayar pakai kartu uang elektronik / aplikasi.</div>
   <div class="note blue">🚌 <b>Tarif Transjakarta berubah awal 2027:</b> 1 Januari tarif khusus Tahun Baru Rp1, lalu mulai <b>2 Januari 2027</b> BRT/non-BRT maksimal Rp5.000 per 3 jam (termasuk pindah BRT/non-BRT/Mikrotrans), Mikrotrans saja Rp2.000, Transjabodetabek maksimal Rp10.000 per 3 jam. Angka di hasil pencarian sudah memakai tarif baru mulai 2 Januari. Ada juga paket bulanan: intramoda Rp200.000/bulan dan antarmoda (termasuk MRT/LRT) Rp400.000/bulan — cek info resmi Transjakarta sebelum berangkat.</div>
+</details>
 </div></section>
 
 
 <section id="jadwal"><div class="wrap">
   <h2>Jadwal kereta &amp; kendaraan berikutnya</h2>
-  <p class="sub">Pilih stasiun/terminal dan jamnya. <b>KA Lokal Walahar/Jatiluhur memakai jadwal Gapeka berlaku 1 Desember 2026</b> (jam pasti, ditandai kuning). Layanan lain ditampilkan sebagai <b>estimasi pola keberangkatan</b> dari frekuensi layanannya — bukan posisi live, jadi cocokkan dengan papan informasi/aplikasi operator.</p>
+  <p class="sub">Jam kuning = jadwal pasti KA Lokal. Tanda ± = estimasi frekuensi, bukan posisi live.</p>
   <div class="sched-tools">
     <div><label class="f" for="schedStation">Stasiun / terminal</label><select id="schedStation"></select></div>
     <div><label class="f" for="schedTime">Mulai jam (WIB)</label><input type="time" id="schedTime"></div>
@@ -349,6 +413,7 @@ footer b{color:#fff}
 <section id="transportasi"><div class="wrap">
   <h2>Semua transportasi umum</h2>
   <p class="sub">21 moda yang dipakai RuteTrip menyusun rute, lengkap dengan estimasi tarif, jam layanan, cara bayar, dan cakupannya.</p>
+  <details class="fold"><summary>🚌 Lihat semua 21 moda transportasi</summary>
   <div class="catalog-tools">
     <input type="search" id="catalogSearch" placeholder="Cari moda… cth. Transjakarta, Whoosh, angkot">
     <div class="chips" id="catalogChips" style="margin:0">
@@ -360,6 +425,7 @@ footer b{color:#fff}
     </div>
   </div>
   <div class="catalog" id="catalogGrid"></div>
+</details>
 </div></section>
 
 <section id="populer"><div class="wrap">
@@ -1551,7 +1617,7 @@ function renderSchedule(){
   const cards=[...services.values()].map(svc=>{
     const nd=nextDepartures(svc.mode,svc.label,svc.from,svc.to,ready,3);
     return{...svc,nd,first:nd.times.length?nd.times[0].time:9999};
-  }).filter(c=>c.nd.times.length).sort((a,b)=>a.first-b.first);
+  }).filter(c=>c.nd.times.length).sort((a,b)=>a.first-b.first).slice(0,8);
   $("schedGrid").innerHTML=cards.length?cards.map(c=>`
     <article class="sched-card">
       <b>${MODE[c.mode].icon} ${esc(c.label)}</b>
@@ -1580,7 +1646,8 @@ function loadFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[];}ca
 function saveFavs(f){try{localStorage.setItem(FAV_KEY,JSON.stringify(f.slice(0,12)));}catch(e){}}
 function renderFavs(){
   const favs=loadFavs();
-  $("favEmpty").style.display=favs.length?"none":"";
+  $("favEmpty").style.display="none";
+  $("favBar").style.display=favs.length?"flex":"none";
   $("favList").innerHTML="";
   favs.forEach((f,i)=>{
     const b=document.createElement("button");
