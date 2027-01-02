@@ -157,19 +157,61 @@ details.more p{font-size:13px;color:var(--mut);line-height:1.6;margin-top:6px}
 .actBtn.alt{background:var(--card);color:var(--blue);border:1.5px solid #c9d7fb}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:60;background:#14181f;color:#fff;padding:13px 20px;border-radius:99px;font-size:14px;font-weight:650;box-shadow:0 12px 34px rgba(0,0,0,.35);transition:transform .35s;max-width:calc(100vw - 40px);text-align:center}
 #toast.show{transform:translate(-50%,0)}
-/* ===== Mobile: bottom sheet ===== */
+/* ===== Mobile: bottom sheet, target sentuh besar, aman keyboard & safe-area ===== */
 @media (max-width:760px){
-  #panel{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;max-height:74dvh;border-radius:26px 26px 0 0}
+  *{-webkit-tap-highlight-color:transparent}
+  #panel{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;max-height:78dvh;border-radius:26px 26px 0 0}
   #panel.hide{transform:translateY(112%)}
-  #headTitle{font-size:24px}
-  #panelHead{padding:16px 18px 14px}
-  #detail{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;max-height:88dvh;border-radius:26px 26px 0 0;transform:translateY(112%)}
+  #panelHead{padding:10px 18px 12px;touch-action:pan-y}
+  #panelHead::before{display:none}
+  .grabHandle{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.55);margin:2px auto 10px}
+  #detail .grabHandle{background:#cfd7e3}
+  #headTitle{font-size:22px}
+  #headSub{font-size:13px;margin-top:4px}
+  #backBtn{min-height:40px;padding:9px 14px 9px 10px;margin-bottom:8px}
+  #hideBtn{width:44px;height:44px;font-size:19px}
+  #panelBody{padding:14px 14px calc(26px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #detail{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;max-height:92dvh;border-radius:26px 26px 0 0;transform:translateY(112%)}
   #detail.show{transform:none}
-  #mapCtl{bottom:auto;top:14px;right:12px}
-  #mapCtl button{width:42px;height:42px}
-  #attrib{bottom:auto;top:8px;left:8px}
-  #openChip{left:12px;top:12px}
+  #detailHead{padding:10px 18px 12px;touch-action:pan-y}
+  #detailClose{width:44px;height:44px;right:12px;top:12px}
+  #detailTitle{font-size:23px;padding-right:52px}
+  #detailBody{padding:14px 14px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .actRow{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 32%);padding:16px 0 calc(4px + env(safe-area-inset-bottom));margin-bottom:0}
+  .actBtn{min-height:54px;display:grid;place-items:center;font-size:15px}
+  #mapCtl{bottom:auto;top:12px;right:12px;gap:8px}
+  #mapCtl button{width:46px;height:46px}
+  #attrib{bottom:auto;top:8px;left:8px;font-size:10px}
+  #openChip{left:12px;top:36px;min-height:48px;padding:12px 18px}
+  .bigAction{padding:16px;min-height:76px}
+  .row{min-height:66px;padding:14px}
+  .row .right{max-width:38%}
+  .odRow{padding:11px 0}
+  .odRow input{font-size:17px;min-height:32px;padding-right:44px}
+  #swapBtn{width:48px;height:48px;right:10px}
+  .sug{max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
+  .sug button{min-height:58px;padding:11px 14px}
+  .sug small{max-width:calc(100vw - 110px)}
+  .quickRow,.optRow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .quickRow::-webkit-scrollbar,.optRow::-webkit-scrollbar{display:none}
+  .quick,.chip{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:10px 15px;font-size:14px}
+  .optRow .lbl{flex:none}
+  #timeInp{min-height:44px;font-size:14px;flex:none}
+  .routeCard{padding:17px 15px 15px}
+  .routeCard .top{flex-wrap:wrap;row-gap:2px}
+  .routeCard .dur{font-size:25px}
+  .routeCard .fare b{font-size:15.5px}
+  .badge{font-size:12.5px;padding:5px 10px}
+  .chain{font-size:13.5px}
+  .metaLine{font-size:13px;line-height:1.45}
+  .tl{margin-left:58px}
+  .tlTime{left:-64px;width:40px;font-size:12px}
+  details.more summary{padding:8px 0;min-height:40px}
+  #toast{bottom:calc(20px + env(safe-area-inset-bottom));width:max-content}
 }
+.grabHandle{display:none}
+@media (max-width:760px){.grabHandle{display:block}}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(255,176,32,.85);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -189,13 +231,14 @@ details.more p{font-size:13px;color:var(--mut);line-height:1.6;margin-top:6px}
 
 <main id="panel">
   <div id="panelHead">
+    <div class="grabHandle" aria-hidden="true"></div>
     <button id="backBtn">‹ Kembali</button>
     <div class="headRow">
       <div>
         <h1 id="headTitle">RuteTrip. Mau ke mana?</h1>
         <p id="headSub">Ketik dari mana ke mana. Rutenya biar kami yang mikirin.</p>
       </div>
-      <button id="hideBtn" aria-label="Sembunyikan panel">⌄</button>
+      <button id="hideBtn" aria-label="Sembunyikan panel, lihat peta" title="Lihat peta">⌄</button>
     </div>
   </div>
   <div id="panelBody"></div>
@@ -203,6 +246,7 @@ details.more p{font-size:13px;color:var(--mut);line-height:1.6;margin-top:6px}
 
 <aside id="detail" aria-label="Detail perjalanan">
   <div id="detailHead">
+    <div class="grabHandle" aria-hidden="true"></div>
     <button id="detailClose" aria-label="Tutup detail">✕</button>
     <div id="detailTitle">—</div>
     <div id="detailSub">—</div>
@@ -1021,6 +1065,15 @@ function setHead(title,sub,backLabel){
   const b=$("backBtn");if(backLabel){b.textContent="‹ "+backLabel;b.classList.add("show");}else b.classList.remove("show");
 }
 $("hideBtn").addEventListener("click",()=>{$("panel").classList.add("hide");$("openChip").classList.add("show");});
+function swipeDownToClose(el,fn){
+  let y0=null;
+  el.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;},{passive:true});
+  el.addEventListener("touchend",e=>{
+    if(y0!==null&&e.changedTouches[0].clientY-y0>64)fn();
+    y0=null;},{passive:true});
+}
+swipeDownToClose($("panelHead"),()=>{$("panel").classList.add("hide");$("openChip").classList.add("show");});
+swipeDownToClose($("detailHead"),()=>closeDetail());
 $("openChip").addEventListener("click",()=>{$("panel").classList.remove("hide");$("openChip").classList.remove("show");});
 $("backBtn").addEventListener("click",()=>{if(view==="planner"||view==="nearby"||view==="category")showHome();else showHome();});
 
@@ -1128,9 +1181,9 @@ function showPlanner(focusFrom){
   $("panelBody").innerHTML=`
     <div id="odCard">
       <div class="odRow"><span class="odDot"></span><div style="flex:1;min-width:0"><label>Dari</label>
-        <input id="fromInp" placeholder="Stasiun, tempat, alamat" autocomplete="off" value="${originSel?esc(originSel.label):""}"></div></div>
+        <input id="fromInp" placeholder="Stasiun, pool shuttle, tempat, alamat" autocomplete="off" inputmode="search" enterkeyhint="search" autocapitalize="words" value="${originSel?esc(originSel.label):""}"></div></div>
       <div class="odRow"><span class="odDot to"></span><div style="flex:1;min-width:0"><label>Ke</label>
-        <input id="toInp" placeholder="Stasiun, tempat, alamat" autocomplete="off" value="${destSel?esc(destSel.label):""}"></div></div>
+        <input id="toInp" placeholder="Stasiun, pool shuttle, tempat, alamat" autocomplete="off" inputmode="search" enterkeyhint="search" autocapitalize="words" value="${destSel?esc(destSel.label):""}"></div></div>
       <button id="swapBtn" aria-label="Tukar asal dan tujuan">⇅</button>
     </div>
     <div class="sug" id="sugBox"></div>
@@ -1294,7 +1347,10 @@ function renderResults(){
   }).join("")+`<p class="note">Warna di garis = moda kendaraannya, panjangnya sesuai lama perjalanan. Waktu &amp; ongkos <b>perkiraan</b>, bukan live — cek operator sebelum berangkat.</p>`;
   box.scrollIntoView({behavior:"smooth",block:"start"});
   box.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>openDetail(routes[+b.dataset.r])));
-  openDetail(routes[0],true);
+  if(innerWidth>760)openDetail(routes[0],true);
+  else{selectedRoute=routes[0];
+    document.querySelectorAll(".routeCard").forEach((c,i)=>c.classList.toggle("sel",i===0));
+    drawRoute();fitRoute();}
 }
 
 /* ================= Detail ================= */
@@ -1433,6 +1489,7 @@ function fitRoute(){
     if(Math.abs(b.x-a.x)<innerWidth*pad&&Math.abs(b.y-a.y)<innerHeight*0.72)break;
   }
   if(innerWidth>760)mapCenter.lng+=(maxLng-minLng)*0.24;
+  else mapCenter.lat-=(maxLat-minLat)*0.22;
   renderMap();
 }
 function centerMap(lat,lng,z){mapCenter={lat,lng};if(z)mapZoom=z;renderMap();}
