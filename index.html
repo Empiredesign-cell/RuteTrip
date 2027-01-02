@@ -213,9 +213,129 @@ details.more p{font-size:13px;color:var(--mut);line-height:1.6;margin-top:6px}
 .grabHandle{display:none}
 @media (max-width:760px){.grabHandle{display:block}}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(255,176,32,.85);outline-offset:2px}
+
+/* ===== Landing page (tampil tiap dibuka, satu ketuk masuk) ===== */
+#landing{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(165deg,#0f35a0 0%,#1746c8 52%,#1d5be0 100%);color:#fff;
+  transition:opacity .35s ease,transform .35s ease}
+#landing.gone{opacity:0;transform:translateY(-14px);pointer-events:none}
+.landWrap{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  max-width:1060px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
+.landTop{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.landLogo{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--blue);
+  display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 22px rgba(4,18,60,.35)}
+.landBrand{font-size:19px;font-weight:850;letter-spacing:-.01em}
+.landBadge{margin-left:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:7px 12px;border-radius:99px;font-size:12px;font-weight:750;text-align:right;line-height:1.35}
+.landGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.landH{font-size:clamp(32px,5.2vw,52px);line-height:1.08;font-weight:850;letter-spacing:-.025em}
+.landH em{font-style:normal;color:var(--amber)}
+.landSub{margin-top:14px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.88);max-width:46ch}
+.landCta{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--blue2);
+  font-size:16.5px;font-weight:850;padding:16px 26px;border-radius:99px;min-height:56px;
+  box-shadow:0 14px 34px rgba(4,18,60,.38);transition:transform .15s ease}
+.landCta:active{transform:scale(.97)}
+.landChips{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.landChips span{width:100%;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.landChip{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.38);color:#fff;
+  border-radius:99px;padding:11px 16px;font-size:14px;font-weight:750;min-height:46px;transition:background .15s ease}
+.landChip:active{background:rgba(255,255,255,.3)}
+.landNote{margin-top:24px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.75);max-width:52ch}
+/* Visual 3D tunggal: kartu rute miring berlapis, tilt mengikuti pointer */
+.landScene{perspective:1100px;display:grid;place-items:center;padding:14px 0}
+.landCard{position:relative;width:min(430px,88vw);aspect-ratio:4/3.1;transform-style:preserve-3d;
+  transform:rotateX(14deg) rotateY(-16deg);will-change:transform}
+.landLayer{position:absolute;inset:0;border-radius:26px}
+.landBase{background:linear-gradient(150deg,#ffffff,#e9efff);box-shadow:0 34px 70px rgba(4,18,60,.45);
+  transform:translateZ(0);overflow:hidden}
+.landBase::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(23,70,200,.09) 34px 35px),
+             repeating-linear-gradient(90deg,transparent 0 34px,rgba(23,70,200,.09) 34px 35px)}
+.landRoute{position:absolute;inset:0;transform:translateZ(34px)}
+.landRoute svg{width:100%;height:100%}
+.landRoutePath{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;
+  animation:landDash 2.6s linear infinite}
+@keyframes landDash{to{stroke-dashoffset:-26}}
+.landPin{position:absolute;transform:translate(-50%,-100%) translateZ(58px);text-align:center;z-index:3}
+.landPin i{display:block;width:30px;height:30px;margin:0 auto;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+  border:3px solid #fff;box-shadow:0 8px 18px rgba(10,25,60,.4)}
+.landPin b{position:relative;top:-24px;color:#fff;font-size:13px}
+.landPin small{display:block;margin-top:-8px;background:#14181f;color:#fff;font-size:11px;font-weight:750;
+  padding:3px 9px;border-radius:99px;white-space:nowrap}
+.landFloat{position:absolute;transform:translateZ(72px);background:#fff;color:var(--ink);border-radius:14px;
+  padding:9px 13px;font-size:12.5px;font-weight:800;box-shadow:0 16px 34px rgba(10,25,60,.32);white-space:nowrap}
+.landFloat small{display:block;color:var(--mut);font-weight:650;font-size:11px;margin-top:1px}
+.landFloat.f1{left:6%;bottom:9%}
+.landFloat.f2{right:5%;top:8%}
+.landShadow{position:absolute;left:8%;right:8%;bottom:-9%;height:34px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(3,14,48,.5),transparent 70%);transform:translateZ(-46px)}
+@media (prefers-reduced-motion:no-preference){
+  .landCard{animation:landFloatY 6s ease-in-out infinite}
+  @keyframes landFloatY{0%,100%{margin-top:0}50%{margin-top:-9px}}
+}
+@media (max-width:820px){
+  .landGrid{grid-template-columns:1fr;gap:8px}
+  .landScene{order:-1;padding:2px 0 6px}
+  .landCard{width:min(340px,84vw)}
+  .landTop{margin-bottom:14px}
+  .landBadge{font-size:11px;padding:6px 10px}
+  .landSub{font-size:15px}
+  .landCta{width:100%;justify-content:center}
+  .landChip{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  #landing{transition:none}
+  .landRoutePath{animation:none}
+  .landCard{animation:none}
+}
+/* Sentuhan profesional ringan di panel app */
+#panel,#detail{box-shadow:0 22px 56px rgba(10,25,60,.34)}
+.bigAction,.routeCard,.listCard,#odCard{box-shadow:0 3px 14px rgba(15,30,60,.08)}
+.bigAction,.routeCard{transition:transform .15s ease,box-shadow .15s ease}
+@media (hover:hover){.bigAction:hover,.routeCard:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(15,30,60,.13)}}
+
 </style>
 </head>
 <body>
+<section id="landing" aria-label="Selamat datang di RuteTrip">
+  <div class="landWrap">
+    <div class="landTop">
+      <span class="landLogo" aria-hidden="true">R</span>
+      <span class="landBrand">RuteTrip</span>
+      <span class="landBadge">Data harga &amp; jam diperbarui<br>2 Januari 2027</span>
+    </div>
+    <div class="landGrid">
+      <div>
+        <h1 class="landH">Mau ke mana?<br>Rutenya <em>biar kami</em> yang mikirin.</h1>
+        <p class="landSub">Ketik dari mana ke mana — keluar pilihan rute kereta, bus, shuttle &amp; ojol, lengkap sama ongkos, jam, dan langkah transitnya.</p>
+        <button class="landCta" id="landStart" type="button">Mulai cari rute <span aria-hidden="true">→</span></button>
+        <div class="landChips">
+          <span>Rute populer</span>
+          <button class="landChip" type="button" data-land-route="karawang|jakarta-kota">Karawang → Jakarta Kota</button>
+          <button class="landChip" type="button" data-land-route="kcp-galuh-mas|pasteur-pool">KCP Galuh Mas → Pasteur (shuttle)</button>
+          <button class="landChip" type="button" data-land-route="karawang|bandung">Karawang → Bandung</button>
+        </div>
+        <p class="landNote">Harga &amp; jam di sini perkiraan snapshot 2 Januari 2027, bukan posisi kendaraan live. Cek jadwal pasti ke operator sebelum berangkat.</p>
+      </div>
+      <div class="landScene" id="landScene" aria-hidden="true">
+        <div class="landCard" id="landCard">
+          <div class="landShadow"></div>
+          <div class="landLayer landBase"></div>
+          <div class="landRoute">
+            <svg viewBox="0 0 400 310" preserveAspectRatio="none">
+              <path class="landRoutePath" d="M62 238 C 130 238, 140 150, 205 148 S 300 96, 338 66"/>
+              <circle cx="205" cy="148" r="7" fill="#fff" stroke="#1746c8" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="landPin" style="left:15.5%;top:82%"><i style="background:#14181f"></i><b>A</b><small>Karawang</small></div>
+          <div class="landPin" style="left:84.5%;top:26%"><i style="background:#1746c8"></i><b>B</b><small>Jakarta Kota</small></div>
+          <div class="landFloat f1">🚆 KA Lokal + KRL<small>transit Cikarang · Manggarai</small></div>
+          <div class="landFloat f2">±2 jam<small>ongkos mulai Rp7rb-an</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <div id="map" aria-label="Peta rute">
   <div id="tiles"></div>
   <svg id="routeSvg"></svg>
@@ -339,15 +459,15 @@ const MODES=[
 {id:"angkot",icon:"🚐",name:"Angkot",group:"Jalanan",fare:"Rp5rb–Rp10rb",hours:"±05.00–21.00",pay:"Tunai ke sopir",cover:"Trayek dalam kota & penyangga",source:"Estimasi tarif trayek setempat"},
 {id:"mobil",icon:"🚗",name:"Mobil / taksi online / travel",group:"Jalanan",fare:"Tol + bensin / tarif aplikasi",hours:"24 jam",pay:"Tunai / e-wallet / kartu",cover:"Door-to-door, paling fleksibel, kena macet",source:"Estimasi tol Gol I + BBM"},
 {id:"shuttle",icon:"🚙",name:"Shuttle / travel antar kota (pool-to-pool)",group:"Jalanan",fare:"Karawang–Bandung Rp77,5rb–Rp110rb",hours:"±04.00–22.30, jadwal tetap per operator",pay:"Reservasi online / loket pool, check-in 15–30 mnt sebelum berangkat",cover:"Pool asli: KCP/Festive Walk/TechnoMart/Broadway Galuh Mas, Klari, Melati ↔ Pasteur, Suci, Buah Batu, Dago, Dipatiukur; Jakarta–Bandung; Bekasi–Bandung",source:"Snapshot 2 Jan 2027: Traveloka, redBus, situs operator — harga/jadwal bisa berubah, cek saat pesan"},
-{id:"krl",icon:"🚆",name:"KRL Commuter Line",group:"Kereta",fare:"Rp3rb–Rp13rb (jarak)",hours:"±04.00–24.00",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bogor, Cikarang, Rangkasbitung, Tangerang, Tanjung Priok",source:"KAI Commuter, tarif per jarak"},
-{id:"lokal",icon:"🚞",name:"KA Lokal (Walahar/Jatiluhur)",group:"Kereta",fare:"Rp3rb–Rp4rb",hours:"±7x sehari, jadwal tetap",pay:"Access by KAI (reservasi H-7)",cover:"Karawang–Cikarang–Cikampek–Purwakarta",source:"KAI, cek jadwal di Access by KAI"},
+{id:"krl",icon:"🚆",name:"KRL Commuter Line",group:"Kereta",fare:"Rp3.000/25 km pertama + Rp1.000/10 km berikutnya",hours:"±04.00–24.00",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bogor, Cikarang, Rangkasbitung, Tangerang, Tanjung Priok",source:"KAI Commuter, tarif per jarak — snapshot 2 Jan 2027"},
+{id:"lokal",icon:"🚞",name:"KA Lokal (Walahar/Jatiluhur)",group:"Kereta",fare:"Rp3rb–Rp4rb",hours:"±7x sehari, jadwal tetap (Gapeka 1 Des 2026)",pay:"Access by KAI (reservasi H-7)",cover:"Karawang–Cikarang–Cikampek–Purwakarta",source:"KAI — jadwal Gapeka berlaku 1 Des 2026 masih yang berlaku di Jan 2027 (belum ada Gapeka 2027), cek Access by KAI"},
 {id:"kajj",icon:"🚄",name:"KA Jarak Jauh",group:"Kereta",fare:"Rp45rb–Rp350rb",hours:"Jadwal tetap per kereta",pay:"Access by KAI (reservasi)",cover:"Karawang–Jakarta–Bandung & antar kota Jawa",source:"KAI, tarif dinamis per kelas"},
-{id:"whoosh",icon:"⚡",name:"Whoosh (kereta cepat)",group:"Kereta",fare:"Rp125rb–Rp350rb (dinamis)",hours:"±06.00–21.00",pay:"Aplikasi Whoosh / loket KCIC",cover:"Halim–Karawang–Padalarang–Tegalluar",source:"KCIC, tidak semua jadwal berhenti di Karawang"},
+{id:"whoosh",icon:"⚡",name:"Whoosh (kereta cepat)",group:"Kereta",fare:"Premium Economy mulai Rp201rb dari Karawang, Rp311rb–Rp338rb Halim–Bandung (dinamis); Bisnis ±Rp503rb, First ±Rp668rb",hours:"Halim 06.25–21.25 (Minggu mulai 08.00), berhenti Karawang ±06.42–21.42",pay:"Aplikasi Whoosh / loket KCIC",cover:"Halim–Karawang–Padalarang–Tegalluar",source:"KCIC snapshot 2 Jan 2027 — tarif dinamis, cek aplikasi Whoosh; tidak semua jadwal berhenti di Karawang"},
 {id:"feeder",icon:"🚃",name:"Feeder Whoosh",group:"Kereta",fare:"Termasuk tiket Whoosh",hours:"Mengikuti jadwal Whoosh",pay:"Tiket Whoosh",cover:"Padalarang ↔ Stasiun Bandung",source:"KCIC / KAI"},
-{id:"mrt",icon:"🚇",name:"MRT Jakarta",group:"Kereta",fare:"Rp3rb–Rp14rb (jarak)",hours:"±05.00–24.00",pay:"Kartu uang elektronik / aplikasi",cover:"Lebak Bulus–Fatmawati–Blok M–Bundaran HI",source:"MRT Jakarta"},
-{id:"lrt",icon:"🚈",name:"LRT Jabodebek",group:"Kereta",fare:"Rp5rb–Rp20rb (maks jam sibuk)",hours:"±05.00–23.30",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bekasi (Jatimulya) & Lin Cibubur (Harjamukti) ke Dukuh Atas",source:"KAI / LRT Jabodebek"},
-{id:"lrtjakarta",icon:"🚝",name:"LRT Jakarta",group:"Kereta",fare:"Rp5rb flat",hours:"±05.30–22.30",pay:"Kartu uang elektronik / aplikasi",cover:"Pegangsaan Dua (Kelapa Gading)–Velodrome",source:"LRT Jakarta (Jakpro)"},
-{id:"kabandara",icon:"✈️",name:"KA Bandara Soetta",group:"Kereta",fare:"Rp35rb–Rp70rb",hours:"±05.00–22.00, ±30 mnt sekali",pay:"Aplikasi / vending machine stasiun",cover:"BNI City–Duri–Batu Ceper–Bandara Soetta",source:"KAI Bandara (Railink)"},
+{id:"mrt",icon:"🚇",name:"MRT Jakarta",group:"Kereta",fare:"Rp3rb–Rp14rb (jarak)",hours:"05.00–24.00",pay:"Kartu uang elektronik / aplikasi",cover:"Lebak Bulus–Fatmawati–Blok M–Bundaran HI",source:"MRT Jakarta — snapshot 2 Jan 2027, integrasi antarmoda maks Rp10.000/3 jam"},
+{id:"lrt",icon:"🚈",name:"LRT Jabodebek",group:"Kereta",fare:"Rp5rb–Rp20rb (maks Rp10rb di luar jam sibuk)",hours:"±05.00–23.30",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bekasi (Jatimulya) & Lin Cibubur (Harjamukti) ke Dukuh Atas",source:"KAI / LRT Jabodebek — snapshot 2 Jan 2027"},
+{id:"lrtjakarta",icon:"🚝",name:"LRT Jakarta",group:"Kereta",fare:"Rp5.000 flat",hours:"05.00–00.20 (mulai 1 Jan 2027)",pay:"Kartu uang elektronik / aplikasi",cover:"Kelapa Gading (Pegangsaan Dua)–Velodrome–Manggarai, 11 stasiun ±28 mnt",source:"LRT Jakarta (Jakpro) — snapshot 2 Jan 2027, integrasi antarmoda maks Rp10.000/3 jam"},
+{id:"kabandara",icon:"✈️",name:"KA Bandara Soetta",group:"Kereta",fare:"Rp35rb–Rp85rb (BNI City/Manggarai Rp85rb, Duri Rp70rb, Batu Ceper Rp35rb)",hours:"±05.00–22.00, ±30 mnt sekali",pay:"Aplikasi / vending machine stasiun (reservasi)",cover:"BNI City–Duri–Batu Ceper–Bandara Soetta",source:"KAI Bandara (Railink), sistem reservasi resmi per 30 Des 2026 — snapshot 2 Jan 2027"},
 {id:"tj",icon:"🚌",name:"Transjakarta BRT & non-BRT",group:"Bus",fare:"Maks Rp5.000/3 jam (mulai 2 Jan 2027)",hours:"±05.00–22.00, koridor utama 24 jam",pay:"Kartu uang elektronik / aplikasi",cover:"14 koridor BRT + rute non-BRT se-Jakarta",source:"Transjakarta"},
 {id:"mikrotrans",icon:"🚐",name:"Mikrotrans JakLingko",group:"Bus",fare:"Rp2.000 (mulai 2 Jan 2027)",hours:"±05.00–22.00",pay:"Wajib tap kartu uang elektronik",cover:"Angkot terintegrasi JakLingko se-Jakarta",source:"Transjakarta / JakLingko"},
 {id:"royaltrans",icon:"🚌",name:"Royaltrans",group:"Bus",fare:"Rp20rb–Rp35rb",hours:"Jam sibuk pagi & sore",pay:"Kartu uang elektronik / aplikasi",cover:"Bekasi/Cibubur/Bintaro → Blok M & pusat kota, duduk semua",source:"Transjakarta Royaltrans"},
@@ -361,12 +481,12 @@ const TICKET={
 krl:"Tap kartu uang elektronik / aplikasi KAI Commuter di gerbang masuk & keluar. Tarif dihitung per jarak.",
 lokal:"Reservasi di Access by KAI (bisa H-7), tunjukkan e-ticket + KTP di stasiun.",
 kajj:"Reservasi di Access by KAI, kursi bernomor. Datang 30 menit sebelum berangkat.",
-whoosh:"Pesan di aplikasi Whoosh / loket KCIC. Datang 30 menit sebelum berangkat, boarding ditutup lebih awal.",
+whoosh:"Pesan di aplikasi Whoosh / loket KCIC. Tarif dinamis (snapshot Jan 2027: Premium Economy Halim–Bandung Rp311rb–Rp338rb, dari Karawang mulai Rp201rb) — cek aplikasi Whoosh. Datang 30 menit sebelum berangkat, boarding ditutup lebih awal.",
 feeder:"Gratis untuk pemegang tiket Whoosh, tunjukkan tiket Whoosh saat naik feeder.",
-mrt:"Tap kartu uang elektronik / aplikasi MRT di gerbang masuk & keluar.",
+mrt:"Tap kartu uang elektronik / aplikasi MRT di gerbang masuk & keluar. Tarif Rp3rb–Rp14rb, integrasi antarmoda maks Rp10.000/3 jam.",
 lrt:"Tap kartu uang elektronik / aplikasi di gerbang masuk & keluar.",
-lrtjakarta:"Tap kartu uang elektronik / aplikasi di gerbang masuk & keluar.",
-kabandara:"Beli di aplikasi KA Bandara / vending machine stasiun. Perhitungkan waktu ke terminal bandara.",
+lrtjakarta:"Tap kartu uang elektronik / aplikasi di gerbang masuk & keluar. Tarif flat Rp5.000, jam layanan 05.00–00.20, integrasi antarmoda maks Rp10.000/3 jam.",
+kabandara:"Beli/reservasi di aplikasi KA Bandara / vending machine stasiun. Tarif snapshot Jan 2027: BNI City/Manggarai Rp85.000, Duri Rp70.000, Batu Ceper Rp35.000. Perhitungkan waktu ke terminal bandara.",
 tj:"Tap kartu uang elektronik di halte / di dalam bus. Mulai 2 Jan 2027 maks Rp5.000/3 jam, sudah termasuk pindah BRT, non-BRT, dan Mikrotrans.",
 mikrotrans:"Tap kartu uang elektronik. Mulai 2 Jan 2027 tarif Mikrotrans saja Rp2.000; kalau lanjut Transjakarta, tambah Rp3.000 (total maks Rp5.000/3 jam).",
 royaltrans:"Tap kartu uang elektronik / aplikasi. Semua penumpang duduk, kapasitas terbatas.",
@@ -416,10 +536,10 @@ const E=[
 ["karawang","bandung","kajj","KA Jarak Jauh ke Bandung",150,190,80000,180000,"Lewat Cikampek–Purwakarta–Padalarang–Bandung.","Jadwal spesifik, tidak semua KA berhenti di Karawang.","Rendah",3.8],
 ["cikampek","bandung","kajj","KA Jarak Jauh ke Bandung",120,150,70000,160000,"Lewat Purwakarta–Padalarang–Bandung.","Harus reservasi.","Rendah",3.8],
 ["purwakarta","bandung","kajj","KA Jarak Jauh ke Bandung",90,120,60000,140000,"Lewat Padalarang–Bandung.","Harus reservasi.","Rendah",3.8],
-["whoosh-karawang","halim","whoosh","Whoosh Karawang ↔ Halim",15,17,125000,175000,"Kereta cepat 15 menit.","Tidak semua Whoosh berhenti di Karawang — pilih jadwal yang berhenti. Tarif dinamis.","Rendah",4.5],
-["whoosh-karawang","padalarang","whoosh","Whoosh Karawang ↔ Padalarang",25,35,150000,250000,"Kereta cepat ke arah Bandung.","Tarif dinamis, tidak semua jadwal berhenti di Karawang.","Rendah",4.5],
-["halim","padalarang","whoosh","Whoosh Halim ↔ Padalarang",28,32,150000,300000,"Kereta cepat Jakarta–Bandung, 30 menit.","Tarif dinamis ikut jam & hari.","Rendah",4.5],
-["halim","tegalluar","whoosh","Whoosh Halim ↔ Tegalluar",45,55,175000,350000,"Kereta cepat sampai ujung Bandung.","Tarif dinamis ikut jam & hari.","Rendah",4.5],
+["whoosh-karawang","halim","whoosh","Whoosh Karawang ↔ Halim",15,17,150000,250000,"Kereta cepat 15 menit. Berhenti di Karawang ±06.42–21.42 (snapshot 2 Jan 2027).","Tidak semua Whoosh berhenti di Karawang — pilih jadwal yang berhenti. Tarif estimasi dinamis, cek aplikasi Whoosh.","Rendah",4.5],
+["whoosh-karawang","padalarang","whoosh","Whoosh Karawang ↔ Padalarang",25,35,201000,300000,"Kereta cepat ke arah Bandung. Premium Economy dari Karawang mulai Rp201rb (Jan 2027).","Tarif estimasi dinamis, tidak semua jadwal berhenti di Karawang — cek aplikasi Whoosh.","Rendah",4.5],
+["halim","padalarang","whoosh","Whoosh Halim ↔ Padalarang",28,32,311000,338000,"Kereta cepat Jakarta–Bandung, 30 menit. Premium Economy online Jan 2027 Rp311rb–Rp338rb; Bisnis ±Rp503rb, First ±Rp668rb.","Tarif dinamis ikut jam & hari — cek aplikasi Whoosh. Halim berangkat 06.25–21.25 (Minggu mulai 08.00).","Rendah",4.5],
+["halim","tegalluar","whoosh","Whoosh Halim ↔ Tegalluar",45,55,311000,338000,"Kereta cepat sampai ujung Bandung. Premium Economy online Jan 2027 Rp311rb–Rp338rb; Bisnis ±Rp503rb, First ±Rp668rb.","Tarif dinamis ikut jam & hari — cek aplikasi Whoosh. Halim berangkat 06.25–21.25 (Minggu mulai 08.00).","Rendah",4.5],
 ["padalarang","bandung","feeder","Feeder Padalarang ↔ Bandung",20,30,0,0,"Kereta feeder KCIC, tarifnya sudah termasuk tiket Whoosh.","Sambungan mengikuti jadwal Whoosh.","Rendah",3.6],
 ["lebak-bulus","fatmawati","mrt","MRT Jakarta",6,9,4000,5000,"Lebak Bulus Grab → Fatmawati Indomaret.","","Rendah",3.8],
 ["fatmawati","blok-m","mrt","MRT Jakarta",10,14,5000,7000,"Fatmawati → Cipete Raya → Haji Nawi → Blok M BCA.","","Rendah",3.8],
@@ -431,11 +551,12 @@ const E=[
 ["harjamukti","cawang","lrt","LRT Jabodebek Lin Cibubur",22,30,10000,20000,"Harjamukti → Ciracas → Kampung Rambutan → TMII → Cawang.","Tarif maks Rp20rb jam sibuk hari kerja.","Rendah",3.7],
 ["jatimulya","cawang","lrt","LRT Jabodebek Lin Bekasi",32,42,10000,20000,"Jatimulya → Bekasi Barat → Cikunir → Jatibening Baru → Halim → Cawang.","Tarif maks Rp20rb jam sibuk hari kerja.","Rendah",3.7],
 ["bekasi","jatimulya","ojol","Ojol Bekasi ↔ LRT Jatimulya",10,18,12000,22000,"Stasiun Bekasi ke Stasiun LRT Jatimulya / Bekasi Barat.","","Sedang",3.0],
-["kelapa-gading","pulo-gebang","lrtjakarta","LRT Jakarta + akses",25,40,5000,20000,"LRT Jakarta Pegangsaan Dua → Velodrome, lanjut ojol/Transjakarta ke Pulo Gebang.","LRT Jakarta belum nyambung langsung ke Pulo Gebang.","Sedang",3.3],
+["kelapa-gading","manggarai","lrtjakarta","LRT Jakarta Kelapa Gading ↔ Manggarai",25,32,5000,5000,"LRT Jakarta Pegangsaan Dua (Kelapa Gading) → Velodrome → Manggarai, 11 stasiun ±28 mnt. Tarif flat Rp5.000, layanan 05.00–00.20 mulai 1 Jan 2027.","Integrasi antarmoda maks Rp10.000/3 jam. Cek papan arah Manggarai / Pegangsaan Dua sebelum naik.","Rendah",3.6],
+["kelapa-gading","pulo-gebang","lrtjakarta","LRT Jakarta + akses",25,40,5000,20000,"LRT Jakarta dari Pegangsaan Dua (Kelapa Gading) arah Manggarai turun di sekitar Velodrome/Pulomas, lanjut ojol/Transjakarta ke Pulo Gebang.","LRT Jakarta belum nyambung langsung ke Pulo Gebang.","Sedang",3.3],
 ["kelapa-gading","tanjung-priok","tj","Transjakarta Koridor 10",25,45,5000,5000,"Kelapa Gading → Sunter → Tanjung Priok.","Ikut arus lalu lintas.","Sedang",3.0],
-["sudirman","bandara-soetta","kabandara","KA Bandara dari BNI City",46,55,70000,70000,"BNI City → Duri → Batu Ceper → Bandara Soetta.","Berangkat lebih awal, perhitungkan jalan ke terminal.","Rendah",3.9],
-["duri","bandara-soetta","kabandara","KA Bandara dari Duri",33,40,35000,50000,"Duri → Batu Ceper → Bandara Soetta.","","Rendah",3.9],
-["batu-ceper","bandara-soetta","kabandara","KA Bandara dari Batu Ceper",12,16,35000,35000,"Batu Ceper → Bandara Soetta, satu petak.","","Rendah",3.9],
+["sudirman","bandara-soetta","kabandara","KA Bandara dari BNI City",46,55,85000,85000,"BNI City → Duri → Batu Ceper → Bandara Soetta. Tarif Rp85.000 (reservasi resmi per 30 Des 2026).","Berangkat lebih awal, perhitungkan jalan ke terminal.","Rendah",3.9],
+["duri","bandara-soetta","kabandara","KA Bandara dari Duri",33,40,70000,70000,"Duri → Batu Ceper → Bandara Soetta. Tarif Rp70.000 (reservasi resmi per 30 Des 2026).","","Rendah",3.9],
+["batu-ceper","bandara-soetta","kabandara","KA Bandara dari Batu Ceper",12,16,35000,35000,"Batu Ceper → Bandara Soetta, satu petak. Tarif Rp35.000 (reservasi resmi per 30 Des 2026).","","Rendah",3.9],
 ["karawang","bandara-soetta","damri","DAMRI Karawang → Bandara Soetta",110,170,150000,170000,"Bus DAMRI langsung Karawang ke Bandara Soekarno-Hatta.","Jadwal mengikuti penerbangan — konfirmasi ke loket DAMRI.","Tinggi",3.4],
 ["gambir","bandara-soetta","damri","DAMRI Gambir → Bandara Soetta",60,110,70000,90000,"Bus DAMRI dari Stasiun Gambir ke Bandara Soetta.","Durasi sangat tergantung macet tol.","Tinggi",3.4],
 ["kp-rambutan","bandara-soetta","damri","DAMRI Kp. Rambutan → Bandara Soetta",80,140,80000,100000,"Bus DAMRI dari Terminal Kp. Rambutan ke Bandara Soetta.","","Tinggi",3.4],
@@ -605,6 +726,7 @@ const LINE_SEQ=[
 ["Lin Bekasi",["jatimulya","halim","cawang","kuningan","sudirman"],"Jatimulya","Dukuh Atas"],
 ["Lin Cibubur",["harjamukti","cawang","kuningan","sudirman"],"Harjamukti","Dukuh Atas"],
 ["LRT Jabodebek",["halim","cawang","kuningan","sudirman"],"Bekasi/Cibubur","Dukuh Atas"],
+["LRT Jakarta",["kelapa-gading","manggarai"],"Pegangsaan Dua (Kelapa Gading)","Manggarai"],
 ["KA Bandara",["sudirman","duri","batu-ceper","bandara-soetta"],"BNI City","Bandara Soetta"],
 ["Whoosh",["halim","whoosh-karawang","padalarang","tegalluar"],"Halim","Tegalluar"],
 ["Feeder",["padalarang","bandung"],"Padalarang","Bandung"]];
@@ -865,7 +987,7 @@ function itineraryText(r,originLabel,destLabel,departHHMM){
   fb.rows.forEach(x=>{s+=`- ${x.label}: ${x.fareMax===0?"gratis/termasuk tiket":rp(x.fareMin)+"–"+rp(x.fareMax)} (${x.pay})\n`;});
   const guides=[...new Set(r.legs.map(l=>l.from).filter(id=>id&&STATION_GUIDE[id]))];
   if(guides.length){s+=`\nPanduan stasiun:\n`;guides.forEach(id=>{s+=`- ${P[id].label}: ${STATION_GUIDE[id]}\n`;});}
-  s+=`\nEstimasi snapshot Jan 2027 — cek jadwal & tarif ke operator sebelum berangkat.`;
+  s+=`\nEstimasi snapshot 2 Jan 2027 — cek jadwal & tarif ke operator sebelum berangkat.`;
   return s;
 }
 
@@ -905,10 +1027,10 @@ function headwayFor(mode,label){
   if(mode==="krl")return[7,11,240,1440];
   if(mode==="mrt")return[5,10,300,1440];
   if(mode==="lrt")return[10,15,300,1410];
-  if(mode==="lrtjakarta")return[10,15,330,1350];
+  if(mode==="lrtjakarta")return[10,15,300,1460]; /* 05.00–00.20 mulai 1 Jan 2027 */
   if(mode==="kabandara")return[30,30,300,1320];
-  if(mode==="whoosh")return[30,60,360,1260];
-  if(mode==="feeder")return[30,60,360,1260];
+  if(mode==="whoosh")return[30,60,385,1285]; /* Halim 06.25–21.25, Minggu mulai 08.00 */
+  if(mode==="feeder")return[30,60,385,1285];
   if(mode==="tj")return[7,12,300,1320];
   if(mode==="mikrotrans")return[10,15,300,1320];
   if(mode==="transjabodetabek")return[15,25,300,1260];
@@ -957,7 +1079,7 @@ function nextDepartures(mode,label,fromId,toId,readyMin,count){
         for(const d of deps){if(out.length>=count)break;out.push({time:d[0]+1440*day,name:d[1]+" (besok)"});}
         day++;
       }
-      return{exact:true,times:out,note:"Jadwal Gapeka 1 Des 2026 — jam pasti, tiket reservasi Access by KAI."};
+      return{exact:true,times:out,note:"Jadwal Gapeka berlaku 1 Des 2026 (masih berlaku Jan 2027, belum ada Gapeka 2027) — jam pasti, tiket reservasi Access by KAI."};
     }
   }
   const h=headwayFor(mode,label);
@@ -1003,6 +1125,7 @@ const STATION_GUIDE={
 "kcp-galuh-mas":"Pool shuttle kawasan Galuh Mas: Selamat Trans naik di KCP, Lintas di Festive Walk, Bhinneka di TechnoMart, WB Trans di Ruko Broadway — semuanya berdekatan satu kompleks. Datang 15–30 menit sebelum jadwal, check-in di loket/counter operator sesuai e-ticket.",
 "festive-walk":"Pool Lintas Shuttle di Mall Festive Walk (GF-A19). KCP & TechnoMart di kompleks yang sama kalau kamu salah titik.",
 "pasteur-pool":"Kawasan pool shuttle Pasteur di Jl. Dr. Djunjunan: tiap operator punya pool sendiri (Selamat Trans di Jl. Sukawarna No.1, WB Trans No.53, DayTrans No.55B) — cek alamat persis di e-ticket sebelum turun/naik.",
+"kelapa-gading":"Stasiun akhir LRT Jakarta Pegangsaan Dua (Kelapa Gading), arah Manggarai lewat Velodrome — 11 stasiun ±28 mnt, tarif flat Rp5.000, layanan 05.00–00.20. Tap kartu di gerbang masuk & keluar.",
 "terminal-klari":"Loket bus di dalam Terminal Tipe A Klari; tanya jam keberangkatan terakhir ke loket (bus ke Jakarta terakhir sore). Ojol/angkot di luar gerbang terminal."};
 function stationGuide(id){
   return STATION_GUIDE[id]||"Ikuti papan petunjuk arah tujuan di peron/halte dan dengarkan pengumuman — nomor peron bisa berubah sewaktu-waktu.";
@@ -1106,7 +1229,7 @@ function showHome(){
     <div class="listCard">${pops}</div>
     <div class="secTitle">Semua transportasi</div>
     <div class="listCard">${cats}</div>
-    <p class="note"><b>Jujur soal data:</b> waktu &amp; ongkos di sini <b>perkiraan</b> (snapshot Jan 2027), bukan posisi kendaraan live. Cek jadwal pasti ke operator sebelum berangkat, apalagi kereta yang pakai reservasi.</p>`;
+    <p class="note"><b>Jujur soal data:</b> waktu &amp; ongkos di sini <b>perkiraan</b> (snapshot 2 Januari 2027), bukan posisi kendaraan live. Cek jadwal pasti ke operator sebelum berangkat, apalagi kereta yang pakai reservasi.</p>`;
   $("goPlan").addEventListener("click",()=>showPlanner(true));
   $("goNear").addEventListener("click",showNearby);
   document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>showCategory(b.dataset.cat)));
@@ -1521,6 +1644,43 @@ mapEl.addEventListener("wheel",e=>{
 let resizeTimer=null;
 window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderMap,120);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();});
+
+
+/* ================= Landing page ================= */
+(function(){
+  const landing=$("landing"),card=$("landCard"),scene=$("landScene");
+  if(!landing)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let entered=false;
+  function enterApp(action){
+    if(entered)return;entered=true;
+    landing.classList.add("gone");
+    landing.setAttribute("aria-hidden","true");
+    setTimeout(()=>{landing.style.display="none";},reduced?0:380);
+    if(action)action();
+  }
+  $("landStart").addEventListener("click",()=>enterApp(()=>showPlanner(true)));
+  document.querySelectorAll("[data-land-route]").forEach(b=>b.addEventListener("click",()=>{
+    const[f,t]=b.dataset.landRoute.split("|");
+    enterApp(()=>setExample(f,t));
+  }));
+  if(!reduced&&card&&scene){
+    let raf=null;
+    const base="rotateX(14deg) rotateY(-16deg)";
+    landing.addEventListener("pointermove",e=>{
+      if(entered)return;
+      if(raf)return;
+      raf=requestAnimationFrame(()=>{
+        raf=null;
+        const r=scene.getBoundingClientRect();
+        const dx=Math.max(-1,Math.min(1,((e.clientX-(r.left+r.width/2))/Math.max(r.width,1))*2));
+        const dy=Math.max(-1,Math.min(1,((e.clientY-(r.top+r.height/2))/Math.max(r.height,1))*2));
+        card.style.transform=`rotateX(${14-dy*7}deg) rotateY(${-16+dx*9}deg)`;
+      });
+    },{passive:true});
+    landing.addEventListener("pointerleave",()=>{card.style.transform=base;});
+  }
+})();
 
 /* ================= Mulai ================= */
 showHome();
