@@ -61,3 +61,30 @@ python3 -m http.server 8000
 
 Deploy ke Vercel sebagai situs statis: framework preset "Other",
 tanpa build command, output directory root.
+
+## Navigasi 3D, kamera AR, suara & tiket (2 Jan 2027 malam)
+
+Dari panel detail rute ada tombol **Navigasi 3D real-time** dan
+**Mode kamera AR**:
+
+- Peta 3D MapLibre GL + OpenFreeMap (gratis, tanpa API key): gedung
+  3D, pitch/miring, zoom in/out, garis rute beranimasi per moda,
+  geometri jalan asli OSRM untuk leg jalan kaki/ojol/shuttle/bus.
+- Posisi GPS real-time (`watchPosition`): peta mengikuti pengguna,
+  bearing mengikuti arah jalan/kompas, sisa jarak & ETA, peringatan
+  suara/getar 300/100/30 m sebelum titik berikutnya, auto-lanjut
+  langkah, wake lock layar.
+- Mode kamera AR: kamera belakang + panah penunjuk arah besar yang
+  berputar mengikuti kompas HP menuju titik berikutnya, peta mini
+  di pojok. Butuh izin kamera + lokasi di browser.
+- Pemandu suara Bahasa Indonesia (`speechSynthesis` id-ID): memilih
+  suara paling natural yang tersedia di perangkat (Google/Microsoft/
+  neural bila ada), petunjuk belok-per-belok nama jalan dari OSRM.
+  Kualitas suara tergantung perangkat; tidak ada TTS cloud berbayar.
+- Kartu **Tiketnya beli di mana?** di detail: rekomendasi layanan
+  per langkah — reservasi kereta (Access by KAI/booking.kai.id,
+  Traveloka, tiket.com), Whoosh/KCIC, KA Bandara/Railink, shuttle
+  (sumber operator + Traveloka/redBus), bus/DAMRI, tap kartu
+  KRL/MRT/LRT/Transjakarta, ojol. Checkout & pembayaran tetap di
+  layanan resmi itu (kursi/e-ticket mereka yang pegang); RuteTrip
+  mengarahkan 1 ketuk ke yang paling pas.
