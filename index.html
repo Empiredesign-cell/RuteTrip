@@ -1232,8 +1232,8 @@ function plan(){
   const bt=routeTimes(best,depart);
   $("hasilSub").textContent=`Berangkat ${fmtClock(bt.start)} WIB · ${routes.length} opsi dibandingkan · prioritas: ${document.querySelector("#prioChips .on").textContent.trim()}. Klik kartu untuk peta, Detail untuk timeline.`;
   $("verdictTitle").textContent=`Pilihan kami: ${best.title}`;
-  $("verdictText").textContent=`Tiba ±${fmtClock(bt.end)} WIB · ${durEff(best)} · ${rp(best.fareMin)}–${rp(best.fareMax)} · ${best.transits}x transit · risiko macet ${best.macet.toLowerCase()}.`
-    +(cheap!==best?` Kalau ngejar hemat, ${cheap.title} mulai ${rp(cheap.fareMin)} tapi ${durTxt(cheap.durMin,cheap.durMax)}.`:"");
+  $("verdictText").textContent=`Tiba ±${fmtClock(bt.end+(best.delayMin||0))} WIB · ${durEff(best)} · ${rp(best.fareMin)}–${rp(best.fareMax)} · ${best.transits}x transit · risiko macet ${best.macet.toLowerCase()}.`
+    +(cheap!==best?` Kalau ngejar hemat, ${cheap.title} mulai ${rp(cheap.fareMin)} tapi ${durEff(cheap)}.`:"");
   renderTabs(depart);renderList(depart);
 }
 function renderTabs(depart){
@@ -1242,7 +1242,7 @@ function renderTabs(depart){
     const pool=id==="terbaik"?routes:routes.filter(r=>r.category===id);
     const b=document.createElement("button");
     b.type="button";b.className="tab"+(activeTab===id?" on":"");b.setAttribute("role","tab");
-    b.innerHTML=`${label}<small>${pool.length?durTxt(Math.min(...pool.map(r=>r.effDur||r.durMin)),Math.min(...pool.map(r=>r.effDur||r.durMax))):"tidak ada"}</small>`;
+    b.innerHTML=`${label}<small>${pool.length?"tercepat ":""}${pool.length?durTxt(Math.min(...pool.map(r=>r.effDur||r.durMin)),Math.min(...pool.map(r=>r.effDur||r.durMax))):"tidak ada"}</small>`;
     b.addEventListener("click",()=>{activeTab=id;selected=0;renderTabs(depart);renderList(depart);});
     box.appendChild(b);
   }
@@ -1273,7 +1273,7 @@ function renderList(depart){
     const div=document.createElement("article");
     div.className="route"+(i===selected?" sel":"");
     div.innerHTML=`
-      <div class="route-times"><span class="clock">${fmtClock(t.start)} — ${fmtClock(t.end)}</span>
+      <div class="route-times"><span class="clock">${fmtClock(t.start)} — ${fmtClock(t.end+(r.delayMin||0))}</span>
       <span class="dur">${durEff(r)}</span></div>
       <div class="mode-chain">${chain}</div>
       <p class="station-chain">📍 ${r.stationChain.map(esc).join(" → ")}${r.transferStations.length?` · 🔀 transit di ${r.transferStations.map(esc).join(", ")}`:" · tanpa transit"}</p>
@@ -1332,7 +1332,7 @@ function openDetail(r){
   const depart=$("timeInp").value||"07:00";
   const t=routeTimes(r,depart);
   $("detailTitle").textContent=`${originSel.label} → ${destSel.label}`;
-  $("detailSub").textContent=`${fmtClock(t.start)} — ${fmtClock(t.end)} WIB · ${durEff(r)} · ${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)} · ${r.transits}x transit · skor ${r.score}`;
+  $("detailSub").textContent=`${fmtClock(t.start)} — ${fmtClock(t.end+(r.delayMin||0))} WIB · ${durEff(r)} · ${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)} · ${r.transits}x transit · skor ${r.score}`;
   let html="";
   t.legs.forEach((x,i)=>{
     const l=x.leg,walk=l.mode==="jalan",prev=i>0?t.legs[i-1].leg:null;
@@ -1507,6 +1507,7 @@ function nextDepHtml(l,x){
   const ready=x.board-x.wait;
   const nd=nextDepartures(l.mode,l.label,l.from,l.to,ready,3);
   if(!nd.times.length)return"";
+  if(!nd.exact&&nd.headway){const off=x.board-nd.times[0].time;nd.times=nd.times.map(t=>({time:t.time+off,name:t.name}));}
   const times=nd.times.map(t=>fmtClock(t.time)+(t.name?` (${esc(t.name)})`:"")).join(" · ");
   return `<div class="next-dep">🕐 ${nd.exact?"Jadwal pasti":"Keberangkatan berikutnya (estimasi)"} dari ${esc(l.fromLabel)}: <b>${times}</b>${x.exactTrain?` — rute ini memakai ${esc(x.exactTrain)}${x.exactNextDay?" besok":""}`:""}<br><span style="font-weight:600">${esc(nd.note)}</span></div>`;
 }
