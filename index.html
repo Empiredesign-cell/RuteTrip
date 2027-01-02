@@ -1289,7 +1289,7 @@ function renderResults(){
       <span class="bar">${bar}</span>
       <span class="legBadges">${badges}</span>
       <span class="chain">${r.stationChain.map((s,j)=>j===0||j===r.stationChain.length-1?`<b>${esc(s)}</b>`:esc(s)).join(" → ")}</span>
-      <span class="metaLine">${r.transits===0?"Tanpa transit":r.transits+"× transit"+(r.transferStations.length?" di "+esc(r.transferStations.join(", ")):"")} · risiko macet ${r.macet.toLowerCase()} · ketuk untuk langkahnya</span>
+      <span class="metaLine">${r.transits===0?"Tanpa transit":r.transits+"× transit"+(r.transferStations.length?" di "+esc(r.transferStations.join(", ")):"")} · risiko macet ${r.macet.toLowerCase()}${t.legs.some(x=>x.exactNextDay)?" · ⚠️ jadwal hari ini habis, berangkat besok pagi":""} · ketuk untuk langkahnya</span>
     </button>`;
   }).join("")+`<p class="note">Warna di garis = moda kendaraannya, panjangnya sesuai lama perjalanan. Waktu &amp; ongkos <b>perkiraan</b>, bukan live — cek operator sebelum berangkat.</p>`;
   box.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1318,7 +1318,7 @@ function openDetail(r,keepPanel){
     if(prev&&prev.mode!=="jalan"&&l.mode!=="jalan")
       tl+=`<div class="transitBox">🔀 Transit di ${esc(l.fromLabel)} — turun dari ${esc(prev.label)}, pindah mengikuti papan petunjuk.</div>`;
     if(x.wait>=3&&l.mode!=="jalan")
-      tl+=`<div class="waitBox">Tunggu sekitar <b>${Math.round(x.wait)} mnt</b> ${x.exactTrain?(l.mode==="shuttle"?"· berangkat <b>"+esc(x.exactTrain)+"</b> ±"+fmtClock(x.board)+" (pola jadwal operator, termasuk check-in 15 mnt)":"· naik <b>"+esc(x.exactTrain)+"</b> (jadwal pasti)"):"· perkiraan dari frekuensi layanan"}</div>`;
+      tl+=`<div class="waitBox">Tunggu sekitar <b>${Math.round(x.wait)} mnt</b> ${x.exactTrain?(l.mode==="shuttle"?"· berangkat <b>"+esc(x.exactTrain)+"</b> ±"+fmtClock(x.board)+(x.exactNextDay?" <b>besok pagi</b> (jadwal hari ini sudah habis)":"")+" (pola jadwal operator, termasuk check-in 15 mnt)":"· naik <b>"+esc(x.exactTrain)+"</b> (jadwal pasti)"):"· perkiraan dari frekuensi layanan"}</div>`;
     const guide=l.from&&STATION_GUIDE[l.from]?`<details class="more"><summary>Panduan di ${esc(l.fromLabel)}</summary><p>${esc(STATION_GUIDE[l.from])}</p></details>`:"";
     const si=l.mode==="shuttle"?shuttleInfo(l.label):null;
     const shuttleBox=si?`<details class="more" open><summary>🚌 Info shuttle ${esc(si.op)} — titik, jadwal & harga</summary><p><b>Naik:</b> ${esc(l.fromLabel)} — ${esc(l.fromAddr||"")}<br><b>Turun:</b> ${esc(l.toLabel)} — ${esc(l.toAddr||"")}<br><b>Jadwal:</b> ${esc(si.note)}<br><b>Harga:</b> ${rp(l.fareMin)}–${rp(l.fareMax)} per kursi (snapshot 2 Jan 2027, bisa berubah saat akhir pekan/libur/promo)<br><b>Check-in:</b> di pool 15–30 menit sebelum berangkat, tunjukkan e-ticket/kode booking.<br><a href="${si.src}" target="_blank" rel="noopener">Cek jadwal & pesan di sumbernya ↗</a></p></details>`:"";
