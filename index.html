@@ -415,6 +415,37 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(
 .setRow input[type=range]{width:130px;accent-color:var(--blue)}
 .setBtn{background:var(--blue);color:#fff;border-radius:99px;padding:11px 18px;font-weight:800;font-size:14px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .setBtn.alt{background:#fff;color:var(--blue);border:1.5px solid #c9d7fb}
+/* ===== AR ringkas: kamera jangan ketutupan kartu besar ===== */
+#nav3d.cam-on #navTop{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));
+  padding:8px 10px;border-radius:16px;gap:9px;align-items:center;background:rgba(255,255,255,.92)}
+#nav3d.cam-on #navBack{width:38px;height:38px;border-radius:12px;font-size:20px}
+#nav3d.cam-on #navArrowBig{width:38px;height:38px;font-size:22px;border-radius:12px}
+#nav3d.cam-on #navInstr{font-size:13.5px;line-height:1.3;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nav3d.cam-on #navSub{display:none}
+#nav3d.cam-on #navClose{width:38px;height:38px;font-size:15px}
+#nav3d.cam-on #navMap{left:10px;bottom:calc(78px + env(safe-area-inset-bottom));
+  width:96px;height:96px;border-radius:14px;border-width:1.5px}
+#nav3d.cam-on #navMap .maplibregl-ctrl-top-right{display:none}
+#nav3d.cam-on #navMap .maplibregl-ctrl-attrib{font-size:8.5px;padding:1px 4px}
+#nav3d.cam-on #arRing{width:118px;height:118px}
+#nav3d.cam-on #arArrow{font-size:72px}
+#nav3d.cam-on #arDir{bottom:auto;top:calc(50% + 72px);padding:7px 14px;font-size:14px;
+  background:rgba(255,255,255,.92)}
+#nav3d.cam-on #arInfo{display:none}
+#nav3d.cam-on #arChevrons{bottom:calc(82px + env(safe-area-inset-bottom))}
+#nav3d.cam-on #arChevrons i{font-size:30px}
+#nav3d.cam-on #arWrong{left:10px;right:10px;top:calc(72px + env(safe-area-inset-top));
+  padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.35}
+#nav3d.cam-on #arWrong small{font-size:12px}
+#nav3d.cam-on #navBar{padding:8px 10px calc(10px + env(safe-area-inset-bottom));gap:7px}
+#nav3d.cam-on #navBar button{padding:9px 13px;font-size:13px;min-height:42px}
+@media (max-height:640px){
+  #nav3d.cam-on #arRing{width:96px;height:96px}
+  #nav3d.cam-on #arArrow{font-size:58px}
+  #nav3d.cam-on #arDir{top:calc(50% + 58px)}
+  #nav3d.cam-on #navMap{width:80px;height:80px}
+}
 
 </style>
 </head>
@@ -1389,15 +1420,42 @@ function swipeDownToClose(el,fn){
 swipeDownToClose($("panelHead"),()=>{$("panel").classList.add("hide");$("openChip").classList.add("show");});
 swipeDownToClose($("detailHead"),()=>closeDetail());
 $("openChip").addEventListener("click",()=>{$("panel").classList.remove("hide");$("openChip").classList.remove("show");});
-function goBack(){
-  if($("setModal").classList.contains("open")){closeSettings();return;}
-  if($("nav3d").classList.contains("open")){closeNav3d();return;}
-  if($("detail").classList.contains("show")){closeDetail();return;}
-  if(view!=="home"){showHome();return;}
-  if(window.__showLanding)window.__showLanding();
+function landingVisible(){
+  if(window.__isLandingVisible)return window.__isLandingVisible();
+  const l=$("landing");
+  return !!l&&!l.classList.contains("gone")&&l.style.display!=="none";
 }
+function goBackStep(){
+  if($("setModal").classList.contains("open")){closeSettings();return true;}
+  const nav=$("nav3d");
+  if(nav.classList.contains("open")&&nav.classList.contains("cam-on")){toggleCamera(false);return true;}
+  if(nav.classList.contains("open")){closeNav3d();return true;}
+  if($("detail").classList.contains("show")){closeDetail();return true;}
+  if(landingVisible())return false;
+  if(view!=="home"){showHome();return true;}
+  if(window.__showLanding){window.__showLanding();return true;}
+  return false;
+}
+function goBack(){goBackStep();}
+let backTrapArmed=false,backTrapSuppress=false;
+function armBackTrap(force){
+  if(backTrapArmed||(!force&&landingVisible()))return;
+  try{history.pushState({rutetripBack:1},"");backTrapArmed=true;}catch(e){}
+}
+window.armBackTrap=armBackTrap;
+/* Kembali ke landing lewat tombol di layar: habiskan entri penjaga supaya
+   tombol back HP di landing langsung keluar, tidak perlu dua kali. */
+window.__consumeBackTrap=function(){
+  if(!backTrapArmed)return;
+  backTrapArmed=false;backTrapSuppress=true;
+  try{history.back();}catch(e){backTrapSuppress=false;}
+};
 $("backBtn").addEventListener("click",goBack);
-window.addEventListener("popstate",()=>{goBack();});
+window.addEventListener("popstate",()=>{
+  backTrapArmed=false;
+  if(backTrapSuppress){backTrapSuppress=false;return;}
+  if(goBackStep())armBackTrap();
+});
 
 /* ================= Beranda ================= */
 const POPULAR_ROUTES=[
@@ -2403,9 +2461,13 @@ function closeNav3d(){
   if("speechSynthesis" in window)speechSynthesis.cancel();
   if(NV.wakeLock){try{NV.wakeLock.release();}catch(e){}NV.wakeLock=null;}
 }
+function navBackStep(){
+  if($("nav3d").classList.contains("cam-on"))toggleCamera(false);
+  else closeNav3d();
+}
 $("navClose").addEventListener("click",closeNav3d);
-$("navBack").addEventListener("click",closeNav3d);
-$("nvBack").addEventListener("click",closeNav3d);
+$("navBack").addEventListener("click",navBackStep);
+$("nvBack").addEventListener("click",navBackStep);
 $("nvSettings").addEventListener("click",openSettings);
 $("nvSim").addEventListener("click",()=>NV.sim?stopSim():startSim());
 $("nvCam").addEventListener("click",()=>toggleCamera());
@@ -2547,7 +2609,7 @@ function applySettings(key){
   if(key==="vehicle3d"||key==="all")updateVehicleMarker();
   if(!SET.voice&&"speechSynthesis" in window)speechSynthesis.cancel();
 }
-function openSettings(){renderSettings();$("setModal").classList.add("open");}
+function openSettings(){renderSettings();$("setModal").classList.add("open");if(window.armBackTrap)window.armBackTrap(true);}
 function closeSettings(){$("setModal").classList.remove("open");}
 $("setBack").addEventListener("click",closeSettings);
 $("setModal").addEventListener("click",e=>{if(e.target===$("setModal"))closeSettings();});
@@ -2559,8 +2621,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();});
   if(!landing)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let entered=false;
+  window.__isLandingVisible=function(){return !entered;};
   function enterApp(action){
     if(entered)return;entered=true;
+    if(window.armBackTrap)window.armBackTrap();
     landing.classList.add("gone");
     landing.setAttribute("aria-hidden","true");
     setTimeout(()=>{landing.style.display="none";},reduced?0:380);
@@ -2568,6 +2632,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings();});
   }
   window.__showLanding=function(){
     entered=false;
+    if(window.__consumeBackTrap)window.__consumeBackTrap();
     landing.style.display="";
     landing.removeAttribute("aria-hidden");
     requestAnimationFrame(()=>landing.classList.remove("gone"));

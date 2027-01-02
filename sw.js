@@ -1,7 +1,7 @@
 /* RuteTrip service worker: cache halaman utama agar bisa dibuka offline.
    Strategi: network-first untuk navigasi (selalu coba versi terbaru),
    cache-first untuk aset statis. Naikkan versi cache tiap rilis besar. */
-const CACHE = "rutetrip-v6-pro-20270102";
+const CACHE = "rutetrip-v7-ar-ringkas-20270102";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {

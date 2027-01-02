@@ -126,3 +126,16 @@ Dari panel detail rute ada tombol **Navigasi 3D real-time** dan
   suara + kecepatan + tes, mode 3D/2D, gedung 3D, objek kendaraan
   3D, peringatan arah salah, getar, layar tetap menyala, download,
   traktir kopi, reset.
+
+## Perbaikan AR ringkas (2 Jan 2027 malam)
+
+- **Kamera AR tidak ketutupan kartu besar**: di mode kamera, kartu
+  instruksi atas jadi chip ringkas (maks 2 baris, tanpa subjudul),
+  banner arah salah jadi ramping, peta mini diciutkan jadi 96×96,
+  cincin panah lebih kecil, dan bar tombol bawah lebih tipis —
+  layar kamera lega buat lihat jalan.
+- **Tombol back HP mundur selangkah**: back menutup lapisan teratas
+  saja (pengaturan → kamera AR mati → navigasi → detail → beranda →
+  landing), baru keluar website dari landing. Tombol ‹ / Kembali di
+  navigasi juga mematikan kamera dulu; tombol X tetap menutup
+  navigasi sepenuhnya.
