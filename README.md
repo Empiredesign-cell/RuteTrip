@@ -28,6 +28,24 @@ DAMRI bandara, angkot, ojol, shuttle, mobil, dan jalan kaki.
   cara salin lama → Clipboard API → panel salin manual/bagikan/unduh .txt.
 - Prioritas tercepat/termurah/santai/minim transit, penumpang, budget,
   hindari macet, bawa koper, dan filter sembunyikan moda.
+- **Jadwal berikutnya per stasiun**: papan jadwal memilih stasiun/terminal +
+  jam; KA Lokal Walahar/Jatiluhur memakai jadwal Gapeka berlaku 1 Desember
+  2026 (jam pasti, rute lokal di Detail ikut menunggu keberangkatan
+  berikutnya), layanan lain estimasi pola dari frekuensi layanannya.
+- **Panduan peron/pintu/arah transit** di Detail untuk stasiun utama
+  (Manggarai peron 9–12 atas / 1–4 bawah, Cikarang jalur KRL vs KA lokal,
+  Jakarta Kota ke Kota Tua, Dukuh Atas, Halim, dll.).
+- **Mode gangguan**: pilih layanan yang terganggu + perkiraan delay, rute
+  yang kena ditandai dan alternatif terbaik yang menghindarinya ditampilkan
+  otomatis, plus tautan info resmi operator. Tidak ada feed gangguan live
+  publik, jadi status resmi tetap cek ke operator.
+- **Rincian tarif** per leg di Detail: total per orang, total grup sesuai
+  jumlah penumpang, dan kelompok cara bayar (tap kartu / reservasi / tunai).
+- **Rute favorit** tersimpan di browser, **pengingat berangkat**, dan
+  **mode perjalanan** dengan notifikasi sebelum transit/turun (GPS bila
+  diizinkan, cadangan jam itinerary; halaman harus tetap terbuka).
+- **PWA/offline**: bisa dipasang ke layar utama (`manifest.webmanifest` +
+  `sw.js`); halaman utama tersimpan untuk dibuka tanpa internet.
 - Katalog "Semua transportasi umum": 21 moda dengan estimasi tarif, jam
   layanan, cara bayar, dan cakupan, bisa dicari & difilter.
 - Peta skema rute interaktif (klik pin) + tautan arah OpenStreetMap/Google Maps.
@@ -49,7 +67,7 @@ Deploy ke Vercel sebagai situs statis biasa: import repo, framework preset
 
 ## Catatan data
 
-- Semua tarif, durasi, dan jam adalah **estimasi snapshot Desember 2026**,
+- Semua tarif, durasi, dan jam adalah **estimasi snapshot Januari 2027 (jadwal KA lokal Gapeka 1 Desember 2026)**,
   bukan jadwal resmi. Selalu cek Access by KAI / aplikasi Whoosh / operator
   terkait sebelum berangkat, terutama KA lokal, KA jarak jauh, dan Whoosh
   yang jadwalnya jarang dan perlu reservasi.

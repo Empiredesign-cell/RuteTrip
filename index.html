@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3b5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>RuteTrip — Cari Rute Transportasi Jabodetabek–Jabar</title>
 <meta name="description" content="Ketik alamat atau tempat apa aja, RuteTrip membandingkan KRL, Transjakarta, MRT, LRT, KA lokal, KA jarak jauh, Whoosh, bus, angkot, ojol, shuttle, dan mobil — lengkap dengan rute door-to-door, estimasi durasi, ongkos, dan transit.">
 <meta property="og:title" content="RuteTrip — Cari Rute Transportasi">
@@ -170,12 +173,46 @@ footer b{color:#fff}
 .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
 @media(max-width:900px){.results-layout{grid-template-columns:1fr}.map-card{position:static}.popular{grid-template-columns:repeat(2,1fr)}.catalog{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 46px 1fr}.form-grid .time-f{grid-column:1/-1}.nav nav{display:none}}
 @media(max-width:540px){.popular,.catalog{grid-template-columns:1fr}.hero-in{padding:44px 0 108px}.search-card{padding:19px}.route-times .clock{font-size:17px}}
+
+/* ENAM-FITUR */
+.fav-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.fav-bar .fav-label{font-size:13px;font-weight:800;color:var(--muted)}
+.fav-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #f3dfae;background:#fff8e6;border-radius:999px;padding:6px 8px 6px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
+.fav-chip .x{border:0;background:#f3dfae;border-radius:50%;width:20px;height:20px;cursor:pointer;font-weight:800;line-height:1}
+.disrupt{background:#fff4f4;border:1.5px solid #f0c4c4;border-radius:var(--radius);padding:18px 20px;margin:0 0 18px}
+.disrupt h3{margin:0 0 6px;color:#8c2b2b;font-size:17px}
+.disrupt p{margin:0 0 12px;color:#7a4a4a;font-size:14px}
+.disrupt .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.disrupt select{font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.disrupt .alt{margin-top:12px;background:#fff;border:1px solid #f0c4c4;border-radius:13px;padding:12px 15px;font-size:14.5px;display:none}
+.disrupt .links{margin-top:10px;font-size:13.5px}
+.sched-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.sched-tools select{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);min-width:220px}
+.sched-tools input[type=time]{width:150px}
+.sched-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sched-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.sched-card b{color:var(--navy2)}
+.sched-card .times{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.sched-card .t{background:#e8f4f4;color:#0b5a59;border-radius:9px;padding:5px 11px;font-weight:800;font-size:15px}
+.sched-card .t.exact{background:#fff3d6;color:#8a5d00}
+.sched-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:900px){.sched-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.sched-grid{grid-template-columns:1fr}}
+.next-dep{margin-top:8px;font-size:13.5px;font-weight:700;color:#8a5d00;background:#fff8e6;border:1px solid #f3dfae;border-radius:10px;padding:8px 11px}
+.guide{margin-top:8px;font-size:13.5px;color:#14486b;background:#eaf4fb;border:1px solid #bcd9ee;border-radius:10px;padding:8px 11px}
+.fare-box{background:#f6f9fb;border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;margin-top:12px;font-size:14px}
+.fare-box table{width:100%;border-collapse:collapse;margin-top:8px}
+.fare-box td{padding:6px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.fare-box td.r{text-align:right;font-weight:700;white-space:nowrap}
+.fare-box .total td{border-bottom:0;font-weight:800;color:var(--navy2);font-size:15.5px}
+.trip-status{display:none;margin-top:12px;background:#e8f7ef;border:1px solid #b7e3c8;color:#14532d;border-radius:13px;padding:12px 15px;font-size:14px}
+.sheet-actions select{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#"><span class="logo-mark">🧭</span>RuteTrip</a>
-  <nav><a href="#cari">Cari rute</a><a href="#hasil">Hasil</a><a href="#transportasi">Transportasi</a><a href="#populer">Rute populer</a><a href="#cara">Cara pakai</a></nav>
+  <nav><a href="#cari">Cari rute</a><a href="#hasil">Hasil</a><a href="#jadwal">Jadwal berikutnya</a><a href="#transportasi">Transportasi</a><a href="#populer">Rute populer</a><a href="#cara">Cara pakai</a></nav>
 </div></header>
 
 <div class="hero">
@@ -217,6 +254,7 @@ footer b{color:#fff}
         <button type="button" data-ex="grand-indonesia|kota-tua">Grand Indonesia → Kota Tua</button>
         <button type="button" id="gpsBtn">📍 Pakai lokasi saya</button>
       </div>
+      <div class="fav-bar" id="favBar"><span class="fav-label">⭐ Rute favorit:</span><span id="favList" style="display:contents"></span><span id="favEmpty" style="color:var(--muted);font-size:13px">belum ada — simpan rute yang sering kamu pakai.</span></div>
       <div class="chips" id="prioChips" role="group" aria-label="Prioritas">
         <button type="button" class="chip on" data-p="seimbang">⚖️ Seimbang</button>
         <button type="button" class="chip" data-p="tercepat">⚡ Tercepat</button>
@@ -242,7 +280,10 @@ footer b{color:#fff}
       </details>
       <div class="form-foot">
         <button class="btn" type="submit" style="font-size:16px;padding:14px 30px">Cari rute terbaik →</button>
-        <span style="color:var(--muted);font-size:13.5px">Estimasi tarif &amp; durasi snapshot Des 2026 — cek lagi ke operator sebelum berangkat.</span>
+        <button class="btn ghost small" type="button" id="saveFavBtn">⭐ Simpan favorit</button>
+        <button class="btn ghost small" type="button" id="installBtn" style="display:none">📲 Pasang aplikasi (offline)</button>
+        <span id="netStatus" style="font-size:13px;font-weight:700;color:var(--teal)"></span>
+        <span style="color:var(--muted);font-size:13.5px">Estimasi tarif &amp; durasi snapshot Jan 2027 — cek lagi ke operator sebelum berangkat.</span>
       </div>
     </form>
   </div>
@@ -251,6 +292,30 @@ footer b{color:#fff}
 <section id="hasil"><div class="wrap">
   <h2 id="hasilTitle">Rekomendasi rute</h2>
   <p class="sub" id="hasilSub"></p>
+  
+  <div class="disrupt" id="disruptBox">
+    <h3>🚨 Ada gangguan / keterlambatan?</h3>
+    <p>Pilih layanan yang terganggu — RuteTrip langsung menambahkan estimasi delay ke rute yang kena dan menampilkan <b>rute alternatif terbaik yang menghindari layanan itu</b>. Info gangguan resmi tetap cek ke operator (tautan di bawah), karena tidak ada feed live publik yang bisa ditampilkan di sini.</p>
+    <div class="row">
+      <div><label class="f" for="disruptSvc">Layanan terganggu</label>
+        <select id="disruptSvc">
+          <option value="krl-bogor">KRL Lin Bogor</option>
+          <option value="krl-cikarang">KRL Lin Cikarang</option>
+          <option value="lokal">KA Lokal Walahar/Jatiluhur</option>
+          <option value="mrt">MRT Jakarta</option>
+          <option value="lrt">LRT (Jabodebek/Jakarta)</option>
+          <option value="tj">Transjakarta / Mikrotrans</option>
+          <option value="whoosh">Whoosh</option>
+          <option value="mobil">Jalan tol macet (mobil/bus)</option>
+        </select></div>
+      <div><label class="f" for="disruptDelay">Perkiraan delay</label>
+        <select id="disruptDelay"><option value="15">±15 menit</option><option value="30" selected>±30 menit</option><option value="60">±60 menit</option></select></div>
+      <button class="btn teal small" type="button" id="disruptApply">Terapkan &amp; cari alternatif</button>
+      <button class="btn ghost small" type="button" id="disruptClear" style="display:none">Hapus gangguan</button>
+    </div>
+    <div class="alt" id="disruptAlt"></div>
+    <div class="links">Cek info resmi: <a href="https://x.com/CommuterLine" target="_blank" rel="noopener">KAI Commuter di X (@CommuterLine)</a> · <a href="https://www.kai.id" target="_blank" rel="noopener">KAI</a> · <a href="https://transjakarta.co.id" target="_blank" rel="noopener">Transjakarta</a> · <a href="https://jakartamrt.co.id" target="_blank" rel="noopener">MRT Jakarta</a></div>
+  </div>
   <div class="verdict"><div class="ico">🏆</div><div><b id="verdictTitle"></b><p id="verdictText"></p></div></div>
   <div class="tabs" id="modeTabs" role="tablist" aria-label="Filter jenis rute"></div>
   <div class="results-layout">
@@ -264,7 +329,21 @@ footer b{color:#fff}
     </aside>
   </div>
   <div class="note">⚠️ Jadwal KA lokal, KA jarak jauh, dan Whoosh tidak sesering KRL — kelewat satu bisa nunggu lama, dan tiketnya perlu reservasi (Access by KAI / aplikasi Whoosh). KRL, MRT, LRT, dan Transjakarta dibayar pakai kartu uang elektronik / aplikasi.</div>
-  <div class="note blue">🚌 <b>Tarif Transjakarta baru mulai 2 Januari 2027</b> (estimasi pengumuman): BRT/non-BRT Rp5.000 per 3 jam, Mikrotrans Rp2.000, Transjabodetabek Rp10.000. Angka di hasil pencarian masih memakai tarif lama Rp3.500 — cek info resmi Transjakarta sebelum berangkat.</div>
+  <div class="note blue">🚌 <b>Tarif Transjakarta berubah awal 2027:</b> 1 Januari tarif khusus Tahun Baru Rp1, lalu mulai <b>2 Januari 2027</b> BRT/non-BRT maksimal Rp5.000 per 3 jam (termasuk pindah BRT/non-BRT/Mikrotrans), Mikrotrans saja Rp2.000, Transjabodetabek maksimal Rp10.000 per 3 jam. Angka di hasil pencarian sudah memakai tarif baru mulai 2 Januari. Ada juga paket bulanan: intramoda Rp200.000/bulan dan antarmoda (termasuk MRT/LRT) Rp400.000/bulan — cek info resmi Transjakarta sebelum berangkat.</div>
+</div></section>
+
+
+<section id="jadwal"><div class="wrap">
+  <h2>Jadwal kereta &amp; kendaraan berikutnya</h2>
+  <p class="sub">Pilih stasiun/terminal dan jamnya. <b>KA Lokal Walahar/Jatiluhur memakai jadwal Gapeka berlaku 1 Desember 2026</b> (jam pasti, ditandai kuning). Layanan lain ditampilkan sebagai <b>estimasi pola keberangkatan</b> dari frekuensi layanannya — bukan posisi live, jadi cocokkan dengan papan informasi/aplikasi operator.</p>
+  <div class="sched-tools">
+    <div><label class="f" for="schedStation">Stasiun / terminal</label><select id="schedStation"></select></div>
+    <div><label class="f" for="schedTime">Mulai jam (WIB)</label><input type="time" id="schedTime"></div>
+    <button class="btn teal small" type="button" id="schedNow">Sekarang</button>
+    <button class="btn ghost small" type="button" id="schedRefresh">Perbarui</button>
+  </div>
+  <div class="sched-grid" id="schedGrid"></div>
+  <div class="note">🕐 Contoh yang paling sering dicari: dari <b>Stasiun Karawang ke Cikarang</b> KA Lokal berangkat 05.07 (Jatiluhur), 06.02, 10.06, 11.46, 14.28, 17.44 (Jatiluhur), dan 19.23 — di luar jam itu tidak ada KA lokal, jadi rute kereta di hasil pencarian akan menunggu keberangkatan berikutnya.</div>
 </div></section>
 
 <section id="transportasi"><div class="wrap">
@@ -306,7 +385,7 @@ footer b{color:#fff}
 
 <footer><div class="wrap">
   <span><b>RuteTrip</b> — cari rute transportasi Jabodetabek–Jawa Barat.</span>
-  <span style="margin-left:auto">Dibuat oleh <a href="https://instagram.com/xdaniel04" target="_blank" rel="noopener" style="color:#ffd166">@xdaniel04</a> · Foto: Pexels · Data tempat: OpenStreetMap · Estimasi snapshot Des 2026, bukan jadwal resmi operator.</span>
+  <span style="margin-left:auto">Dibuat oleh <a href="https://instagram.com/xdaniel04" target="_blank" rel="noopener" style="color:#ffd166">@xdaniel04</a> · Foto: Pexels · Data tempat: OpenStreetMap · Estimasi snapshot Jan 2027, bukan jadwal resmi operator.</span>
 </div></footer>
 
 <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
@@ -316,11 +395,17 @@ footer b{color:#fff}
       <button class="sheet-close" id="detailClose" aria-label="Tutup detail">✕</button>
     </div>
     <div class="timeline" id="detailTimeline"></div>
+    <div class="fare-box" id="detailFare"></div>
     <div class="ticket-box" id="detailTicket"></div>
+    <div class="trip-status" id="tripStatus"></div>
     <div class="sheet-actions">
       <button class="btn teal" id="detailCopy">📋 Salin itinerary</button>
       <button class="btn ghost" id="detailCal">📅 Tambahkan ke Kalender</button>
       <button class="btn ghost" id="detailShare">↗ Bagikan</button>
+      <button class="btn ghost" id="detailFav">⭐ Favorit</button>
+      <select id="remindMin" aria-label="Pengingat sebelum berangkat"><option value="15">Ingatkan 15 mnt sebelum</option><option value="30">30 mnt sebelum</option><option value="60">60 mnt sebelum</option></select>
+      <button class="btn ghost" id="detailRemind">⏰ Pengingat berangkat</button>
+      <button class="btn teal" id="detailTrip">▶️ Mulai perjalanan (notif transit/turun)</button>
     </div>
     <div class="copy-panel" id="copyPanel">
       <textarea id="copyText" readonly></textarea>
@@ -407,10 +492,10 @@ const MODES=[
 {id:"lrt",icon:"🚈",name:"LRT Jabodebek",group:"Kereta",fare:"Rp5rb–Rp20rb (maks jam sibuk)",hours:"±05.00–23.30",pay:"Kartu uang elektronik / aplikasi",cover:"Lin Bekasi (Jatimulya) & Lin Cibubur (Harjamukti) ke Dukuh Atas",source:"KAI / LRT Jabodebek"},
 {id:"lrtjakarta",icon:"🚝",name:"LRT Jakarta",group:"Kereta",fare:"Rp5rb flat",hours:"±05.30–22.30",pay:"Kartu uang elektronik / aplikasi",cover:"Pegangsaan Dua (Kelapa Gading)–Velodrome",source:"LRT Jakarta (Jakpro)"},
 {id:"kabandara",icon:"✈️",name:"KA Bandara Soetta",group:"Kereta",fare:"Rp35rb–Rp70rb",hours:"±05.00–22.00, ±30 mnt sekali",pay:"Aplikasi / vending machine stasiun",cover:"BNI City–Duri–Batu Ceper–Bandara Soetta",source:"KAI Bandara (Railink)"},
-{id:"tj",icon:"🚌",name:"Transjakarta BRT & non-BRT",group:"Bus",fare:"Rp3.500 (naik Jan 2027, lihat catatan)",hours:"±05.00–22.00, koridor utama 24 jam",pay:"Kartu uang elektronik / aplikasi",cover:"14 koridor BRT + rute non-BRT se-Jakarta",source:"Transjakarta"},
-{id:"mikrotrans",icon:"🚐",name:"Mikrotrans JakLingko",group:"Bus",fare:"Rp0 dengan kartu (naik Jan 2027)",hours:"±05.00–22.00",pay:"Wajib tap kartu uang elektronik",cover:"Angkot terintegrasi JakLingko se-Jakarta",source:"Transjakarta / JakLingko"},
+{id:"tj",icon:"🚌",name:"Transjakarta BRT & non-BRT",group:"Bus",fare:"Maks Rp5.000/3 jam (mulai 2 Jan 2027)",hours:"±05.00–22.00, koridor utama 24 jam",pay:"Kartu uang elektronik / aplikasi",cover:"14 koridor BRT + rute non-BRT se-Jakarta",source:"Transjakarta"},
+{id:"mikrotrans",icon:"🚐",name:"Mikrotrans JakLingko",group:"Bus",fare:"Rp2.000 (mulai 2 Jan 2027)",hours:"±05.00–22.00",pay:"Wajib tap kartu uang elektronik",cover:"Angkot terintegrasi JakLingko se-Jakarta",source:"Transjakarta / JakLingko"},
 {id:"royaltrans",icon:"🚌",name:"Royaltrans",group:"Bus",fare:"Rp20rb–Rp35rb",hours:"Jam sibuk pagi & sore",pay:"Kartu uang elektronik / aplikasi",cover:"Bekasi/Cibubur/Bintaro → Blok M & pusat kota, duduk semua",source:"Transjakarta Royaltrans"},
-{id:"transjabodetabek",icon:"🚌",name:"Transjabodetabek",group:"Bus",fare:"Rp3.500 (naik Jan 2027)",hours:"±05.00–21.00",pay:"Kartu uang elektronik",cover:"Rute B/D/P/S/T/SH: Bekasi, Depok, Bogor, Tangerang, Soetta",source:"Transjakarta"},
+{id:"transjabodetabek",icon:"🚌",name:"Transjabodetabek",group:"Bus",fare:"Maks Rp10.000/3 jam (mulai 2 Jan 2027)",hours:"±05.00–21.00",pay:"Kartu uang elektronik",cover:"Rute B/D/P/S/T/SH: Bekasi, Depok, Bogor, Tangerang, Soetta",source:"Transjakarta"},
 {id:"bus",icon:"🚍",name:"Bus AKAP / antar kota",group:"Bus",fare:"Rp30rb–Rp60rb",hours:"Jadwal terminal, terakhir sore",pay:"Loket / di atas bus",cover:"Klari–Tj. Priok/Kp. Rambutan/Pulo Gebang dll.",source:"PO bus, contoh Warga Baru"},
 {id:"buskota",icon:"🚍",name:"Bus kota penyangga",group:"Bus",fare:"Rp4rb–Rp10rb",hours:"±05.00–21.00",pay:"Kartu / tunai / QRIS",cover:"BisKita Trans Pakuan (Bogor), Trans Depok, Trans Beken (Bekasi), Trans Tangerang Ayo",source:"Pemda setempat"},
 {id:"damri",icon:"🚍",name:"DAMRI Bandara",group:"Bus",fare:"Rp70rb–Rp160rb",hours:"Mengikuti jam penerbangan",pay:"Loket / aplikasi DAMRI",cover:"Soetta ↔ Gambir, Kp. Rambutan, Bekasi, Karawang",source:"Perum DAMRI"}];
@@ -426,10 +511,10 @@ mrt:"Tap kartu uang elektronik / aplikasi MRT di gerbang masuk & keluar.",
 lrt:"Tap kartu uang elektronik / aplikasi di gerbang masuk & keluar.",
 lrtjakarta:"Tap kartu uang elektronik / aplikasi di gerbang masuk & keluar.",
 kabandara:"Beli di aplikasi KA Bandara / vending machine stasiun. Perhitungkan waktu ke terminal bandara.",
-tj:"Tap kartu uang elektronik di halte / di dalam bus. Integrasi JakLingko berlaku untuk sambungan tertentu.",
-mikrotrans:"Wajib tap kartu uang elektronik walau tarifnya Rp0, biar perjalananmu tercatat.",
+tj:"Tap kartu uang elektronik di halte / di dalam bus. Mulai 2 Jan 2027 maks Rp5.000/3 jam, sudah termasuk pindah BRT, non-BRT, dan Mikrotrans.",
+mikrotrans:"Tap kartu uang elektronik. Mulai 2 Jan 2027 tarif Mikrotrans saja Rp2.000; kalau lanjut Transjakarta, tambah Rp3.000 (total maks Rp5.000/3 jam).",
 royaltrans:"Tap kartu uang elektronik / aplikasi. Semua penumpang duduk, kapasitas terbatas.",
-transjabodetabek:"Tap kartu uang elektronik di halte / di dalam bus.",
+transjabodetabek:"Tap kartu uang elektronik di halte / di dalam bus. Mulai 2 Jan 2027 maks Rp10.000/3 jam.",
 bus:"Beli di loket terminal atau bayar di atas bus. Konfirmasi jam keberangkatan terakhir ke loket.",
 buskota:"Bayar sesuai ketentuan kota setempat (kartu / tunai / QRIS).",
 damri:"Beli di loket DAMRI / aplikasi. Datang lebih awal, bus mengikuti jadwal penerbangan.",
@@ -491,7 +576,7 @@ const E=[
 ["jatimulya","cawang","lrt","LRT Jabodebek Lin Bekasi",32,42,10000,20000,"Jatimulya → Bekasi Barat → Cikunir → Jatibening Baru → Halim → Cawang.","Tarif maks Rp20rb jam sibuk hari kerja.","Rendah",3.7],
 ["bekasi","jatimulya","ojol","Ojol Bekasi ↔ LRT Jatimulya",10,18,12000,22000,"Stasiun Bekasi ke Stasiun LRT Jatimulya / Bekasi Barat.","","Sedang",3.0],
 ["kelapa-gading","pulo-gebang","lrtjakarta","LRT Jakarta + akses",25,40,5000,20000,"LRT Jakarta Pegangsaan Dua → Velodrome, lanjut ojol/Transjakarta ke Pulo Gebang.","LRT Jakarta belum nyambung langsung ke Pulo Gebang.","Sedang",3.3],
-["kelapa-gading","tanjung-priok","tj","Transjakarta Koridor 10",25,45,3500,3500,"Kelapa Gading → Sunter → Tanjung Priok.","Ikut arus lalu lintas.","Sedang",3.0],
+["kelapa-gading","tanjung-priok","tj","Transjakarta Koridor 10",25,45,5000,5000,"Kelapa Gading → Sunter → Tanjung Priok.","Ikut arus lalu lintas.","Sedang",3.0],
 ["sudirman","bandara-soetta","kabandara","KA Bandara dari BNI City",46,55,70000,70000,"BNI City → Duri → Batu Ceper → Bandara Soetta.","Berangkat lebih awal, perhitungkan jalan ke terminal.","Rendah",3.9],
 ["duri","bandara-soetta","kabandara","KA Bandara dari Duri",33,40,35000,50000,"Duri → Batu Ceper → Bandara Soetta.","","Rendah",3.9],
 ["batu-ceper","bandara-soetta","kabandara","KA Bandara dari Batu Ceper",12,16,35000,35000,"Batu Ceper → Bandara Soetta, satu petak.","","Rendah",3.9],
@@ -499,24 +584,24 @@ const E=[
 ["gambir","bandara-soetta","damri","DAMRI Gambir → Bandara Soetta",60,110,70000,90000,"Bus DAMRI dari Stasiun Gambir ke Bandara Soetta.","Durasi sangat tergantung macet tol.","Tinggi",3.4],
 ["kp-rambutan","bandara-soetta","damri","DAMRI Kp. Rambutan → Bandara Soetta",80,140,80000,100000,"Bus DAMRI dari Terminal Kp. Rambutan ke Bandara Soetta.","","Tinggi",3.4],
 ["bekasi","bandara-soetta","damri","DAMRI Bekasi → Bandara Soetta",90,150,90000,110000,"Bus DAMRI dari Bekasi ke Bandara Soetta.","","Tinggi",3.4],
-["blok-m","bundaran-hi","tj","Transjakarta Koridor 1",22,40,3500,3500,"Blok M → ASEAN → Bundaran HI lewat jalur busway Jl. Sudirman–Thamrin.","","Sedang",3.0],
-["bundaran-hi","jakarta-kota","tj","Transjakarta Koridor 1",20,35,3500,3500,"Bundaran HI → Harmoni → Sawah Besar → Jakarta Kota.","","Sedang",3.0],
-["blok-m","jakarta-kota","tj","Transjakarta Koridor 1",40,70,3500,3500,"Blok M → Bundaran HI → Harmoni → Jakarta Kota, sekali naik.","Jam sibuk busway ikut padat.","Sedang",3.0],
-["pasar-senen","jakarta-kota","tj","Transjakarta Koridor 2/5",30,50,3500,3500,"Pasar Senen → Jakarta Kota.","","Sedang",3.0],
-["kp-rambutan","jakarta-kota","tj","Transjakarta Koridor 7 + 5",50,80,3500,3500,"Kp. Rambutan → Cawang → Jatinegara → Jakarta Kota (transit di halte).","Bisa lama saat jam sibuk.","Sedang",3.0],
-["pulo-gebang","jakarta-kota","tj","Transjakarta Koridor 11 + 2",50,85,3500,3500,"Pulo Gebang → Pulogadung → Senen → Jakarta Kota.","Bisa lama saat jam sibuk.","Sedang",3.0],
-["cawang","kp-rambutan","tj","Transjakarta Koridor 7",25,45,3500,3500,"Cawang → BKN → Kramat Jati → Kp. Rambutan.","","Sedang",3.0],
-["blok-m","lebak-bulus","tj","Transjakarta Koridor 8",25,45,3500,3500,"Blok M → Pondok Indah → Lebak Bulus.","","Sedang",3.0],
-["jakarta-kota","ancol","mikrotrans","Mikrotrans JakLingko ke Ancol",15,30,0,0,"Mikrotrans dari sekitar Kota Tua ke Ancol, tap kartu walau gratis.","Trayek & titik naik bisa berubah, tanya petugas halte.","Sedang",2.9],
-["blok-m","fatmawati","mikrotrans","Mikrotrans JakLingko",18,32,0,0,"Mikrotrans Blok M arah Fatmawati / Lebak Bulus.","Tap kartu walau gratis.","Sedang",2.9],
+["blok-m","bundaran-hi","tj","Transjakarta Koridor 1",22,40,5000,5000,"Blok M → ASEAN → Bundaran HI lewat jalur busway Jl. Sudirman–Thamrin.","","Sedang",3.0],
+["bundaran-hi","jakarta-kota","tj","Transjakarta Koridor 1",20,35,5000,5000,"Bundaran HI → Harmoni → Sawah Besar → Jakarta Kota.","","Sedang",3.0],
+["blok-m","jakarta-kota","tj","Transjakarta Koridor 1",40,70,5000,5000,"Blok M → Bundaran HI → Harmoni → Jakarta Kota, sekali naik.","Jam sibuk busway ikut padat.","Sedang",3.0],
+["pasar-senen","jakarta-kota","tj","Transjakarta Koridor 2/5",30,50,5000,5000,"Pasar Senen → Jakarta Kota.","","Sedang",3.0],
+["kp-rambutan","jakarta-kota","tj","Transjakarta Koridor 7 + 5",50,80,5000,5000,"Kp. Rambutan → Cawang → Jatinegara → Jakarta Kota (transit di halte).","Bisa lama saat jam sibuk.","Sedang",3.0],
+["pulo-gebang","jakarta-kota","tj","Transjakarta Koridor 11 + 2",50,85,5000,5000,"Pulo Gebang → Pulogadung → Senen → Jakarta Kota.","Bisa lama saat jam sibuk.","Sedang",3.0],
+["cawang","kp-rambutan","tj","Transjakarta Koridor 7",25,45,5000,5000,"Cawang → BKN → Kramat Jati → Kp. Rambutan.","","Sedang",3.0],
+["blok-m","lebak-bulus","tj","Transjakarta Koridor 8",25,45,5000,5000,"Blok M → Pondok Indah → Lebak Bulus.","","Sedang",3.0],
+["jakarta-kota","ancol","mikrotrans","Mikrotrans JakLingko ke Ancol",15,30,2000,2000,"Mikrotrans dari sekitar Kota Tua ke Ancol, tap kartu uang elektronik.","Trayek & titik naik bisa berubah, tanya petugas halte.","Sedang",2.9],
+["blok-m","fatmawati","mikrotrans","Mikrotrans JakLingko",18,32,2000,2000,"Mikrotrans Blok M arah Fatmawati / Lebak Bulus.","Tap kartu uang elektronik.","Sedang",2.9],
 ["bekasi","blok-m","royaltrans","Royaltrans Bekasi → Blok M",60,110,20000,35000,"Royaltrans duduk semua, Bekasi → tol → Blok M.","Hanya jam sibuk pagi & sore, kursi terbatas.","Tinggi",3.8],
 ["harjamukti","blok-m","royaltrans","Royaltrans Cibubur → Blok M",55,100,20000,35000,"Royaltrans dari Cibubur/Harjamukti ke Blok M.","Hanya jam sibuk pagi & sore.","Tinggi",3.8],
 ["jurang-mangu","blok-m","royaltrans","Royaltrans Bintaro → Blok M",40,75,20000,30000,"Royaltrans dari Bintaro/Jurang Mangu ke Blok M.","Hanya jam sibuk pagi & sore.","Tinggi",3.8],
-["bekasi","bundaran-hi","transjabodetabek","Transjabodetabek B (Bekasi–Jakarta)",55,100,3500,3500,"Rute Transjabodetabek dari Bekasi ke pusat Jakarta.","Ikut macet tol & dalam kota.","Tinggi",3.0],
-["depok","blok-m","transjabodetabek","Transjabodetabek D (Depok–Blok M)",50,90,3500,3500,"Rute Transjabodetabek Depok → Blok M.","","Tinggi",3.0],
-["bogor","blok-m","transjabodetabek","Transjabodetabek P (Bogor–Blok M)",80,140,3500,3500,"Rute Transjabodetabek Bogor → Blok M via tol Jagorawi.","Macet di Cawang–Semanggi.","Tinggi",3.0],
-["tangerang","bundaran-hi","transjabodetabek","Transjabodetabek T (Tangerang–Jakarta)",60,110,3500,3500,"Rute Transjabodetabek Tangerang → pusat Jakarta.","","Tinggi",3.0],
-["bandara-soetta","bundaran-hi","transjabodetabek","Transjabodetabek SH (Soetta–Jakarta)",60,110,3500,3500,"Rute SH1/SH2 Bandara Soetta → Kalideres / pusat Jakarta.","Cek titik naik di area bandara.","Tinggi",3.0],
+["bekasi","bundaran-hi","transjabodetabek","Transjabodetabek B (Bekasi–Jakarta)",55,100,8750,8750,"Rute Transjabodetabek dari Bekasi ke pusat Jakarta.","Ikut macet tol & dalam kota.","Tinggi",3.0],
+["depok","blok-m","transjabodetabek","Transjabodetabek D (Depok–Blok M)",50,90,7500,7500,"Rute Transjabodetabek Depok → Blok M.","","Tinggi",3.0],
+["bogor","blok-m","transjabodetabek","Transjabodetabek P (Bogor–Blok M)",80,140,10000,10000,"Rute Transjabodetabek Bogor → Blok M via tol Jagorawi.","Macet di Cawang–Semanggi.","Tinggi",3.0],
+["tangerang","bundaran-hi","transjabodetabek","Transjabodetabek T (Tangerang–Jakarta)",60,110,8750,8750,"Rute Transjabodetabek Tangerang → pusat Jakarta.","","Tinggi",3.0],
+["bandara-soetta","bundaran-hi","transjabodetabek","Transjabodetabek SH (Soetta–Jakarta)",60,110,10000,10000,"Rute SH1/SH2 Bandara Soetta → Kalideres / pusat Jakarta.","Cek titik naik di area bandara.","Tinggi",3.0],
 ["depok","blok-m","buskota","BisKita Trans Depok",50,90,4000,8000,"Bus kota Depok arah Blok M / Jakarta.","Jadwal & trayek bisa berubah.","Tinggi",3.0],
 ["bogor","depok","buskota","Bus kota Bogor–Depok",55,95,8000,15000,"Bus kota/antarkota Bogor → Depok via Margonda.","Macet Margonda saat jam sibuk.","Tinggi",3.0],
 ["bekasi","blok-m","buskota","BisKita Trans Beken + sambungan",60,110,5000,12000,"Bus kota Bekasi lanjut ke arah Blok M.","Mungkin perlu transit, tanya kondektur.","Tinggi",3.0],
@@ -529,7 +614,7 @@ const E=[
 ["karawang","whoosh-karawang","ojol","Ojol ke Stasiun Whoosh Karawang",30,50,50000,90000,"Stasiun Whoosh Karawang ada di Wanakerta, Telukjambe Barat — bukan di pusat kota.","Akses jauh: Whoosh 15 menit bisa kalah sama aksesnya.","Sedang",3.0],
 ["tegalluar","bandung","ojol","Ojol Tegalluar ↔ Bandung",30,50,50000,90000,"Dari Tegalluar Summarecon ke pusat kota Bandung.","Jaraknya lumayan, hitung waktu aksesnya.","Sedang",3.0],
 ["gambir","juanda","jalan","Jalan kaki Gambir ↔ Juanda",10,16,0,0,"±900 m lewat Jl. Medan Merdeka, sambung KRL Lin Bogor di Juanda.","","Rendah",3.0],
-["gambir","jakarta-kota","tj","Transjakarta Gambir ↔ Jakarta Kota",20,35,3500,3500,"Bus koridor 2 dari sekitar Gambir ke Jakarta Kota.","","Sedang",3.0],
+["gambir","jakarta-kota","tj","Transjakarta Gambir ↔ Jakarta Kota",20,35,5000,5000,"Bus koridor 2 dari sekitar Gambir ke Jakarta Kota.","","Sedang",3.0],
 ["gambir","manggarai","ojol","Ojol Gambir ↔ Manggarai",15,25,20000,40000,"Gambir tidak dilayani KRL, sambung ojol ke Manggarai atau Juanda.","","Sedang",3.0],
 ["karawang","blok-m","shuttle","Shuttle/travel Karawang → Blok M",100,170,70000,120000,"Shuttle antar kota Karawang → Jakarta (Blok M), kursi reservasi.","Jadwal keberangkatan tetap, macet tol berpengaruh.","Tinggi",3.6],
 ["karawang","bandung","shuttle","Shuttle/travel Karawang → Bandung",130,210,90000,150000,"Shuttle Karawang → Bandung via Tol Cipularang.","Akhir pekan Cipularang padat.","Tinggi",3.6],
@@ -838,10 +923,12 @@ function routeTimes(r,departHHMM){
   let cursor=h*60+m;
   const start=cursor;
   const legs=r.legs.map(l=>{
-    const wait=l.waitMin??WAIT[l.mode]??5;
-    const board=cursor+wait;
+    let wait=l.waitMin??WAIT[l.mode]??5;
+    let board=cursor+wait;
+    const exact=nextLocalDeparture(l,cursor+3);
+    if(exact){board=exact.time;wait=Math.max(0,board-cursor);}
     const arrive=board+(l.durMin+l.durMax)/2;
-    const out={leg:l,wait,board,arrive};
+    const out={leg:l,wait,board,arrive,exactTrain:exact?exact.name:null,exactNextDay:exact?exact.nextDay:false};
     cursor=arrive;
     return out;
   });
@@ -854,7 +941,7 @@ const fmtClock=min=>{
 function itineraryText(r,originLabel,destLabel,departHHMM){
   const t=routeTimes(r,departHHMM);
   let s=`RuteTrip: ${originLabel} → ${destLabel}\n`;
-  s+=`Berangkat ${fmtClock(t.start)} WIB · tiba ±${fmtClock(t.end)} WIB · ${durTxt(r.durMin,r.durMax)} · ${rp(r.fareMin)}–${rp(r.fareMax)} · ${r.transits}x transit\n\n`;
+  s+=`Berangkat ${fmtClock(t.start)} WIB · tiba ±${fmtClock(t.end)} WIB · ±${Math.round(t.end-t.start)} mnt termasuk tunggu jadwal · ${rp(r.fareMin)}–${rp(r.fareMax)} · ${r.transits}x transit\n\n`;
   t.legs.forEach((x,i)=>{
     const l=x.leg,prev=i>0?t.legs[i-1].leg:null;
     if(prev&&prev.mode!=="jalan"&&l.mode!=="jalan")
@@ -862,9 +949,162 @@ function itineraryText(r,originLabel,destLabel,departHHMM){
     s+=`${i+1}. ${fmtClock(x.board)} ${l.label}: ${l.fromLabel} → ${l.toLabel} (turun ±${fmtClock(x.arrive)}, ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)})\n   ${l.instruction}\n   ${l.detail}\n`;
     if(l.warn)s+=`   ⚠️ ${l.warn}\n`;
   });
-  s+=`\nEstimasi snapshot Des 2026 — cek jadwal & tarif ke operator sebelum berangkat.`;
+  const fb=fareBreakdown(r,1);
+  s+=`\nRincian tarif per orang: ${rp(fb.perPersonMin)}–${rp(fb.perPersonMax)} total.\n`;
+  fb.rows.forEach(x=>{s+=`- ${x.label}: ${x.fareMax===0?"gratis/termasuk tiket":rp(x.fareMin)+"–"+rp(x.fareMax)} (${x.pay})\n`;});
+  const guides=[...new Set(r.legs.map(l=>l.from).filter(id=>id&&STATION_GUIDE[id]))];
+  if(guides.length){s+=`\nPanduan stasiun:\n`;guides.forEach(id=>{s+=`- ${P[id].label}: ${STATION_GUIDE[id]}\n`;});}
+  s+=`\nEstimasi snapshot Jan 2027 — cek jadwal & tarif ke operator sebelum berangkat.`;
   return s;
 }
+
+/* ===== ENAM-FITUR: jadwal, panduan stasiun, rincian tarif, gangguan ===== */
+/* Jadwal KA Lokal Gapeka berlaku 1 Des 2026: [menit berangkat, nama KA, stasiun akhir].
+   Sumber tabel jadwal Walahar/Jatiluhur yang diterbitkan ulang dari Gapeka 2026. */
+const LOCAL_SEQ=["cikarang","karawang","cikampek","purwakarta"];
+const LOCAL_DEPS={
+"purwakarta>west":[[300,"Walahar 371","cikarang"],[545,"Walahar 373","cikarang"],[645,"Walahar 375","cikarang"],[795,"Walahar 377","cikarang"],[1080,"Walahar 379","cikarang"]],
+"cikampek>west":[[288,"Jatiluhur 381","cikarang"],[325,"Walahar 371","cikarang"],[569,"Walahar 373","cikarang"],[668,"Walahar 375","cikarang"],[823,"Walahar 377","cikarang"],[1014,"Jatiluhur 383","cikarang"],[1111,"Walahar 379","cikarang"]],
+"karawang>west":[[307,"Jatiluhur 381","cikarang"],[362,"Walahar 371","cikarang"],[606,"Walahar 373","cikarang"],[706,"Walahar 375","cikarang"],[868,"Walahar 377","cikarang"],[1064,"Jatiluhur 383","cikarang"],[1163,"Walahar 379","cikarang"]],
+"cikarang>east":[[374,"Walahar 372","purwakarta"],[485,"Walahar 374","purwakarta"],[663,"Walahar 376","purwakarta"],[805,"Walahar 378","purwakarta"],[934,"Jatiluhur 382","cikampek"],[1130,"Walahar 380","purwakarta"],[1265,"Jatiluhur 384","cikampek"]],
+"karawang>east":[[405,"Walahar 372","purwakarta"],[521,"Walahar 374","purwakarta"],[700,"Walahar 376","purwakarta"],[837,"Walahar 378","purwakarta"],[958,"Jatiluhur 382","cikampek"],[1155,"Walahar 380","purwakarta"],[1309,"Jatiluhur 384","cikampek"]],
+"cikampek>east":[[450,"Walahar 372","purwakarta"],[557,"Walahar 374","purwakarta"],[751,"Walahar 376","purwakarta"],[870,"Walahar 378","purwakarta"],[1194,"Walahar 380","purwakarta"]]};
+function localDepsFor(fromId,toId){
+  const i=LOCAL_SEQ.indexOf(fromId),j=LOCAL_SEQ.indexOf(toId);
+  if(i<0||j<0||i===j)return[];
+  const dir=j>i?"east":"west";
+  return (LOCAL_DEPS[fromId+">"+dir]||[]).filter(d=>{
+    const k=LOCAL_SEQ.indexOf(d[2]);
+    return dir==="east"?k>=j:k<=j;});
+}
+function nextLocalDeparture(leg,readyMin){
+  if(!leg||leg.mode!=="lokal"||!leg.from||!leg.to)return null;
+  const deps=localDepsFor(leg.from,leg.to);
+  if(!deps.length)return null;
+  for(const d of deps)if(d[0]>=readyMin)return{time:d[0],name:d[1],nextDay:false};
+  return{time:deps[0][0]+1440,name:deps[0][1],nextDay:true};
+}
+/* Frekuensi layanan (menit antar keberangkatan) untuk estimasi pola.
+   [jam sibuk, luar sibuk, mulai layanan, akhir layanan] */
+function headwayFor(mode,label){
+  label=label||"";
+  if(label.includes("Lin Tanjung Priok"))return[30,30,300,1380];
+  if(label.includes("Lin Rangkasbitung"))return[20,30,240,1380];
+  if(label.includes("Lin Tangerang"))return[15,20,240,1410];
+  if(mode==="krl")return[7,11,240,1440];
+  if(mode==="mrt")return[5,10,300,1440];
+  if(mode==="lrt")return[10,15,300,1410];
+  if(mode==="lrtjakarta")return[10,15,330,1350];
+  if(mode==="kabandara")return[30,30,300,1320];
+  if(mode==="whoosh")return[30,60,360,1260];
+  if(mode==="feeder")return[30,60,360,1260];
+  if(mode==="tj")return[7,12,300,1320];
+  if(mode==="mikrotrans")return[10,15,300,1320];
+  if(mode==="transjabodetabek")return[15,25,300,1260];
+  if(mode==="royaltrans")return[20,30,330,1140];
+  if(mode==="buskota")return[15,25,300,1260];
+  if(mode==="bus")return[30,60,330,840];
+  if(mode==="damri")return[30,60,300,1320];
+  if(mode==="shuttle")return[60,120,300,1260];
+  if(mode==="kajj")return[60,180,240,1380];
+  return null;
+}
+function nextDepartures(mode,label,fromId,toId,readyMin,count){
+  count=count||3;
+  if(mode==="lokal"&&fromId&&toId){
+    const deps=localDepsFor(fromId,toId);
+    if(deps.length){
+      const out=[];
+      for(const d of deps)if(d[0]>=readyMin&&out.length<count)out.push({time:d[0],name:d[1]});
+      let day=1;
+      while(out.length<count){
+        for(const d of deps){if(out.length>=count)break;out.push({time:d[0]+1440*day,name:d[1]+" (besok)"});}
+        day++;
+      }
+      return{exact:true,times:out,note:"Jadwal Gapeka 1 Des 2026 — jam pasti, tiket reservasi Access by KAI."};
+    }
+  }
+  const h=headwayFor(mode,label);
+  if(!h)return{exact:false,times:[],note:"Berangkat sesuai pesanan/jadwal operator."};
+  const peak=(readyMin>=360&&readyMin<540)||(readyMin>=960&&readyMin<1140);
+  const gap=peak?h[0]:h[1],start=h[2],end=h[3];
+  let first;
+  if(readyMin<start)first=start;
+  else if(readyMin>end)first=start+1440;
+  else first=start+Math.ceil((readyMin-start)/gap)*gap;
+  const times=[];
+  for(let i=0;i<count;i++)times.push({time:first+i*gap,name:""});
+  return{exact:false,times,headway:gap,
+    note:`Estimasi pola: ±tiap ${gap} menit${peak?" (jam sibuk)":""}, layanan ±${fmtClock(start)}–${fmtClock(end%1440)} WIB. Bukan posisi live.`};
+}
+/* Panduan peron/pintu/arah transit per stasiun. Nomor peron hanya ditulis
+   untuk Manggarai & Cikarang yang terverifikasi; sisanya arahan papan petunjuk. */
+const STATION_GUIDE={
+"manggarai":"Jalur Bogor di lantai atas, Jalur Cikarang di lantai bawah. Ke Jakarta Kota: peron 9 & 10 (atas). Ke Bogor/Depok: peron 11 & 12 (atas). Ke Sudirman/Tanah Abang/Duri: peron 1 & 2 (bawah). Ke Jatinegara/Bekasi/Cikarang: peron 3 & 4 (bawah). Pindah lantai pakai tangga/eskalator/lift di tengah peron, tidak perlu tap keluar.",
+"cikarang":"KRL Lin Cikarang berangkat dari jalur 1–3 (arah Angke/Kampung Bandan via Manggarai atau via Pasar Senen — cek papan tujuan kereta sebelum naik). KA Lokal Walahar/Jatiluhur dari jalur 4–8 sisi utara. Turun KA lokal lalu ikuti petunjuk ke peron KRL, tap kartu di gerbang KRL.",
+"jakarta-kota":"Stasiun akhir Lin Bogor & Lin Tanjung Priok, jadi tidak bisa kebablasan. Ke Kota Tua/Taman Fatahillah: keluar pintu utama lalu jalan kaki ±3–5 menit mengikuti trotoar/underpass ke arah Museum Bank Indonesia. Halte Transjakarta Kota terhubung lewat underpass.",
+"karawang":"KA Lokal dan KA jarak jauh dari peron utama stasiun; cek papan keberangkatan untuk nomor jalur kereta kamu. Tiket lokal/KAJJ reservasi di Access by KAI, tunjukkan e-ticket + KTP. Ojol/angkot menunggu di luar gerbang stasiun.",
+"tanah-abang":"Transit Lin Rangkasbitung ↔ Lin Cikarang di stasiun yang sama, ikuti papan arah tujuan (ke Manggarai/Bekasi atau ke Duri/Kampung Bandan). Keluar stasiun langsung ke kawasan Pasar Tanah Abang; ke Thamrin/Monas lanjut Transjakarta/ojol dari depan stasiun.",
+"duri":"Transit Lin Tangerang ↔ Lin Cikarang dan KA Bandara di stasiun yang sama. Perhatikan papan arah: kereta ke Tangerang beda peron dengan yang ke Kampung Bandan/Manggarai. Jangan tap keluar kalau hanya pindah KRL.",
+"sudirman":"Stasiun Sudirman (KRL) terhubung jalan kaki/skybridge ke Dukuh Atas: MRT Dukuh Atas BNI, LRT Jabodebek Dukuh Atas, dan KA Bandara dari BNI City. Ikuti papan petunjuk antarmoda; masing-masing tap kartu sendiri-sendiri.",
+"kampung-bandan":"Transit Lin Cikarang ↔ Lin Tanjung Priok (ke Jakarta Kota satu petak, ±30 menit sekali). Cek papan arah Tanjung Priok vs Jakarta Kota sebelum naik, frekuensinya lebih jarang dari KRL lain.",
+"jatinegara":"Hati-hati arah kereta Lin Cikarang: yang via Manggarai dan yang via Pasar Senen sama-sama lewat sini. Cek papan tujuan (Kampung Bandan via Manggarai / via Pasar Senen, atau Bekasi/Cikarang) sebelum naik.",
+"bekasi":"Peron KRL arah Jakarta (Manggarai/Pasar Senen) berlawanan dengan arah Cikarang — cek papan arah di peron. Keluar stasiun ke Jl. Ir. H. Juanda untuk ojol/angkot dan Transjabodetabek/Royaltrans di sekitar stasiun.",
+"bogor":"Stasiun akhir Lin Bogor. Keluar ke Jl. Kapten Muslihat untuk angkot/ojol ke Kebun Raya, Baranangsiang, dan pusat kota; Bogor Paledang (KA Pangrango) ada di seberang stasiun.",
+"depok":"Peron arah Jakarta Kota berlawanan dengan arah Bogor. Keluar stasiun ke Jl. Margonda Raya untuk angkot/ojol/Trans Depok.",
+"blok-m":"MRT Blok M BCA di bawah tanah, terminal Transjakarta/angkot di permukaan — ikuti petunjuk keluar ke Terminal Blok M. Arah MRT: ke Bundaran HI atau ke Lebak Bulus, cek papan peron.",
+"lebak-bulus":"Stasiun akhir MRT (Lebak Bulus Grab). Keluar mengikuti petunjuk ke halte Transjakarta/ojol di Jl. RA Kartini; kereta MRT dari sini hanya satu arah, ke Bundaran HI.",
+"bundaran-hi":"MRT Bundaran HI di bawah Jl. MH Thamrin; keluar ke arah Bundaran HI/Monas mengikuti papan pintu keluar. Halte Transjakarta Bundaran HI ada di permukaan jalan yang sama.",
+"halim":"Whoosh dan LRT Jabodebek di kompleks yang sama tapi gedung/peron berbeda — ikuti papan petunjuk antarmoda, siapkan waktu jalan pindah ±5–10 menit. Boarding Whoosh ditutup lebih awal, datang 30 menit sebelum berangkat.",
+"padalarang":"Feeder ke Stasiun Bandung berangkat dari stasiun yang sama, mengikuti jadwal Whoosh — turun Whoosh langsung ikuti petunjuk feeder, tiketnya sudah termasuk tiket Whoosh.",
+"bandung":"Keluar sisi selatan ke Jl. Kebon Kawung untuk angkot/ojol/taksi ke pusat kota; sisi utara ke Jl. Pasirkaliki. Feeder Whoosh tiba di stasiun ini.",
+"gambir":"Khusus KA jarak jauh (tidak ada KRL). Ke KRL terdekat jalan kaki ±900 m ke Stasiun Juanda, atau Transjakarta/ojol dari depan stasiun.",
+"pasar-senen":"KA jarak jauh dan KRL Lin Cikarang via Pasar Senen di stasiun yang sama tapi area peron berbeda — ikuti papan petunjuk KRL vs KA jarak jauh. Halte Transjakarta Pasar Senen di depan stasiun.",
+"cawang":"KRL Lin Bogor dan LRT Jabodebek berdekatan tapi beda gedung/peron (LRT di atas Jl. MT Haryono) — ikuti petunjuk pindah moda dan siapkan waktu jalan ±5 menit.",
+"harjamukti":"Stasiun akhir LRT Lin Cibubur. Keluar ke area parkir/ojol di Jl. Transyogi untuk lanjut ke Cibubur dan sekitarnya.",
+"jatimulya":"Stasiun akhir LRT Lin Bekasi. Lanjut ojol/angkot dari depan stasiun ke Bekasi Timur dan sekitarnya.",
+"bandara-soetta":"Dari stasiun KA Bandara lanjut kereta layang (skytrain) gratis antar terminal — ikuti petunjuk ke terminal penerbanganmu dan perhitungkan waktu ekstra.",
+"terminal-klari":"Loket bus di dalam Terminal Tipe A Klari; tanya jam keberangkatan terakhir ke loket (bus ke Jakarta terakhir sore). Ojol/angkot di luar gerbang terminal."};
+function stationGuide(id){
+  return STATION_GUIDE[id]||"Ikuti papan petunjuk arah tujuan di peron/halte dan dengarkan pengumuman — nomor peron bisa berubah sewaktu-waktu.";
+}
+/* Rincian tarif per leg + kelompok cara bayar + total grup */
+const PAY_GROUP={krl:"Tap kartu uang elektronik",mrt:"Tap kartu uang elektronik",lrt:"Tap kartu uang elektronik",
+lrtjakarta:"Tap kartu uang elektronik",tj:"Tap kartu uang elektronik",mikrotrans:"Tap kartu uang elektronik",
+royaltrans:"Tap kartu uang elektronik",transjabodetabek:"Tap kartu uang elektronik",
+lokal:"Reservasi (Access by KAI)",kajj:"Reservasi (Access by KAI)",whoosh:"Reservasi (aplikasi Whoosh)",
+shuttle:"Reservasi shuttle",damri:"Loket/aplikasi DAMRI",kabandara:"Aplikasi/vending KA Bandara",
+ojol:"Aplikasi ojol (per motor)",mobil:"Per kendaraan (tol/bensin/taksi online)",angkot:"Tunai ke sopir",
+bus:"Loket/di atas bus",buskota:"Kartu/tunai/QRIS setempat",jalan:"Gratis",feeder:"Termasuk tiket Whoosh"};
+function fareBreakdown(r,pax){
+  pax=Math.max(1,pax||1);
+  const rows=r.legs.map(l=>{
+    const perVehicle=l.mode==="mobil"||l.mode==="ojol";
+    const units=perVehicle?Math.ceil(pax/(l.mode==="mobil"?4:1)):pax;
+    return{label:l.label,mode:l.mode,pay:PAY_GROUP[l.mode]||"—",
+      fareMin:l.fareMin,fareMax:l.fareMax,perVehicle,units,
+      groupMin:l.fareMin*units,groupMax:l.fareMax*units};
+  });
+  const byPay={};
+  rows.forEach(x=>{const g=byPay[x.pay]||(byPay[x.pay]={pay:x.pay,min:0,max:0});g.min+=x.groupMin;g.max+=x.groupMax;});
+  return{rows,byPay:Object.values(byPay),pax,
+    perPersonMin:r.fareMin,perPersonMax:r.fareMax,
+    groupMin:rows.reduce((s,x)=>s+x.groupMin,0),groupMax:rows.reduce((s,x)=>s+x.groupMax,0)};
+}
+/* Layanan terganggu -> leg mana yang kena */
+function legAffected(l,svc){
+  if(!svc)return false;
+  if(svc==="krl-bogor")return l.mode==="krl"&&l.label.includes("Lin Bogor");
+  if(svc==="krl-cikarang")return l.mode==="krl"&&l.label.includes("Lin Cikarang");
+  if(svc==="lokal")return l.mode==="lokal";
+  if(svc==="mrt")return l.mode==="mrt";
+  if(svc==="lrt")return l.mode==="lrt"||l.mode==="lrtjakarta";
+  if(svc==="tj")return["tj","mikrotrans","transjabodetabek","royaltrans"].includes(l.mode);
+  if(svc==="whoosh")return l.mode==="whoosh"||l.mode==="feeder";
+  if(svc==="mobil")return["mobil","bus","damri","shuttle","royaltrans","transjabodetabek"].includes(l.mode);
+  return false;
+}
+function routeAffected(r,svc){return r.legs.some(l=>legAffected(l,svc));}
 /*CORE-END*/
 </script>
 
@@ -977,6 +1217,7 @@ function currentOpts(){
 function plan(){
   const depart=$("timeInp").value||"07:00";
   routes=planRoutes(originSel,destSel,currentOpts());
+  applyDisruptionAndTimes(depart);
   selected=0;
   $("hasilTitle").textContent=`${originSel.label} → ${destSel.label}`;
   $("step2").classList.add("on");
@@ -991,7 +1232,7 @@ function plan(){
   const bt=routeTimes(best,depart);
   $("hasilSub").textContent=`Berangkat ${fmtClock(bt.start)} WIB · ${routes.length} opsi dibandingkan · prioritas: ${document.querySelector("#prioChips .on").textContent.trim()}. Klik kartu untuk peta, Detail untuk timeline.`;
   $("verdictTitle").textContent=`Pilihan kami: ${best.title}`;
-  $("verdictText").textContent=`Tiba ±${fmtClock(bt.end)} WIB · ${durTxt(best.durMin,best.durMax)} · ${rp(best.fareMin)}–${rp(best.fareMax)} · ${best.transits}x transit · risiko macet ${best.macet.toLowerCase()}.`
+  $("verdictText").textContent=`Tiba ±${fmtClock(bt.end)} WIB · ${durEff(best)} · ${rp(best.fareMin)}–${rp(best.fareMax)} · ${best.transits}x transit · risiko macet ${best.macet.toLowerCase()}.`
     +(cheap!==best?` Kalau ngejar hemat, ${cheap.title} mulai ${rp(cheap.fareMin)} tapi ${durTxt(cheap.durMin,cheap.durMax)}.`:"");
   renderTabs(depart);renderList(depart);
 }
@@ -1001,7 +1242,7 @@ function renderTabs(depart){
     const pool=id==="terbaik"?routes:routes.filter(r=>r.category===id);
     const b=document.createElement("button");
     b.type="button";b.className="tab"+(activeTab===id?" on":"");b.setAttribute("role","tab");
-    b.innerHTML=`${label}<small>${pool.length?durTxt(Math.min(...pool.map(r=>r.durMin)),Math.min(...pool.map(r=>r.durMax))):"tidak ada"}</small>`;
+    b.innerHTML=`${label}<small>${pool.length?durTxt(Math.min(...pool.map(r=>r.effDur||r.durMin)),Math.min(...pool.map(r=>r.effDur||r.durMax))):"tidak ada"}</small>`;
     b.addEventListener("click",()=>{activeTab=id;selected=0;renderTabs(depart);renderList(depart);});
     box.appendChild(b);
   }
@@ -1024,6 +1265,8 @@ function renderList(depart){
     if(r===fastest&&routes.length>1)badges.push(["⚡ Tercepat",""]);
     if(r.transits===0)badges.push(["🎯 Tanpa transit",""]);
     if(r.overBudget)badges.push(["⚠️ Di atas budget","warn"]);
+    if(r.delayMin)badges.push([`🚨 Kena gangguan +±${r.delayMin} mnt`,"warn"]);
+    if(r.longWait)badges.push([`🕐 Tunggu jadwal ±${Math.round(r.longWait/60*10)/10} jam`,"warn"]);
     const chain=r.legs.map(l=>`<span class="mode-chip ${l.mode==="jalan"?"walk":""}">${MODE[l.mode].icon} ${esc(l.label.split(" (")[0])}${["krl","lokal","mrt","lrt","kabandara","whoosh","feeder"].includes(l.mode)?" arah "+esc(l.direction):""}</span>`)
       .join('<span class="chain-arrow">›</span>');
     const firstBoard=t.legs[0];
@@ -1031,13 +1274,13 @@ function renderList(depart){
     div.className="route"+(i===selected?" sel":"");
     div.innerHTML=`
       <div class="route-times"><span class="clock">${fmtClock(t.start)} — ${fmtClock(t.end)}</span>
-      <span class="dur">${durTxt(r.durMin,r.durMax)}</span></div>
+      <span class="dur">${durEff(r)}</span></div>
       <div class="mode-chain">${chain}</div>
       <p class="station-chain">📍 ${r.stationChain.map(esc).join(" → ")}${r.transferStations.length?` · 🔀 transit di ${r.transferStations.map(esc).join(", ")}`:" · tanpa transit"}</p>
       <p class="route-sub">Berangkat ${fmtClock(t.start)} dari ${esc(originSel.label)} · naik pertama ${fmtClock(firstBoard.board)} (${esc(r.legs[0].label)}) · ${r.transits}x transit · macet ${r.macet.toLowerCase()}</p>
       <div class="badges">${badges.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join("")}</div>
       <div class="route-foot">
-        <span class="fare">${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)}</span>
+        <span class="fare">${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)+" /orang"}${(parseInt($("paxInp").value)||1)>1?" · grup "+rp(fareBreakdown(r,parseInt($("paxInp").value)||1).groupMin)+"–"+rp(fareBreakdown(r,parseInt($("paxInp").value)||1).groupMax):""}</span>
         <span class="score">Skor ${r.score}</span>
         <button type="button" class="detail-link" data-detail="${routes.indexOf(r)}">Detail ›</button>
       </div>`;
@@ -1089,12 +1332,12 @@ function openDetail(r){
   const depart=$("timeInp").value||"07:00";
   const t=routeTimes(r,depart);
   $("detailTitle").textContent=`${originSel.label} → ${destSel.label}`;
-  $("detailSub").textContent=`${fmtClock(t.start)} — ${fmtClock(t.end)} WIB · ${durTxt(r.durMin,r.durMax)} · ${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)} · ${r.transits}x transit · skor ${r.score}`;
+  $("detailSub").textContent=`${fmtClock(t.start)} — ${fmtClock(t.end)} WIB · ${durEff(r)} · ${r.fareMax===0?"Gratis":rp(r.fareMin)+"–"+rp(r.fareMax)} · ${r.transits}x transit · skor ${r.score}`;
   let html="";
   t.legs.forEach((x,i)=>{
     const l=x.leg,walk=l.mode==="jalan",prev=i>0?t.legs[i-1].leg:null;
     if(prev&&prev.mode!=="jalan"&&!walk){
-      html+=`<div class="transit-note">🔀 <b>Transit di ${esc(placeName(l.from,l.fromLabel))}</b> — turun dari ${esc(prev.label)}, ikuti papan petunjuk ke <b>${esc(l.label)} arah ${esc(l.direction)}</b>, lalu naik lagi dari peron/halte ${esc(l.label)}. ${prev.mode==="krl"&&l.mode==="krl"?"Masih di dalam stasiun yang sama, nggak perlu tap keluar.":"Siapkan tiket/kartu untuk layanan berikutnya."} Waktu transit ±${x.wait} mnt sudah dihitung.</div>`;
+      html+=`<div class="transit-note">🔀 <b>Transit di ${esc(placeName(l.from,l.fromLabel))}</b> — turun dari ${esc(prev.label)}, ikuti papan petunjuk ke <b>${esc(l.label)} arah ${esc(l.direction)}</b>, lalu naik lagi dari peron/halte ${esc(l.label)}. ${prev.mode==="krl"&&l.mode==="krl"?"Masih di dalam stasiun yang sama, nggak perlu tap keluar.":"Siapkan tiket/kartu untuk layanan berikutnya."} Waktu transit ±${Math.round(x.wait)} mnt sudah dihitung.<div class="guide">🧭 ${esc(stationGuide(l.from))}</div></div>`;
     }
     html+=`<div class="tl-row ${walk?"walk":""} ${i===0?"start":""}">
       <div class="tl-time">${fmtClock(i===0?t.start:x.board-x.wait)}</div>
@@ -1106,6 +1349,8 @@ function openDetail(r){
           <div class="tl-instruct">${esc(l.instruction)}</div>
           <p>${esc(l.detail)}</p>
           <div class="meta">${walk?"Berjalan":"Naik"} ${fmtClock(x.board)} · turun ±${fmtClock(x.arrive)} di ${esc(l.toLabel)} · ±${Math.round((l.durMin+l.durMax)/2)} mnt${l.stops.length>2?` (${l.stops.length-2} pemberhentian tengah)`:""} · ${l.fareMax===0?"gratis/termasuk tiket":rp(l.fareMin)+"–"+rp(l.fareMax)}</div>
+          ${nextDepHtml(l,x)}
+          ${l.from&&STATION_GUIDE[l.from]?`<div class="guide">🧭 <b>${esc(l.fromLabel)}:</b> ${esc(STATION_GUIDE[l.from])}</div>`:""}
           ${l.warn?`<div class="warn">⚠️ ${esc(l.warn)}</div>`:""}
         </div>
       </div></div>`;
@@ -1116,6 +1361,7 @@ function openDetail(r){
     <div class="tl-body"><b>${esc(destSel.label)}</b>${destSel.sub?`<div class="addr">${esc(destSel.sub)}</div>`:""}
     <p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">Sampai tujuan. Jam adalah estimasi dari jam berangkat pilihanmu, termasuk waktu tunggu.</p></div></div>`;
   $("detailTimeline").innerHTML=html;
+  renderFareBox(r);
   const ticketModes=[...new Set(r.legs.map(l=>l.mode))];
   $("detailTicket").innerHTML="<b>🎫 Tiket & pembayaran</b><br>"+ticketModes.map(m=>
     `${MODE[m].icon} <b>${esc(MODE[m].name)}</b> (${esc(OPERATOR[m])}): ${esc(TICKET[m])}`).join("<br>");
@@ -1212,6 +1458,281 @@ document.querySelectorAll("#catalogChips .chip").forEach(c=>c.addEventListener("
   document.querySelectorAll("#catalogChips .chip").forEach(x=>x.classList.remove("on"));
   c.classList.add("on");catalogGroup=c.dataset.g;renderCatalog();
 }));
+
+
+/* ===== ENAM-FITUR UI ===== */
+let disruptionState={service:"",delay:30};
+function durEff(r){
+  const d=r.effDur||((r.durMin+r.durMax)/2);
+  return d>=90?`±${Math.floor(d/60)} jam ${Math.round(d%60)} mnt`:`±${Math.round(d)} mnt`;
+}
+function applyDisruptionAndTimes(depart){
+  routes.forEach(r=>{
+    const t=routeTimes(r,depart);
+    r.effDur=t.end-t.start;
+    r.longWait=Math.max(0,...t.legs.map(x=>x.wait>75?x.wait:0));
+    r.delayMin=disruptionState.service&&routeAffected(r,disruptionState.service)?disruptionState.delay:0;
+    if(r.delayMin)r.effDur+=r.delayMin;
+    if(r.longWait)r.score=Math.max(35,r.score-Math.min(25,Math.round(r.longWait/12)));
+    if(r.delayMin)r.score=Math.max(35,r.score-18);
+  });
+  routes.sort((a,b)=>(a.overBudget-b.overBudget)||b.score-a.score);
+  const altBox=$("disruptAlt");
+  if(disruptionState.service&&routes.length){
+    const alt=routes.find(r=>!routeAffected(r,disruptionState.service));
+    const svcName=$("disruptSvc").selectedOptions[0].textContent;
+    altBox.style.display="block";
+    altBox.innerHTML=alt
+      ?`✅ <b>Alternatif menghindari ${esc(svcName)}:</b> ${esc(alt.title)} — ${esc(alt.stationChain.join(" → "))} · ${durEff(alt)} · ${alt.fareMax===0?"Gratis":rp(alt.fareMin)+"–"+rp(alt.fareMax)+" /orang"} · ${alt.transits}x transit. <button type="button" class="detail-link" id="disruptAltBtn">Lihat Detail ›</button>`
+      :`⚠️ Semua opsi rute saat ini memakai ${esc(svcName)}. Berangkat lebih awal/akhir, atau longgarkan filter moda untuk alternatif lain.`;
+    const b=$("disruptAltBtn");
+    if(b)b.addEventListener("click",()=>openDetail(alt));
+    $("disruptClear").style.display="";
+  }else{
+    altBox.style.display="none";altBox.innerHTML="";
+    $("disruptClear").style.display="none";
+  }
+}
+$("disruptApply").addEventListener("click",()=>{
+  disruptionState={service:$("disruptSvc").value,delay:parseInt($("disruptDelay").value)||30};
+  plan();toast("Gangguan diterapkan — alternatif terbaik ditampilkan 🚨");
+});
+$("disruptClear").addEventListener("click",()=>{
+  disruptionState={service:"",delay:30};plan();toast("Mode gangguan dimatikan");
+});
+
+/* --- Jadwal berikutnya di Detail --- */
+function nextDepHtml(l,x){
+  if(!l.from||["jalan","ojol","angkot","mobil"].includes(l.mode))return"";
+  const ready=x.board-x.wait;
+  const nd=nextDepartures(l.mode,l.label,l.from,l.to,ready,3);
+  if(!nd.times.length)return"";
+  const times=nd.times.map(t=>fmtClock(t.time)+(t.name?` (${esc(t.name)})`:"")).join(" · ");
+  return `<div class="next-dep">🕐 ${nd.exact?"Jadwal pasti":"Keberangkatan berikutnya (estimasi)"} dari ${esc(l.fromLabel)}: <b>${times}</b>${x.exactTrain?` — rute ini memakai ${esc(x.exactTrain)}${x.exactNextDay?" besok":""}`:""}<br><span style="font-weight:600">${esc(nd.note)}</span></div>`;
+}
+/* --- Rincian tarif di Detail --- */
+function renderFareBox(r){
+  const pax=parseInt($("paxInp").value)||1;
+  const fb=fareBreakdown(r,pax);
+  const rows=fb.rows.map(x=>`<tr><td>${MODE[x.mode].icon} <b>${esc(x.label)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(x.pay)}${x.perVehicle?` · ${x.units} kendaraan`:""}</span></td>
+    <td class="r">${x.fareMax===0?"Gratis":rp(x.fareMin)+"–"+rp(x.fareMax)}${x.perVehicle?"":"<br><span style='color:var(--muted);font-size:12px'>/orang</span>"}</td></tr>`).join("");
+  const payRows=fb.byPay.filter(g=>g.max>0).map(g=>`<tr><td>Siapkan: ${esc(g.pay)}</td><td class="r">${rp(g.min)}–${rp(g.max)}</td></tr>`).join("");
+  $("detailFare").innerHTML=`<b>💰 Rincian tarif</b> <span style="color:var(--muted)">(estimasi, ${pax} penumpang)</span>
+    <table>${rows}
+    <tr class="total"><td>Total per orang</td><td class="r">${fb.perPersonMax===0?"Gratis":rp(fb.perPersonMin)+"–"+rp(fb.perPersonMax)}</td></tr>
+    ${pax>1?`<tr class="total"><td>Total grup ${pax} orang</td><td class="r">${rp(fb.groupMin)}–${rp(fb.groupMax)}</td></tr>`:""}
+    ${payRows}</table>
+    <div style="color:var(--muted);font-size:12.5px;margin-top:6px">Tarif tap kartu dihitung per jarak; Transjakarta maks Rp5.000/3 jam dan Transjabodetabek maks Rp10.000/3 jam mulai 2 Jan 2027. Tarif reservasi (KA/Whoosh) dinamis — harga pasti tampil saat pesan.</div>`;
+}
+
+/* --- Papan jadwal per stasiun --- */
+function nowWIB(){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+  return parts.replace(".",":");
+}
+function renderSchedule(){
+  const stationId=$("schedStation").value;
+  const timeVal=$("schedTime").value||nowWIB();
+  const [h,m]=timeVal.split(":").map(Number);
+  const ready=h*60+m;
+  const services=new Map();
+  E.forEach(e=>{
+    const dirs=[[e[0],e[1]],[e[1],e[0]]];
+    dirs.forEach(([from,to])=>{
+      if(from!==stationId)return;
+      if(["jalan","ojol","angkot","mobil"].includes(e[2]))return;
+      const leg={mode:e[2],label:e[3],from,to};
+      const dir=directionForLeg({...leg,fromLabel:P[from].label,toLabel:P[to].label});
+      const key=e[2]+"|"+e[3]+"|"+dir;
+      if(!services.has(key))services.set(key,{mode:e[2],label:e[3],from,to,dir});
+    });
+  });
+  const cards=[...services.values()].map(svc=>{
+    const nd=nextDepartures(svc.mode,svc.label,svc.from,svc.to,ready,3);
+    return{...svc,nd,first:nd.times.length?nd.times[0].time:9999};
+  }).filter(c=>c.nd.times.length).sort((a,b)=>a.first-b.first);
+  $("schedGrid").innerHTML=cards.length?cards.map(c=>`
+    <article class="sched-card">
+      <b>${MODE[c.mode].icon} ${esc(c.label)}</b>
+      <div style="color:var(--muted);font-size:13px">arah ${esc(c.dir)} · dari ${esc(P[stationId].label)}</div>
+      <div class="times">${c.nd.times.map(t=>`<span class="t ${c.nd.exact?"exact":""}">${c.nd.exact?"":"±"}${fmtClock(t.time)}${t.name?` <small>${esc(t.name)}</small>`:""}</span>`).join("")}</div>
+      <p>${esc(c.nd.note)}</p>
+    </article>`).join("")
+    :'<div class="empty">Tidak ada layanan terjadwal dari titik ini. Coba stasiun/terminal lain.</div>';
+}
+(function initSchedule(){
+  const sel=$("schedStation");
+  sel.innerHTML=PLACES.slice().sort((a,b)=>a[1].localeCompare(b[1]))
+    .map(p=>`<option value="${p[0]}">${esc(p[1])} — ${esc(p[2])}</option>`).join("");
+  sel.value="karawang";
+  $("schedTime").value=nowWIB();
+  sel.addEventListener("change",renderSchedule);
+  $("schedTime").addEventListener("change",renderSchedule);
+  $("schedRefresh").addEventListener("click",renderSchedule);
+  $("schedNow").addEventListener("click",()=>{$("schedTime").value=nowWIB();renderSchedule();});
+  renderSchedule();
+})();
+
+/* --- Rute favorit (localStorage) --- */
+const FAV_KEY="rutetrip-favorit-v1";
+function loadFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[];}catch(e){return[];}}
+function saveFavs(f){try{localStorage.setItem(FAV_KEY,JSON.stringify(f.slice(0,12)));}catch(e){}}
+function renderFavs(){
+  const favs=loadFavs();
+  $("favEmpty").style.display=favs.length?"none":"";
+  $("favList").innerHTML="";
+  favs.forEach((f,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="fav-chip";
+    b.innerHTML=`⭐ ${esc(f.origin.label)} → ${esc(f.dest.label)} <span class="x" title="Hapus favorit">×</span>`;
+    b.addEventListener("click",ev=>{
+      if(ev.target.classList.contains("x")){
+        const list=loadFavs();list.splice(i,1);saveFavs(list);renderFavs();toast("Favorit dihapus");return;
+      }
+      originSel=f.origin;destSel=f.dest;
+      $("fromInp").value=f.origin.label;$("toInp").value=f.dest.label;
+      if(f.time)$("timeInp").value=f.time;
+      plan();$("hasil").scrollIntoView({behavior:"smooth"});
+      toast("Rute favorit dimuat ⭐");
+    });
+    $("favList").appendChild(b);
+  });
+}
+function saveCurrentFav(){
+  const favs=loadFavs();
+  const key=originSel.label+"|"+destSel.label;
+  if(favs.some(f=>f.origin.label+"|"+f.dest.label===key)){toast("Rute ini sudah ada di favorit ⭐");return;}
+  favs.unshift({origin:originSel,dest:destSel,time:$("timeInp").value,priority});
+  saveFavs(favs);renderFavs();
+  toast(`Favorit disimpan: ${originSel.label} → ${destSel.label} ⭐`);
+}
+$("saveFavBtn").addEventListener("click",saveCurrentFav);
+$("detailFav").addEventListener("click",saveCurrentFav);
+renderFavs();
+
+/* --- Notifikasi: pengingat berangkat + mode perjalanan --- */
+async function ensureNotify(){
+  if(!("Notification" in window)){toast("Browser ini tidak mendukung notifikasi");return false;}
+  if(Notification.permission==="granted")return true;
+  const perm=await Notification.requestPermission();
+  if(perm!=="granted"){toast("Izin notifikasi ditolak — pengingat hanya tampil sebagai toast di halaman ini");return false;}
+  return true;
+}
+function notifyUser(title,body){
+  toast(title+" — "+body);
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  if("Notification" in window&&Notification.permission==="granted"){
+    try{new Notification(title,{body,icon:"icon.svg"});}catch(e){}
+  }
+}
+let remindTimer=null;
+$("detailRemind").addEventListener("click",async()=>{
+  if(!detailRoute)return;
+  await ensureNotify();
+  const mins=parseInt($("remindMin").value)||15;
+  const depart=$("timeInp").value||"07:00";
+  const [h,m]=depart.split(":").map(Number);
+  const now=new Date();
+  const target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m-mins);
+  if(target<=now)target.setDate(target.getDate()+1);
+  const delay=target-now;
+  clearTimeout(remindTimer);
+  if(delay>2147483647){toast("Pengingat terlalu jauh — pakai Tambahkan ke Kalender ya 📅");return;}
+  remindTimer=setTimeout(()=>notifyUser("⏰ Siap-siap berangkat!",
+    `${originSel.label} → ${destSel.label} berangkat ${fmtClock(h*60+m)} WIB (${mins} menit lagi).`),delay);
+  toast(`Pengingat dipasang: ${mins} menit sebelum ${fmtClock(h*60+m)} WIB ⏰ (halaman ini jangan ditutup; untuk pengingat pasti pakai Kalender)`);
+});
+let tripWatchId=null,tripTimers=[],tripActive=false;
+function stopTrip(silent){
+  tripActive=false;
+  if(tripWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(tripWatchId);
+  tripWatchId=null;
+  tripTimers.forEach(clearTimeout);tripTimers=[];
+  $("detailTrip").textContent="▶️ Mulai perjalanan (notif transit/turun)";
+  if(!silent){$("tripStatus").style.display="none";toast("Mode perjalanan dimatikan");}
+}
+$("detailTrip").addEventListener("click",async()=>{
+  if(tripActive){stopTrip(false);return;}
+  if(!detailRoute)return;
+  await ensureNotify();
+  const r=detailRoute,depart=$("timeInp").value||"07:00";
+  const t=routeTimes(r,depart);
+  tripActive=true;
+  $("detailTrip").textContent="⏹️ Hentikan mode perjalanan";
+  const status=$("tripStatus");
+  status.style.display="block";
+  status.innerHTML=`▶️ <b>Mode perjalanan aktif:</b> ${esc(originSel.label)} → ${esc(destSel.label)}. Kamu akan diingatkan sebelum transit dan sebelum turun (GPS kalau diizinkan, cadangan jam itinerary). Halaman ini jangan ditutup.`;
+  /* Cadangan berbasis jam: ingatkan 5 menit sebelum transit & tiba */
+  const now=new Date();
+  const atMin=min=>{
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Math.floor(min/60)%24,Math.round(min%60));
+    if(d<=now)d.setDate(d.getDate()+1);
+    return d-now;
+  };
+  t.legs.forEach((x,i)=>{
+    if(i>0&&x.leg.mode!=="jalan"){
+      const delay=atMin(x.board-x.wait-5);
+      if(delay<2147483647)tripTimers.push(setTimeout(()=>{
+        if(tripActive)notifyUser("🔀 Siap-siap transit",`Sebentar lagi turun di ${x.leg.fromLabel}, pindah ke ${x.leg.label} arah ${x.leg.direction}.`);
+      },delay));
+    }
+  });
+  const endDelay=atMin(t.end-5);
+  if(endDelay<2147483647)tripTimers.push(setTimeout(()=>{
+    if(tripActive)notifyUser("🏁 Siap-siap turun",`±5 menit lagi tiba di ${destSel.label}.`);
+  },endDelay));
+  /* GPS: ingatkan saat dekat titik transit/turun */
+  const stops=[];
+  t.legs.forEach((x,i)=>{
+    if(i>0&&x.leg.from&&P[x.leg.from])stops.push({id:x.leg.from,label:x.leg.fromLabel,kind:"transit",next:x.leg.label+" arah "+x.leg.direction,done:false});
+  });
+  const lastLeg=r.legs[r.legs.length-1];
+  if(lastLeg.to&&P[lastLeg.to])stops.push({id:lastLeg.to,label:lastLeg.toLabel,kind:"turun",next:"",done:false});
+  if(navigator.geolocation&&stops.length){
+    tripWatchId=navigator.geolocation.watchPosition(pos=>{
+      if(!tripActive)return;
+      const here={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      stops.forEach(s=>{
+        if(s.done)return;
+        const km=haversineKm(here,P[s.id]);
+        if(km<0.8){
+          s.done=true;
+          notifyUser(s.kind==="transit"?"🔀 Dekat titik transit":"🏁 Dekat tujuan",
+            s.kind==="transit"?`±${Math.round(km*1000)} m lagi ${s.label} — siap-siap turun, pindah ke ${s.next}.`
+              :`±${Math.round(km*1000)} m lagi ${s.label} — siap-siap turun.`);
+          status.innerHTML+=`<br>📍 Pengingat ${esc(s.kind)} di ${esc(s.label)} terkirim.`;
+        }
+      });
+    },()=>{status.innerHTML+="<br>📍 GPS tidak aktif — pengingat memakai jam itinerary saja.";},
+    {enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+  }
+  toast("Mode perjalanan aktif — selamat jalan! 🚆");
+});
+
+/* --- PWA / offline --- */
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();deferredInstall=e;$("installBtn").style.display="";
+});
+$("installBtn").addEventListener("click",async()=>{
+  if(!deferredInstall){toast("Buka menu browser lalu pilih 'Tambahkan ke layar utama' untuk memasang RuteTrip 📲");return;}
+  deferredInstall.prompt();
+  const choice=await deferredInstall.userChoice;
+  if(choice.outcome==="accepted"){$("installBtn").style.display="none";toast("RuteTrip terpasang — bisa dibuka offline 📲");}
+  deferredInstall=null;
+});
+function netStatus(){
+  $("netStatus").textContent=navigator.onLine?"":"📴 Offline — menampilkan versi tersimpan";
+}
+window.addEventListener("online",()=>{netStatus();toast("Kembali online ✓");});
+window.addEventListener("offline",()=>{netStatus();toast("Offline — RuteTrip tetap bisa dipakai dari simpanan 📴");});
+netStatus();
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  navigator.serviceWorker.register("sw.js").then(()=>{
+    if(!$("installBtn").style.display||$("installBtn").style.display==="none")
+      $("installBtn").style.display="";
+  }).catch(()=>{/* PWA opsional, situs tetap jalan tanpa service worker */});
+}
 
 renderCatalog();
 plan();
